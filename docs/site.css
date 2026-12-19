@@ -1,0 +1,36 @@
+* { box-sizing: border-box }
+html { color: #183834; background: #faf8f1; font: 115%/1.55 Georgia, serif }
+body { margin: 0 auto 6rem; width: min(92%, 64rem) }
+a { color: #19554d; text-underline-offset: .18em; overflow-wrap: anywhere }
+a:hover, a:focus-visible { color: #963f1f }
+nav, .metadata, header p, .caption, .appendix-bottom { font: .89rem/1.55 system-ui, sans-serif }
+nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: .85rem; padding: 1rem 0; border-bottom: 1px solid #9fa8a0 }
+nav a:first-child { margin-right: auto; font: bold 1.13rem Georgia, serif; text-decoration: none }
+h1, h2, h3 { line-height: 1.1; font-weight: normal; text-wrap: balance }
+h1 { margin: 1em 0 .4em; font-size: clamp(2.25rem, 6vw, 4.5rem); letter-spacing: -.04em }
+h2 { font-size: clamp(1.5rem, 4vw, 2.2rem) }
+header { margin-bottom: 2rem }
+img { display: block; max-width: 100%; height: auto }
+.post-preview { display: grid; grid-template-columns: min(36%, 18rem) 1fr; gap: 0 5%; padding: 1.2rem 0; border-top: 1px solid #bec5bc; text-decoration: none }
+.thumbnail { grid-column: 1; grid-row: 1/3; align-self: center }
+.thumbnail img { width: 100%; aspect-ratio: 1.65; object-fit: cover }
+.description { grid-column: 2; grid-row: 1; align-self: end }
+.description h2 { margin: .2rem 0 .5rem }
+.post-preview:hover h2, .post-preview:focus-visible h2 { text-decoration: underline }
+.description p:empty { display: none }
+.metadata { grid-column: 2; grid-row: 2; color: #475e54 }
+.figure { margin: 2rem auto 3rem }
+.figure img { margin: auto }
+.figure a { cursor: zoom-in }
+.caption { margin: .75rem auto; max-width: 48rem }
+.portrait { width: min(100%, 16rem); float: right; margin: 0 0 1rem 1.5rem }
+.appendix-bottom { margin-top: 4rem; border-top: 1px solid #9fa8a0 }
+.appendix-bottom h3 { font-weight: bold; margin-top: 1.8rem }
+pre { white-space: pre-wrap; overflow-wrap: anywhere }
+@media (max-width: 36rem) {
+  nav { gap: .65rem; font-size: .78rem }
+  nav a:first-child { font-size: 1rem }
+  .portrait { float: none; margin: 1em 0 }
+  .metadata { font-size: .74rem }
+  .description h2 { font-size: 1.3rem }
+}
