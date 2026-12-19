@@ -1021,3 +1021,39 @@ td:last-child,th:last-child {padding-right:0}
  .incline-key {font-size:.83rem}
 }
 @media(max-height:470px){.incline-bar {position:static}}
+
+
+.lens-case {display:grid;grid-template-columns:1.23fr 1fr;gap:clamp(1.6rem,4vw,3.4rem);align-items:start;margin:1.6rem auto 2.4rem}
+.lens-case>div{min-width:0}
+.test-faces>.label{display:block;margin:0 0 .58rem}
+.test-faces .switches{gap:.35rem;flex-wrap:wrap;margin-bottom:.65rem}
+.test-faces .switches label{flex:1 1 auto;padding:.6rem .45rem;white-space:nowrap}
+.test-faces .toggle-row label{flex:0 1 auto;padding:.52rem .8rem}
+.test-faces .toggle-row{margin-bottom:.85rem}
+.test-faces .toggle-row label:before{flex-shrink:0}
+.gable-marks {font-family:var(--mono)}
+.second-view:has(#wider-roof:checked) .span-0,.second-view:not(:has(#wider-roof:checked)) .span-1{display:none}
+.second-view .readings dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:.9rem 0 0;gap:.7rem;border-bottom:1px solid var(--hair);padding-bottom:.82rem}
+.second-view .readings dt{font:500 .8rem/1.5 var(--mono);color:var(--ink-soft)}
+.second-view .readings dd{font:600 1.65rem/1.16 var(--display);margin:.15rem 0 0;color:var(--accent)}
+.lens-case .credit{font-size:1rem;line-height:1.43;margin:.72rem 0 0;max-width:none}
+.trial-aerial{grid-area:auto}
+.second-view{margin-top:0}
+@media(max-width:810px){
+ .lens-case{display:flex;flex-direction:column;gap:1.45rem;max-width:35rem;margin-top:.95rem}
+ .test-faces,.test-turf{width:100%}
+ .test-faces .switches label{padding:.58rem .2rem;font-size:.76rem}
+ .test-faces .toggle-row label{font-size:.76rem}
+ .second-view .readings dd{font-size:1.42rem}
+ .second-view .readings dt{font-size:.72rem}
+ .lens-case .credit{font-size:.96rem}
+ .trial-aerial{max-width:26rem;margin:auto}
+}
+@media(max-width:380px){
+ .test-faces .switches{gap:.22rem}
+ .test-faces .switches label{font-size:.67rem;padding:.5rem .08rem}
+ .test-faces .toggle-row label{font-size:.68rem}
+ .second-view .readings dt{font-size:.64rem}
+ .second-view .readings dd{font-size:1.21rem}
+ .second-view .readings dl{gap:.26rem}
+}
