@@ -1,35 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" version="1.0">
-  <url>
-    <loc>https://go-bayes.github.io/glenbervie/about.html</loc>
-    <lastmod>2021-09-26T19:20:58+13:00</lastmod>
-  </url>
-  <url>
-    <loc>https://go-bayes.github.io/glenbervie/</loc>
-    <lastmod>2021-09-27T22:08:36+13:00</lastmod>
-  </url>
-  <url>
-    <loc>https://go-bayes.github.io/glenbervie/joseph.html</loc>
-    <lastmod>2021-09-26T17:33:59+13:00</lastmod>
-  </url>
-  <url>
-    <loc>https://go-bayes.github.io/glenbervie/posts/foursisters/</loc>
-    <lastmod>2021-09-27T21:30:47+13:00</lastmod>
-  </url>
-  <url>
-    <loc>https://go-bayes.github.io/glenbervie/posts/glenbervie/</loc>
-    <lastmod>2021-09-28T08:57:55+13:00</lastmod>
-  </url>
-  <url>
-    <loc>https://go-bayes.github.io/glenbervie/posts/harbour/</loc>
-    <lastmod>2021-09-28T09:04:23+13:00</lastmod>
-  </url>
-  <url>
-    <loc>https://go-bayes.github.io/glenbervie/posts/honeyman/</loc>
-    <lastmod>2021-09-26T20:46:58+13:00</lastmod>
-  </url>
-  <url>
-    <loc>https://go-bayes.github.io/glenbervie/posts/pinehill/</loc>
-    <lastmod>2021-09-28T08:55:51+13:00</lastmod>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://go-bayes.github.io/glenbervie/</loc></url>
+<url><loc>https://go-bayes.github.io/glenbervie/posts/pinehill/</loc></url>
+<url><loc>https://go-bayes.github.io/glenbervie/posts/honeyman/</loc></url>
+<url><loc>https://go-bayes.github.io/glenbervie/posts/glenbervie/</loc></url>
+<url><loc>https://go-bayes.github.io/glenbervie/park/</loc></url>
+<url><loc>https://go-bayes.github.io/glenbervie/posts/harbour/</loc></url>
+<url><loc>https://go-bayes.github.io/glenbervie/posts/foursisters/</loc></url>
+<url><loc>https://go-bayes.github.io/glenbervie/about.html</loc></url>
+<url><loc>https://go-bayes.github.io/glenbervie/photographs/</loc></url>
+<url><loc>https://go-bayes.github.io/glenbervie/path/</loc></url>
+<url><loc>https://go-bayes.github.io/glenbervie/joseph.html</loc></url>
 </urlset>
