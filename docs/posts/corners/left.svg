@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 574" width="1240" height="1148" role="img" aria-labelledby="title desc">
+<title id="title">The left side of Lewisville Road, Wellington, about 1891</title>
+<desc id="desc">Looking across Tinakori Road from Glenbervie Road. A 132-foot rule tests the length in an auction notice. The measure reaches the rear of the plot with the little shop and the six-room house. The small numbers count rooms.</desc>
+<metadata>Original diagram. Streets, buildings and plots simplified from Thomas Ward’s survey, Wellington City Council, https://gis.wcc.govt.nz/arcgis/rest/services/Cache/Survey1891/MapServer (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). The rule is an interpretation.</metadata>
+<rect width="620" height="574" fill="#ffffff"/>
+<polygon points="64.00,366.00 390.40,366.00 390.40,-18.00 64.00,-18.00" fill="#f1f3f8" stroke="none" stroke-width="1.65" stroke-linejoin="round"/>
+<polygon points="462.40,366.00 640.00,366.00 640.00,-18.00 462.40,-18.00" fill="#f1f3f8" stroke="none" stroke-width="1.65" stroke-linejoin="round"/>
+<polygon points="-32.00,486.00 640.00,486.00 640.00,582.00 -32.00,582.00" fill="#f1f3f8" stroke="none" stroke-width="1.65" stroke-linejoin="round"/>
+<polygon points="316.00,486.00 450.40,486.00 503.20,582.00 368.80,582.00" fill="#ffffff" stroke="none" stroke-width="1.65" stroke-linejoin="round"/>
+<polygon points="284.80,366.00 380.80,366.00 380.80,49.20 284.80,49.20" fill="#ffedba" stroke="none" stroke-width="1.65" stroke-linejoin="round"/>
+<polyline points="136.00,366.00 136.00,49.20" fill="none" stroke="#b4bfd8" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="184.00,366.00 184.00,49.20" fill="none" stroke="#b4bfd8" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="284.80,366.00 284.80,49.20" fill="none" stroke="#b4bfd8" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="64.00,126.00 136.00,126.00" fill="none" stroke="#b4bfd8" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="64.00,49.20 380.80,49.20" fill="none" stroke="#b4bfd8" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="380.80,366.00 380.80,-8.40" fill="none" stroke="#526280" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="462.40,141.00 630.40,141.00" fill="none" stroke="#b4bfd8" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="619.36,366.00 619.36,87.60" fill="none" stroke="#b4bfd8" stroke-width="1.6" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="64.00,-6.00 64.00,355.20 74.80,366.00 390.40,366.00 390.40,-8.40" fill="none" stroke="#0b1230" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="462.40,-8.40 462.40,366.00 640.00,366.00" fill="none" stroke="#0b1230" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="-32.00,486.00 316.00,486.00 368.80,582.00" fill="none" stroke="#0b1230" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="503.20,582.00 450.40,486.00 640.00,486.00" fill="none" stroke="#0b1230" stroke-width="2.2" stroke-linecap="butt" stroke-linejoin="round"/>
+<polygon points="74.80,366.00 136.00,366.00 136.00,295.91 64.00,295.91 64.00,355.20" fill="#b4bfd8" stroke="#0b1230" stroke-width="1.65" stroke-linejoin="round"/>
+<polygon points="143.26,312.30 159.92,312.30 164.72,318.13 176.25,318.13 181.05,312.30 184.41,312.30 184.41,241.83 178.31,241.83 178.31,212.85 143.26,212.85" fill="#e1e7f3" stroke="#526280" stroke-width="1.65" stroke-linejoin="round"/>
+<text transform="translate(163.84,270.17) rotate(0)" fill="#0b1230" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="22">7</text>
+<polygon points="257.26,366.00 285.35,366.00 285.35,340.72 257.26,340.72" fill="#e1e7f3" stroke="#526280" stroke-width="1.65" stroke-linejoin="round"/>
+<text transform="translate(271.30,360.96) rotate(0)" fill="#0b1230" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="22">1</text>
+<polygon points="304.75,263.72 380.80,263.72 380.80,184.27 338.16,184.27 338.16,204.50 304.75,204.50" fill="#afdcc7" stroke="#1a6e52" stroke-width="1.65" stroke-linejoin="round"/>
+<polygon points="304.75,279.07 380.80,279.07 380.80,263.72 304.75,263.72" fill="#ffffff" stroke="#526280" stroke-width="1.65" stroke-linejoin="round"/>
+<polyline points="311.66,279.07 311.66,263.72" fill="none" stroke="#526280" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="318.58,279.07 318.58,263.72" fill="none" stroke="#526280" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="325.49,279.07 325.49,263.72" fill="none" stroke="#526280" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="332.40,279.07 332.40,263.72" fill="none" stroke="#526280" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="339.32,279.07 339.32,263.72" fill="none" stroke="#526280" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="346.23,279.07 346.23,263.72" fill="none" stroke="#526280" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="353.15,279.07 353.15,263.72" fill="none" stroke="#526280" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="360.06,279.07 360.06,263.72" fill="none" stroke="#526280" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="366.97,279.07 366.97,263.72" fill="none" stroke="#526280" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="373.89,279.07 373.89,263.72" fill="none" stroke="#526280" stroke-width="1" stroke-linecap="butt" stroke-linejoin="round"/>
+<text transform="translate(342.77,241.71) rotate(0)" fill="#0b1230" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="22">6</text>
+<polygon points="342.53,366.00 380.80,366.00 380.80,306.55 342.53,306.55" fill="#1a6e52" stroke="#0b1230" stroke-width="1.65" stroke-linejoin="round"/>
+<polygon points="462.40,366.00 525.39,366.00 525.39,198.00 491.20,198.00 491.20,174.00 462.40,174.00" fill="#e1e7f3" stroke="#526280" stroke-width="1.65" stroke-linejoin="round"/>
+<polygon points="462.40,366.00 525.39,366.00 525.39,307.89 462.40,307.89" fill="#b4bfd8" stroke="#0b1230" stroke-width="1.65" stroke-linejoin="round"/>
+<polygon points="525.39,366.00 619.36,366.00 619.36,258.00 601.60,258.00 601.60,306.00 525.39,306.00" fill="#e1e7f3" stroke="#526280" stroke-width="1.65" stroke-linejoin="round"/>
+<polygon points="522.40,169.20 570.40,169.20 570.40,141.00 522.40,141.00" fill="#e1e7f3" stroke="#526280" stroke-width="1.65" stroke-linejoin="round"/>
+<polyline points="284.80,49.20 380.80,49.20" fill="none" stroke="#0b1230" stroke-width="3.3" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="462.40,141.00 619.36,141.00" fill="none" stroke="#0b1230" stroke-width="3.3" stroke-linecap="butt" stroke-linejoin="round"/>
+<text transform="translate(39.00,195.00) rotate(-90)" fill="#0b1230" text-anchor="middle" font-family="Georgia, serif" font-weight="400" font-size="23">St Mary Street</text>
+<text transform="translate(434.40,192.00) rotate(-90)" fill="#0b1230" text-anchor="middle" font-family="Georgia, serif" font-weight="400" font-size="23">Lewisville Road</text>
+<text transform="translate(297.00,434.00) rotate(0)" fill="#0b1230" text-anchor="middle" font-family="Georgia, serif" font-weight="400" font-size="31">Tinakori Road</text>
+<polyline points="380.80,366.00 380.80,49.20" fill="none" stroke="#604000" stroke-width="12" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="380.80,366.00 380.80,49.20" fill="none" stroke="#f2c14e" stroke-width="8" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="377.80,342.00 383.80,342.00" fill="none" stroke="#604000" stroke-width="1.45" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="377.80,318.00 383.80,318.00" fill="none" stroke="#604000" stroke-width="1.45" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="377.80,294.00 383.80,294.00" fill="none" stroke="#604000" stroke-width="1.45" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="377.80,270.00 383.80,270.00" fill="none" stroke="#604000" stroke-width="1.45" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="377.80,246.00 383.80,246.00" fill="none" stroke="#604000" stroke-width="1.45" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="377.80,222.00 383.80,222.00" fill="none" stroke="#604000" stroke-width="1.45" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="377.80,198.00 383.80,198.00" fill="none" stroke="#604000" stroke-width="1.45" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="377.80,174.00 383.80,174.00" fill="none" stroke="#604000" stroke-width="1.45" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="377.80,150.00 383.80,150.00" fill="none" stroke="#604000" stroke-width="1.45" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="377.80,126.00 383.80,126.00" fill="none" stroke="#604000" stroke-width="1.45" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="377.80,102.00 383.80,102.00" fill="none" stroke="#604000" stroke-width="1.45" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="377.80,78.00 383.80,78.00" fill="none" stroke="#604000" stroke-width="1.45" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="377.80,54.00 383.80,54.00" fill="none" stroke="#604000" stroke-width="1.45" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="368.80,366.00 392.80,366.00" fill="none" stroke="#604000" stroke-width="4" stroke-linecap="butt" stroke-linejoin="round"/>
+<polyline points="368.80,49.20 392.80,49.20" fill="none" stroke="#604000" stroke-width="4" stroke-linecap="butt" stroke-linejoin="round"/>
+<text transform="translate(361.80,37.20) rotate(0)" fill="#604000" text-anchor="end" font-family="Arial, sans-serif" font-weight="700" font-size="24">132 ft</text>
+<polygon points="586.19,503.91 559.90,541.77 559.73,528.32 546.34,527.08" fill="#0b1230" stroke="none" stroke-width="1.8" stroke-linejoin="round"/>
+<text transform="translate(543.00,553.00) rotate(0)" fill="#0b1230" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="20">N</text>
+<polyline points="30.00,534.00 30.00,544.00 108.74,544.00 108.74,534.00" fill="none" stroke="#0b1230" stroke-width="3" stroke-linecap="butt" stroke-linejoin="round"/>
+<text transform="translate(69.37,527.00) rotate(0)" fill="#0b1230" text-anchor="middle" font-family="Arial, sans-serif" font-weight="600" font-size="20">10 m</text>
+<polyline points="423.00,565.00 390.00,507.00" fill="none" stroke="#2b3aa0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="389.00,527.00 389.00,505.00 408.00,515.00" fill="none" stroke="#2b3aa0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text transform="translate(311.00,542.00) rotate(0)" fill="#2b3aa0" text-anchor="end" font-family="Arial, sans-serif" font-weight="600" font-size="22">From the cutting</text>
+</svg>

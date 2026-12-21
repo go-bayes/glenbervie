@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" width="1152" height="1000" viewBox="0 0 576 500">
+<title id="title">Looking from the spur</title>
+<desc id="desc">A trial on the Glenbervie spur, over the site of Anderson Park. Below, the observatory falls to the right of the Government Buildings, as in Gore’s picture.</desc>
+<metadata>Glenbervie. Approximate historic street, reserve and office positions after public land descriptions and Thomas Ward’s Survey of Wellington, 1891–92, Wellington City Council. First playing field estimated for Glenbervie. Observatory site from the account of Seddon’s vault in the New Zealand Times, 20 June 1906. Includes location data from Toitū Te Whenua Land Information New Zealand, Geodetic Database, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Angles compared with positions in the picture credited to Harry Gore by Margaret H. Alington, Unquiet Earth, 1978.</metadata>
+<rect x="0" y="0" width="576" height="500" fill="#ffffff"/>
+<defs><clipPath id="plan"><rect width="576" height="274"/></clipPath></defs>
+<g clip-path="url(#plan)">
+<rect x="0" y="0" width="576" height="274" fill="#f1f4fa"/>
+<polygon points="168.18,79.19 246.81,97.53 164.87,147.69 113.51,136.46" fill="#ece5d6" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="299.32,106.36 271.91,61.48 303.16,33.88 309.98,31.14 348.09,44.97 365.46,71.42 350.3,67.96" fill="#ece5d6" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="299.85,108.42 299.32,106.36 350.3,67.96 365.46,71.42 366.52,85.96 370.12,86.87 361.91,128.1 325.34,149.99" fill="#ece5d6" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="246.81,97.53 299.85,108.42 216.9,158.82 164.87,147.69" fill="#ece5d6" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="248.63,94.46 268.26,66.28 291.11,103.14" fill="#ece5d6" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="72.76,174.42 84.14,166.5 108.76,142.84 212.25,165.78 273.5,269.94 245.32,287.46 232.07,317.27 213.5,346.36 171.78,412.26 168.47,426.28 165.5,460.74 159.64,472.94 157.29,478.7 151,483.02 141.26,496.79 131.8,520.22 124.31,520.98 117.59,519.69 107.32,518.54 55.48,423.06 -121.78,381.74 89.66,203.22" fill="#d9e9df" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<polygon points="-154.62,374.06 -148.95,351.21 -136.18,342.09 -126.78,329.51 -108.97,320.39 -98.65,306.52 -85.59,296.3 -79.26,284.15 -73.5,273.4 -69.56,261.59 -64.9,252.95 -59.19,247.48 -49.26,242.97 -36.58,240.62 -25.16,235.91 -15.08,229.38 -5.91,221.8 3.59,213.93 11.7,209.61 31.86,199.24 41.94,192.76 50.1,183.11 57.02,178.84 72.76,174.42 89.66,203.22 -121.78,381.74" fill="#d9e9df" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="113.51,136.46 168.18,79.19 173.61,72.9 199.43,45.06 216.62,26.25 239.56,0.9 264.38,-25.45" stroke="#ffffff" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="242.1,200.82 325.34,149.99 361.91,128.1" stroke="#ffffff" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="168.18,79.19 173.61,72.9 207.59,80.44 243.83,89.27 259.62,65.8 257.37,63.88 264.04,59.7 293.85,32.39 299.56,26.92 310.5,23.51 309.98,31.14 303.16,33.88 271.91,61.48 268.26,66.28 248.63,94.46 246.81,97.53" fill="#ffffff" stroke="none" stroke-width="0.9" stroke-linejoin="round"/>
+<polyline points="147.2,114.22 170.51,88.02 196.77,95.37 230.59,107.34 237.22,117.74 237.71,126.22 208.4,158.64 177.11,135.77 147.2,114.22" stroke="#006454" stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 4"/>
+<polyline points="208.36,158.68 280,202" stroke="#006454" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="287" y="223" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="21" fill="#006454">Anderson Park</text>
+<text x="287" y="246" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="500" font-size="20" fill="#006454">about 1910</text>
+<polygon points="189.64,99.16 530.44,104.82 509.99,141.78" fill="#cad2f4" stroke="#485eae" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="189.64,99.16 530.44,104.82" stroke="#485eae" stroke-width="1.45" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="189.64,99.16 509.99,141.78" stroke="#485eae" stroke-width="1.45" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="189.64,99.16 268.36,115.96" stroke="#ffffff" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="189.64,99.16 268.36,115.96" stroke="#825702" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="530.44,104.82 499.34,125.94 509.99,141.78" stroke="#ffffff" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="530.44,104.82 499.34,125.94 509.99,141.78" stroke="#293d9a" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="189.64" cy="99.16" r="7.5" fill="#ffffff" stroke="#141d5c" stroke-width="1.8"/>
+<circle cx="189.64" cy="99.16" r="11" fill="#141d5c" stroke="#ffffff" stroke-width="2"/>
+<circle cx="189.64" cy="99.16" r="3.5" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="169" y="72" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" fill="#141d5c">Spur</text>
+<circle cx="148.26" cy="138.86" r="7.5" fill="#ffffff" stroke="#505e7b" stroke-width="1.8"/>
+<text x="123" y="155" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="500" font-size="21" fill="#505e7b">Higher up</text>
+<circle cx="96.78" cy="218" r="7.5" fill="#ffffff" stroke="#505e7b" stroke-width="1.8"/>
+<text x="90" y="250" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="500" font-size="21" fill="#505e7b">Druid Hill</text>
+<text x="266" y="38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="21" fill="#825702">Observatory</text>
+<polyline points="266,48 268.36,101.96" stroke="#825702" stroke-width="1.25" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="268.36,105.96 278.36,115.96 268.36,125.96 258.36,115.96" fill="#f2c14e" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+<polygon points="268.36,105.96 278.36,115.96 268.36,125.96 258.36,115.96" fill="#f2c14e" stroke="#714912" stroke-width="2.3" stroke-linejoin="round"/>
+<text x="503" y="38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="20" fill="#293d9a">Government</text>
+<text x="503" y="61" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="20" fill="#293d9a">Buildings</text>
+<polyline points="507,70 522,94" stroke="#485eae" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="427,219 547,219" stroke="#505e7b" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="427,214 427,220" stroke="#505e7b" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="487,214 487,220" stroke="#505e7b" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="547,214 547,220" stroke="#505e7b" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="487" y="244" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="500" font-size="20" fill="#505e7b">250 m</text>
+<text x="33" y="39" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="20" fill="#101b42">N</text>
+<polyline points="33,55 33,81" stroke="#101b42" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="33,46 28,62 38,62" fill="#101b42" stroke="none" stroke-width="0.9" stroke-linejoin="round"/>
+</g>
+<text x="24" y="311" text-anchor="start" font-family="Georgia, Times New Roman, serif" font-weight="600" font-size="25" fill="#101b42">Gore’s view</text>
+<polyline points="32,351 544,351" stroke="#c1cada" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="32" cy="351" r="3" fill="#505e7b" stroke="none" stroke-width="1"/>
+<circle cx="544" cy="351" r="3" fill="#505e7b" stroke="none" stroke-width="1"/>
+<rect x="307" y="334" width="63.7" height="28" fill="#bdc6df"/>
+<rect x="370.71" y="334" width="48.29" height="28" fill="#293d9a"/>
+<polygon points="307,334 314,328 414,328 419,334" fill="#697db8" stroke="none" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="323.25,334 338.85,322 354.46,334" fill="#141d5c" stroke="none" stroke-width="0.9" stroke-linejoin="round"/>
+<rect x="309" y="341" width="59.7" height="1.3" fill="#7788b8"/>
+<rect x="372.71" y="341" width="44.29" height="1.3" fill="#91a4e7"/>
+<rect x="309" y="348" width="59.7" height="1.3" fill="#7788b8"/>
+<rect x="372.71" y="348" width="44.29" height="1.3" fill="#91a4e7"/>
+<rect x="309" y="355" width="59.7" height="1.3" fill="#7788b8"/>
+<rect x="372.71" y="355" width="44.29" height="1.3" fill="#91a4e7"/>
+<rect x="335.35" y="352" width="7" height="10" fill="#505e7b"/>
+<polygon points="492.46,336.5 504.96,349 492.46,361.5 479.96,349" fill="#f2c14e" stroke="#ffffff" stroke-width="6.25" stroke-linejoin="round"/>
+<polygon points="492.46,336.5 504.96,349 492.46,361.5 479.96,349" fill="#f2c14e" stroke="#714912" stroke-width="2.88" stroke-linejoin="round"/>
+<text x="24" y="418" text-anchor="start" font-family="Georgia, Times New Roman, serif" font-weight="600" font-size="25" fill="#101b42">From the spur</text>
+<polyline points="32,458 544,458" stroke="#c1cada" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="32" cy="458" r="3" fill="#505e7b" stroke="none" stroke-width="1"/>
+<circle cx="544" cy="458" r="3" fill="#505e7b" stroke="none" stroke-width="1"/>
+<rect x="307" y="441" width="67.44" height="28" fill="#bdc6df"/>
+<rect x="374.45" y="441" width="44.55" height="28" fill="#293d9a"/>
+<polygon points="307,441 314,435 414,435 419,441" fill="#697db8" stroke="none" stroke-width="0.9" stroke-linejoin="round"/>
+<polygon points="331.95,441 348.47,429 365,441" fill="#141d5c" stroke="none" stroke-width="0.9" stroke-linejoin="round"/>
+<rect x="309" y="448" width="63.44" height="1.3" fill="#7788b8"/>
+<rect x="376.45" y="448" width="40.55" height="1.3" fill="#91a4e7"/>
+<rect x="309" y="455" width="63.44" height="1.3" fill="#7788b8"/>
+<rect x="376.45" y="455" width="40.55" height="1.3" fill="#91a4e7"/>
+<rect x="309" y="462" width="63.44" height="1.3" fill="#7788b8"/>
+<rect x="376.45" y="462" width="40.55" height="1.3" fill="#91a4e7"/>
+<rect x="344.97" y="459" width="7" height="10" fill="#505e7b"/>
+<polygon points="494.51,443.5 507.01,456 494.51,468.5 482.01,456" fill="#f2c14e" stroke="#ffffff" stroke-width="6.25" stroke-linejoin="round"/>
+<polygon points="494.51,443.5 507.01,456 494.51,468.5 482.01,456" fill="#f2c14e" stroke="#714912" stroke-width="2.88" stroke-linejoin="round"/>
+<polyline points="24,386 552,386" stroke="#cdd5e3" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

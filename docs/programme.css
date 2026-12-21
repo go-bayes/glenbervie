@@ -9,3 +9,22 @@
 .programme article p{font-size:clamp(1.13rem,1.69vw,1.28rem);line-height:1.46;max-width:38em}
 .programme .shortcuts{margin-top:1.22rem}
 @media(max-width:740px){.programme .double{grid-template-columns:1fr;row-gap:2.3rem}.programme h2{font-size:clamp(2.04rem,7vw,2.5rem)}}
+
+/* three small histories from the new walk */
+.programme .questions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.25rem,3vw,3.5rem)}
+.questions .extract{aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:#f7f8fa;position:relative}
+.questions .extract img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.questions .facades img{object-position:50% 98%}
+.questions .reserves img{object-position:50% 42%}
+.questions h3{font-size:clamp(1.38rem,2.4vw,2rem);line-height:1.14}
+.questions p{margin-top:.35em}
+@media(max-width:740px){
+ .programme .questions{grid-template-columns:1fr;gap:1.5rem}
+ .programme .questions article{display:flow-root}
+ .questions .extract{width:32%;float:right;margin:.27rem 0 .43rem .84rem;aspect-ratio:1}
+ .questions .reserves img{object-position:center}
+ .questions .facades img{object-position:65% center}
+ .questions .shop img{object-position:22% center}
+ .questions h3{margin-top:0;font-size:clamp(1.3rem,5.5vw,1.77rem)}
+ .programme .questions article p{font-size:1.09rem}
+}
