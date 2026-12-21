@@ -1,0 +1,11 @@
+/* the two film pages, beside the original walks */
+.programme .double{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,4rem)}
+.programme h2{margin:.38em 0 .72em}
+.programme a:has(h3){text-decoration:none;display:block}
+.programme h3{margin:.63em 0 .36em;font-size:clamp(1.54rem,3.4vw,2.14rem);color:var(--accent)}
+.programme h3 span{font-family:var(--mono);font-size:.72em;white-space:nowrap;display:inline-block}
+.programme a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+.programme img{aspect-ratio:16/9;width:100%;height:auto;object-fit:cover;object-position:50% 45%;border-radius:4px}
+.programme article p{font-size:clamp(1.13rem,1.69vw,1.28rem);line-height:1.46;max-width:38em}
+.programme .shortcuts{margin-top:1.22rem}
+@media(max-width:740px){.programme .double{grid-template-columns:1fr;row-gap:2.3rem}.programme h2{font-size:clamp(2.04rem,7vw,2.5rem)}}
