@@ -28,3 +28,16 @@
  .questions h3{margin-top:0;font-size:clamp(1.3rem,5.5vw,1.77rem)}
  .programme .questions article p{font-size:1.09rem}
 }
+
+/* a second row of films */
+.programme-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2.1rem;border-block:1px solid var(--hair)}
+.programme-row a{display:flex;flex-direction:column;padding:1.1rem 0 .95rem;text-decoration:none;gap:.27rem}
+.programme-row span{font-size:clamp(1.15rem,2.15vw,1.44rem);line-height:1.25;color:var(--accent);font-weight:570}
+.programme-row span:after{content:' →';font-size:.85em}
+.programme-row a:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.programme-row small{font:500 .74rem/1.5 var(--mono);color:var(--ink-soft)}
+@media(max-width:740px){
+ .programme-row{grid-template-columns:1fr;gap:0}
+ .programme-row a{padding-block:.95rem;flex-flow:row wrap;justify-content:space-between;align-items:baseline;column-gap:1rem}
+ .programme-row a+a{border-top:1px solid var(--hair)}
+}

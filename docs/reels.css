@@ -55,12 +55,16 @@
 .filmheading{display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter);margin-bottom:1.7rem;align-items:end}
 .filmheading h2{margin:0}
 .widefilm>video,.picturehouse>video{max-height:82svh;max-width:100%;width:100%}
-.widefilm#pine>video{aspect-ratio:565/364}
-.widefilm#road>video,.picturehouse>video{aspect-ratio:16/9}
+.widefilm#pine>video{aspect-ratio:3/2}
+.widefilm#road>video,.widefilm#gore>video,.picturehouse>video{aspect-ratio:16/9}
 .evidence,.pause-pair{display:grid;grid-template-columns:.94fr 1.22fr;gap:var(--gutter);margin:2.3rem 0 2rem;align-items:start}
 .reels .tipcheck label{order:1}
 .reels .tipcheck figcaption{order:2}
-.tipcheck .frames{aspect-ratio:565/364}
+.tipcheck .frames{aspect-ratio:3/2}
+#gore .tipcheck .frames{aspect-ratio:16/9}
+.tipcheck .frames img{width:100%;height:100%;object-fit:contain}
+.reels .slate{font-variant-numeric:tabular-nums}
+.reels .measure,.reels .evidence p{text-wrap:pretty}
 .tipcheck .frames img+img{position:absolute;inset:0}
 .pause-pair{grid-template-columns:1fr 1fr;gap:1.2rem}
 .pause-pair figcaption{font-size:1.09rem;color:var(--ink-soft);margin:.71rem 0;line-height:1.34}
