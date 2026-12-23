@@ -41,3 +41,9 @@
  .programme-row a{padding-block:.95rem;flex-flow:row wrap;justify-content:space-between;align-items:baseline;column-gap:1rem}
  .programme-row a+a{border-top:1px solid var(--hair)}
 }
+
+.home .hero-copy .film-links {display:flex;align-items:center;flex-wrap:wrap;gap:.2rem 1.45rem}
+@media(max-width:810px){
+ .home .hero-copy .film-links {grid-area:action;justify-content:center;margin-top:.58rem}
+ .home .hero-copy .actions .film-links .step-link {margin:0}
+}
