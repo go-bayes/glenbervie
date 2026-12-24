@@ -30,6 +30,7 @@ for (const reel of reels) {
   }
   function playAt(t) {
     cue = t;
+    if (!film.hasAttribute("src")) film.src = film.dataset.film;
     cover.hidden = true;
     film.controls = true;
     applyCue();
