@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Under the roses · Glenbervie</title>
+<meta name="description" content="Turn the valley in your hand. Follow the two ridges of Honeyman’s Gully before the road, through the cutting and under Anderson Park.">
+<link rel="stylesheet" href="relief.css">
+<script src="relief.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#year">Go to the time slider</a>
+<header class="mast"><a class="brand" href="../../">Glenbervie</a><nav aria-label="Explore"><a href="#land">Land</a><a href="#cuts">Sections</a><a href="#turn">The dip</a><a href="#paths">Paths</a><a href="#sources">Sources</a></nav></header>
+<main>
+<header class="intro">
+<p class="kicker">Workshop &nbsp; / &nbsp; Wellington Botanic Garden</p>
+<h1>Under the roses</h1>
+<p class="lead">Stand by the fountain in the rose garden. A stream once passed through the hollow ahead of you. Part of the hill on the other side now lies under the playing field.</p>
+</header>
+<p id="loading" role="status">Opening the seven views…</p>
+<noscript><p>The relief needs JavaScript. The photographs, findings and source notes below are still available.</p></noscript>
+<section id="land" class="panel interactive" aria-labelledby="landtitle" hidden>
+<div class="time">
+<div class="choice"><h2 id="landtitle">Before 1885</h2><span class="badge" id="kind"></span></div>
+<div class="rail"><button id="prev" aria-label="Previous period">←</button><input id="year" type="range" min="0" max="6" step="1" value="0" aria-label="Period shown in the model and sections"><button id="next" aria-label="Next period">→</button></div>
+<div id="years" class="tabs" role="group" aria-label="Choose a period"></div>
+</div>
+<div class="model">
+<div>
+<div id="pane">
+<canvas id="relief" role="img" aria-label="Three-dimensional view of the western ridge, eastern ridge and gully floor. Use the controls below to rotate and inspect it."></canvas>
+<div class="rubric"><span id="viewTag"></span><span id="scale">50 m</span></div>
+</div>
+<div class="tools" role="group" aria-label="Views across the gully"><button data-view="hill">Tinakori Hill</button><button data-view="city">City</button><button data-view="cottage">Cottage</button><button data-view="plan">North up</button></div>
+<p class="hint"><b>Q</b> marks the photograph stop. <b>X</b> marks a possible lookout. Yellow follows your selection. Drag to turn the land. Tap a point to check its height. Routes and letters show positions in plan and can appear through a hill.</p>
+<details class="settings"><summary>Adjust the view and overlays</summary>
+<label>Turn <input id="bearing" type="range" min="-180" max="180" step="1" value="0"></label>
+<label>Look down <input id="tilt" type="range" min="15" max="90" value="46"></label>
+<div class="checks"><label><input id="marks" type="checkbox" checked> Landmarks</label>
+<label><input id="curves" type="checkbox" checked> 10 m contours</label>
+<label><input id="dispute" type="checkbox"> Where models disagree</label>
+<label><input id="outline" type="checkbox" checked> Field outline</label>
+<label><input id="oldPaths" type="checkbox"> 1875 paths and stream</label><label><input id="transect" type="checkbox"> Section line</label></div>
+<p id="legend" class="hint"></p></details>
+</div>
+<div class="comment">
+<h3 id="story"></h3><p id="caption"></p>
+<div class="inspect">
+<label for="site">Keep a place in sight</label><select id="site"></select>
+<p class="level" id="height"></p><p class="small" id="siteInfo"></p>
+<p class="hint" id="spot"></p>
+<div id="slopeTest" hidden><label><input type="checkbox" id="shelf"> Try the higher bank</label>
+<p class="hint">Two photographs suggest that the bank may have stood higher here. Trees make it hard to match the same patch of earth in both. The higher version adds about four metres at the yellow point. Neither version gives a surveyed height.</p></div>
+</div>
+<p class="hint" id="about"></p>
+<p class="hint">Working reconstruction. The old crest, depth of the hollow and several camera positions remain open to revision.</p>
+</div>
+</div>
+<div class="route">
+<h3>Follow a camera</h3><p>The films cross the same landscape at different dates. Pick a route, then move along it. The ray shows which way the camera looks.</p>
+<div class="tools" id="routes" role="group" aria-label="Film routes"></div>
+<p id="overview" class="small" hidden><span>Blue · Gully</span>　<span>Red · Pine Hill</span>　<span>Brown · Road</span><br>Three camera routes on one 1902 model for orientation. The films represent different dates. The break in blue is a change of camera.</p>
+<div id="scrubber" hidden>
+<div class="rail"><output id="beat" for="progress"></output><input type="range" min="0" max="100" id="progress" step="0.1" value="0" aria-label="Camera time"><a id="film" href="../../">Film ↗</a></div>
+<div class="tabs" id="stops"></div><p class="small" id="routeNote"></p>
+</div>
+</div>
+</section>
+<section id="cuts" class="entry interactive" aria-labelledby="cuttitle" hidden>
+<p class="kicker">01 &nbsp; / &nbsp; Across the land</p><h2 id="cuttitle">Where did the ground go?</h2>
+<p id="sectionLead" class="lead"></p>
+<div class="tools" id="sect" role="group" aria-label="Choose a section"><button data-cut="gully">From the fountain</button><button data-cut="ridge">Along the high walk</button><button data-cut="across">Ridge to ridge</button></div>
+<div class="block"><div class="rail"><strong id="shortDate"></strong><input type="range" id="period" min="0" max="6" value="0" step="1" aria-label="Period for this section and the relief"><label><input id="compare" type="checkbox" checked> Today</label></div>
+<div class="tools" id="rows" role="group" aria-label="East-west cross-section"></div>
+<canvas id="profile" role="img" aria-label="Section through the ground. Each period has a fixed scale. Measurements are given below."></canvas>
+<div class="key"><span class="solidkey" id="sectionKey"></span><span class="dashkey" id="modernKey">2019–20</span><span class="pointkey" id="pointsKey">Survey readings</span></div>
+<p class="hint" id="sectionNote"></p>
+</div>
+<p id="learn"></p>
+<a class="back" href="#land" id="lineLink">Show this section on the land ↑</a>
+</section>
+
+<section class="entry" id="turn" aria-labelledby="turntitle">
+<p class="kicker">02 &nbsp; / &nbsp; The western ridge</p><h2 id="turntitle">What lay beyond the lookout?</h2>
+<p class="lead">The walker has already dipped and climbed again when the harbour opens up. Now turn towards the cutting. Was there a second hollow ahead?</p>
+<div class="duet"><div>
+<figure><div class="plate">
+<svg id="print" viewBox="0 0 2650 2189" aria-label="A view from Tinakori Hill across the light face of the cutting, with trees on the ridge above it." role="img"><image href="../../plates/spur-2650.webp" width="2650" height="2189"/><g id="guide"></g></svg>
+</div>
+<figcaption><a href="https://natlib.govt.nz/records/22910829"><i>View of Thorndon</i></a> · about 1905 · Alexander Turnbull Library, 1/2-052464-F</figcaption></figure>
+<div class="tools interactive" hidden><button id="detail">Enlarge the cutting</button><button id="pin" aria-pressed="false">Show the test point</button></div>
+</div><div>
+<h3>Twenty metres beyond X</h3>
+<p>Start at one possible place for the artist to stand. Imagine a straight line to the spot where the road would cut the ridge. Choose a descent and watch where one point on that line would fall in the photograph.</p>
+<div id="shapes" role="group" aria-label="Possible descent" class="tools interactive" hidden><button data-shape="G">Gradual</button><button data-shape="H">Steep, then up</button><button data-shape="P">Earlier model</button></div>
+<div class="interactive" hidden><canvas id="saddle" role="img" aria-label="Different possible slopes from the lookout down towards the cutting. The chart stops 27 metres along the section."></canvas>
+<p id="variant" aria-live="polite" class="small"></p></div>
+<p>Both alternatives try to reach a possible fork beyond the cutting. The line runs about 22° east of north. A walker could have turned off it, including towards the north-west. No continuous trail has been established here.</p>
+</div></div>
+<details><summary>Which slope fits the photographs better?</summary>
+<p>At the test point, the two trials land about 74 pixels apart in this copy of the photograph. The gentler slope puts the point near a pale edge. But the same edge could belong to ground roughly 17 metres farther away on the steeper trial.</p>
+<p>A second clue comes from a pair of photographs in the William Williams collection. If we have matched the same crest in both, the steeper trial puts it nearly four metres too low. The gentle trial and the earlier model come within about half a metre. A shallower hollow is still possible.</p>
+<p>The first 27 metres of our line fall within both outward photographs. In all three trials a nearer bank hides every sample from both cameras. Trees could hide more. The view from Tinakori Hill clears the bank.</p>
+<p><a href="https://natlib.govt.nz/records/22897104">William Williams collection ↗</a>　<a href="https://natlib.govt.nz/records/23020366">Davis, looking out ↗</a>　<a href="https://www.canterburystories.nz/collections/archives/archive892/ccl-cs-11781">May 1902, looking out ↗</a></p>
+</details>
+</section>
+<section id="paths" class="entry" aria-labelledby="pathtitle">
+<p class="kicker">03 &nbsp; / &nbsp; The 1875 plan</p>
+<h2 id="pathtitle">Two ways round Pine Hill</h2>
+<p class="lead">Follow the dotted path on John Buchanan’s plan. It crosses the stream soon after the fork. The walk in the film takes the high ground.</p>
+<div id="pathStudy" class="duet interactive" hidden>
+<div>
+<div class="paper"><canvas id="lines" role="img" aria-label="North-up diagram. A dotted path runs between the crest walk to the west and the winding Wai Piro stream to the east."></canvas></div>
+<p class="hint">North up · the line across the slope measures the relative height of the dotted path. Switch layers to follow one line.</p>
+</div>
+<div>
+<div class="checks layers">
+<label class="high"><input id="highPath" type="checkbox" checked> High walk in the film</label>
+<label class="dots"><input id="pinePath" type="checkbox" checked> Dotted Pine Hill Path</label>
+<label class="water"><input id="river" type="checkbox" checked> Wai Piro and a side stream</label>
+<label class="long"><input id="longPath" type="checkbox" checked> Glenbervie and Serpentine paths</label>
+</div>
+<h3>How far up the slope?</h3>
+<div class="tools" id="stations" role="group" aria-label="High walk stations"></div>
+<div class="level" id="fraction"></div>
+<p id="percent" class="small" aria-live="polite"></p>
+<p class="hint">Approximate plan redrawn from Buchanan. We combined the ink positions with two models of the earlier ground. The stream helped shape those models, so agreement is partly built in.</p>
+<a class="back" id="follow" href="#land">Trace the lines on the relief ↑</a>
+</div></div>
+<p>On a section from the photographic viewpoint towards the mapped stream, the dots sit roughly a quarter to a third of the way up the modelled slope. At the end towards X they are almost at stream level. To the south the path climbs much higher.</p>
+<p>At the photograph stop, the nearest part of the dotted path lies about 50 to 56 metres away on the map. That range comes from six ways of fitting the old plan to modern ground. A printed path need not have been open.</p>
+<p><a href="https://natlib.govt.nz/records/38994154">John Buchanan, <i>Colonial Botanic Garden, Wellington</i>, 1875 · Alexander Turnbull Library ↗</a></p>
+<details class="evidence"><summary>Has the surviving ridge been levelled too?</summary>
+<h3>Across the herb garden</h3>
+<p>Near the north end of the beds, two places just over seven metres apart stood on different contours in 1931. Today the ground between them is almost level.</p>
+<div class="bars" aria-label="Difference in height between two places near the herb garden"><p><b>1931</b><span></span>3.05 m</p><p><b>2019–20</b><span></span>0.29 m</p><p><b>2025</b><span></span>0.04 m</p></div>
+<p>The numbers compare the same locations on paper and in two laser surveys. Shifting both points together by up to four metres still left a smaller fall in the modern surveys. Small differences are sensitive to how the maps line up.</p>
+<p>The walk still drops about two metres along its length. We can say that this patch has flattened across the slope since 1931. We have yet to date the change or explain it.</p>
+<p class="hint"><a href="https://archivesonline.wcc.govt.nz/nodes/view/811124">Council plan 7587</a> · Wellington City Council, CC BY 3.0 NZ. Modern LiDAR by Aerial Surveys, distributed by Toitū Te Whenua LINZ, <a href="https://data.linz.govt.nz/layer/105023-wellington-city-lidar-1m-dem-2019-2020/">2019–20</a> and <a href="https://data.linz.govt.nz/layer/123810-wellington-city-dem-and-dsm-lidar-1m-tile-index-2025/">2025</a>, CC BY 4.0.</p></details>
+</section>
+<section id="sources" class="entry">
+<p class="kicker">04 &nbsp; / &nbsp; Evidence</p><h2>How to read the heights</h2>
+<div class="duet"><div><h3>One site, different levels</h3>
+<p>The relief uses a sample every six metres. A narrow stream bed can fit between two points. The section from the fountain uses closer samples to keep the shape of the hollow.</p>
+<p>Earlier heights are estimates in metres, brought as close as possible to the modern New Zealand vertical datum. The old road plans and later council records used different references.</p></div>
+<div><h3>What stays fixed?</h3>
+<p>Each date uses the same plan coordinates and scale. The view changes in steps because the land between records remains uncertain. A blank is a gap in the evidence. The lines of the films show where we placed the cameras.</p>
+<p>At X, one model for 1891 gives 65.3 metres and another gives 71.2. That difference is a disagreement about one hill. We use the higher trial here. The walk has its own ground profile.</p></div></div>
+<details id="credits"><summary>Surveys, newspapers and image credits</summary><div id="sourcesList"></div>
+<p><a href="https://archivesonline.wcc.govt.nz/nodes/view/811124">1931 survey · Wellington City Council Archives</a> &nbsp; <a href="https://data.linz.govt.nz/layer/105023-wellington-city-lidar-1m-dem-2019-2020/">Modern ground · Toitū Te Whenua LINZ</a></p>
+</details>
+<p class="small">If you recognise a turn in the path, a photograph of the skyline from there would help. <a href="mailto:joseph.bulbulia@gmail.com?subject=Glenbervie%20gully%20study">Share an observation ↗</a></p>
+</section>
+</main>
+<footer><a href="../../">← Return to Glenbervie</a><a href="#land">Back to the relief ↑</a></footer>
+</body></html>
