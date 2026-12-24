@@ -233,11 +233,46 @@ html:not(.films-active) .cover[hidden]+p{margin:0}
 
 @media(max-width:740px){
  .opening{row-gap:0}
- .prologue{display:contents}
- .prologue .kicker{grid-row:1}
- .prologue h1{grid-row:2}
- .opening .window{grid-row:3;margin:.05rem 0 1.4rem}
  .opening .angles{margin-bottom:.65rem}
  .history h2{margin-bottom:.28em}
 }
 @media(max-width:365px){.actions a{font-size:.82rem}}
+
+/* the letter pairs the two parts of the story with the pictures joseph chose. */
+.opening{grid-template-areas:"heading today" "opening today";grid-template-rows:auto auto;row-gap:0;align-items:start;padding-bottom:clamp(26px,3.4vw,50px)}
+.prologue{grid-area:heading;display:block;padding-bottom:0}
+.opening-copy{grid-area:opening}
+.window{grid-area:today;align-self:start;margin-top:1.9em}
+.letter p{text-wrap:pretty}
+.letter{font-size:clamp(1.04rem,1.34vw,1.18rem);line-height:1.6;color:#252f40}
+.letter .passage+.passage,.letter p+p{margin-top:.97em}
+.letter .first,.letter .recognition{font-family:var(--display);font-size:clamp(1.2rem,1.56vw,1.4rem);font-weight:410;line-height:1.45;letter-spacing:-.013em;color:var(--ink);font-optical-sizing:auto}
+.letter .passage{max-width:54ch}
+.second{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);grid-template-areas:"print find" "print end";column-gap:clamp(36px,5vw,74px);row-gap:1em;align-items:start;padding-block:clamp(25px,3.5vw,50px) clamp(39px,5vw,74px);border-top:1px solid var(--rule)}
+.discovery{grid-area:find}
+.letter-end{grid-area:end}
+.signature{margin-top:1.4em;font-family:var(--display);font-size:1.2rem}
+.signature a{font:430 .98rem/1.45 var(--sans);overflow-wrap:anywhere}
+#outward{grid-area:print;margin-top:.32em}
+#outward img{display:block;width:100%;height:auto}
+#outward figcaption,.letter figcaption{line-height:1.55}
+.study{grid-template-areas:"head links";grid-template-rows:auto;align-items:start}
+.study .links{margin-top:.2em}
+.study header p:last-child{font-size:1.06rem}
+.study header>p:last-child{font-size:1rem;margin-top:1.12em}
+#angles .kicker+h2{margin-bottom:.4em}
+#land .lede{margin-bottom:.8rem}
+@media(min-width:971px){.window{position:sticky;top:22px}}
+@media(max-width:1000px){
+ .opening{grid-template-areas:"heading heading" "opening today";column-gap:4.5vw}
+ .window{margin-top:0}
+ .second{column-gap:4.5vw}
+}
+@media(max-width:740px){
+ .opening{grid-template-areas:"heading" "today" "opening";row-gap:0;padding-top:24px}
+ .opening .window{margin:.08em 0 1.4rem}
+ .second{grid-template-columns:minmax(0,1fr);grid-template-areas:"find" "print" "end";row-gap:1.1em}
+ .letter{font-size:1.045rem;line-height:1.59}
+ .letter .first,.letter .recognition{font-size:1.21rem;line-height:1.44}
+ .study{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "links";row-gap:1.2em}
+}
