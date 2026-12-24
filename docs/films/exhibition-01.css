@@ -1,0 +1,50 @@
+/* use the exhibition palette without changing the colours of historical evidence */
+main > article {scroll-margin-top: 12rem}
+:root {
+  --paper: #f6f7fb;
+  --ink: #151923;
+  --spruce: #304e81;
+  --quiet: #465063;
+  --rule: #c4ccdd;
+  --rust: #775800;
+  --film: #10141c;
+}
+.mast .brand img {width: 2.48rem; height: auto}
+.mast .brand:hover, .mast nav a:hover {color: #141d5c}
+.mast nav a[aria-current]::after {background: #cfac4e; height: 3px}
+.titles .label i {background: #e5c56b}
+.start .playicon {background: #fff; color: var(--ink)}
+.start:hover .playicon {background: #e5c56b}
+.story > h2.label {font: var(--caps); color: var(--spruce); align-self: start; letter-spacing: .095em}
+.bylines p, .bylines p + p {margin: 0 0 .55em; font: var(--ui); line-height: 1.55}
+.bylines strong {color: var(--ink)}
+.story p a[href^="mailto:"] {overflow-wrap: anywhere}
+:focus-visible {outline-color: #2b3aa0}
+.screen :focus-visible {outline-color: #ffda6b}
+/* name each edition even while the poster is hidden */
+.ridge-takes {display: grid; grid-template-columns: 1fr 1.28fr 1fr; column-gap: .6rem; align-items: stretch}
+.ridge-takes a {display: grid; grid-template-rows: 1fr auto auto; align-items: start; align-content: start; text-align: left; gap: .16rem; padding: .48rem .12rem; line-height: 1.22; min-width: 0}
+.ridge-takes b {font-weight: 570; text-wrap: balance}
+.ridge-takes a[aria-current] b {font-weight: 730}
+.ridge-takes small {color: var(--quiet); font-size: .86rem; font-weight: 450}
+.film-origin {font: var(--ui); color: var(--quiet); font-size: .94rem; margin-top: .68rem; line-height: 1.42}
+.trace-links {display: flex; flex-wrap: wrap; column-gap: 1.2rem; align-items: center; margin-block: .85rem; font: var(--ui)}
+.trace-links a {display: inline-flex; align-items: center; min-height: 44px}
+@media (max-width: 600px) {
+  .ridge-takes {padding-block: .24rem .12rem; column-gap: .34rem}
+  .ridge-takes a {font-size: clamp(.8rem, 3.65vw, .95rem)}
+  .ridge-takes small {font-size: .78rem; text-wrap: balance}
+  .film-origin {font-size: .86rem; margin-top: .5rem}
+}
+@media (max-width: 500px) {
+  .mast .town {display:none}
+  .mast {padding-top: .68rem; padding-bottom: .4rem; row-gap: .18rem}
+  .mast .brand img {width: 2.15rem}
+  .mast nav a {min-height: 44px; display: flex; align-items: center}
+}
+.mast .brand img {display: block}
+.score-pick,.tabs {background: #e9ecf1}
+:where(.score-pick,.fadebar,.tabs) button[aria-pressed=false]:hover {background: #d6dcee}
+@media (max-width: 370px) {
+  .ridge-takes small {min-height: 2.5em}
+}
