@@ -17,13 +17,14 @@
 <header class="intro">
 <p class="kicker">Workshop &nbsp; / &nbsp; Wellington Botanic Garden</p>
 <h1>Under the roses</h1>
-<p class="lead">Stand by the fountain in the rose garden. A stream once passed through the hollow ahead of you. Part of the hill on the other side now lies under the playing field.</p>
+<p class="lead">Stand by the fountain in the rose garden. A stream once ran through the hollow ahead of you. To make Anderson Park, workers cut earth from the ridge and tipped it into the gully.</p>
 </header>
 <p id="loading" role="status">Opening the seven views…</p>
 <noscript><p>The relief needs JavaScript. The photographs, findings and source notes below are still available.</p></noscript>
 <section id="land" class="panel interactive" aria-labelledby="landtitle" hidden>
 <div class="time">
 <div class="choice"><h2 id="landtitle">Before 1885</h2><span class="badge" id="kind"></span></div>
+<p class="hint">Move through time. Keep your eye on the ridge as the first road cuts through it and the playing field spreads across the hollow.</p>
 <div class="rail"><button id="prev" aria-label="Previous period">←</button><input id="year" type="range" min="0" max="6" step="1" value="0" aria-label="Period shown in the model and sections"><button id="next" aria-label="Next period">→</button></div>
 <div id="years" class="tabs" role="group" aria-label="Choose a period"></div>
 </div>
@@ -40,7 +41,6 @@
 <label>Look down <input id="tilt" type="range" min="15" max="90" value="46"></label>
 <div class="checks"><label><input id="marks" type="checkbox" checked> Landmarks</label>
 <label><input id="curves" type="checkbox" checked> 10 m contours</label>
-<label><input id="dispute" type="checkbox"> Where models disagree</label>
 <label><input id="outline" type="checkbox" checked> Field outline</label>
 <label><input id="oldPaths" type="checkbox"> 1875 paths and stream</label><label><input id="transect" type="checkbox"> Section line</label></div>
 <p id="legend" class="hint"></p></details>
@@ -51,15 +51,13 @@
 <label for="site">Keep a place in sight</label><select id="site"></select>
 <p class="level" id="height"></p><p class="small" id="siteInfo"></p>
 <p class="hint" id="spot"></p>
-<div id="slopeTest" hidden><label><input type="checkbox" id="shelf"> Try the higher bank</label>
-<p class="hint">Two photographs suggest that the bank may have stood higher here. Trees make it hard to match the same patch of earth in both. The higher version adds about four metres at the yellow point. Neither version gives a surveyed height.</p></div>
 </div>
 <p class="hint" id="about"></p>
 <p class="hint">Working reconstruction. The old crest, depth of the hollow and several camera positions remain open to revision.</p>
 </div>
 </div>
 <div class="route">
-<h3>Follow a camera</h3><p>Choose a film and move along its route. The short line points where you’re looking. We’ve laid the routes on the relief to compare them. In places the ground we built for a film differs from the ground shown here.</p>
+<h3>Follow a camera</h3><p>Choose a walk and move along it. The short line shows where the camera looks. The routes mark positions on a map. The ground in each film was modelled separately.</p>
 <div class="tools" id="routes" role="group" aria-label="Film routes"></div>
 <p id="overview" class="small" hidden><span>Blue · Gully</span>　<span>Red · Pine Hill</span>　<span>Brown · Road</span><br>Three camera routes on one 1902 model for orientation. The films represent different dates. The break in blue is a change of camera.</p>
 <div id="scrubber" hidden>
@@ -133,17 +131,15 @@
 <p class="lead">From the Pine Hill photograph, walk north-east towards the harbour. For the first 60 metres the film keeps you close to the crest. Just before the dip, the path slips onto the Tinakori side.</p>
 <div class="block">
 <div id="trackCuts" class="tools" role="group" aria-label="Choose a place along the Pine Hill walk"></div>
-<canvas id="bankProfile" role="img" aria-label="Cross-section left and right of the walker. The solid line is the ground used for the film. The dashed line is the older relief at the same spot."></canvas>
-<div class="key"><span class="solidkey">Pine Hill film</span><span class="dashkey">Earlier relief</span><span class="pointkey">Walker’s feet</span></div>
+<canvas id="bankProfile" role="img" aria-label="Cross-section left and right of the walker. The blue line follows the ground used for the film. Tinakori Road is to your left and the gully to your right."></canvas>
+<div class="key"><span class="solidkey">Pine Hill film</span><span class="pointkey">Walker’s feet</span></div>
 <p class="small" aria-live="polite" id="whereStep"></p>
 <a class="back" id="locateStep" href="#land">Find this section on the relief ↑</a>
 </div>
-<h3>Two versions of the same hill</h3>
-<p>At the photograph stop and the lookout, the two reconstructions come within half a metre of each other. Between them the difference reaches about nine metres. A finer grid alone can’t explain it.</p>
-<p>Which photographs show the ground between those two stops? A side view of the crest with a recognisable roof below it could help us decide how fast it fell away.</p>
-<details id="levels"><summary>Follow both versions from Q to X</summary>
-<canvas id="longProfile" role="img" aria-label="Along the walk the two profiles start close together. Near 30 metres the film lies roughly 9 metres higher than the relief. They come together again at the lookout."></canvas>
-<p class="hint">Distances run along the film route from Q. Heights use a different scale. The older relief has a point every six metres. Taking the same samples from the film changes the route heights by half a metre at most at the places we checked. The biggest differences come from how we shaped the ground.</p></details>
+<details id="levels"><summary>Follow the ridge from photograph to painting</summary>
+<canvas id="longProfile" role="img" aria-label="Along the reconstructed walk the ridge drops from the photograph to a low point about 67 metres along, then rises towards a possible lookout."></canvas>
+<p class="hint">The blue line follows the walk we filmed. The dot marks your chosen spot. Distances run from the photograph at Q. Heights use a different scale.</p>
+<p>How steep was the dip? A side view with a familiar roof below the crest could help us trace the slope between the two views.</p></details>
 </section>
 <section class="entry" id="turn" aria-labelledby="turntitle">
 <p class="kicker">02 &nbsp; / &nbsp; The western ridge</p><h2 id="turntitle">What lay beyond the lookout?</h2>
@@ -157,15 +153,15 @@
 </div><div>
 <h3>Twenty metres beyond X</h3>
 <p>Start at X, a possible spot for Harry Gore to have stood. Look towards the place where Glenbervie Road cut the ridge. Choose a descent and watch where one point on that line would fall in the photograph.</p>
-<div id="shapes" role="group" aria-label="Possible descent" class="tools interactive" hidden><button data-shape="G">Gradual</button><button data-shape="H">Steep, then up</button><button data-shape="P">Earlier model</button></div>
+<div id="shapes" role="group" aria-label="Possible descent" class="tools interactive" hidden><button data-shape="G">Gradual</button><button data-shape="H">Steep, then up</button></div>
 <div class="interactive" hidden><canvas id="saddle" role="img" aria-label="Different possible slopes from the lookout down towards the cutting. The chart stops 27 metres along the section."></canvas>
 <p id="variant" aria-live="polite" class="small"></p></div>
 <p>Both alternatives try to reach a possible fork beyond the cutting. The line runs about 22° east of north. A walker could have turned off it, including towards the north-west. No continuous trail has been established here.</p>
 </div></div>
 <details><summary>Which slope fits the photographs better?</summary>
 <p>The two slopes put the gold ring in visibly different places. The gentler slope puts the point near a pale edge. But the same edge could belong to ground roughly 17 metres farther away on the steeper trial.</p>
-<p>A second clue comes from a pair of photographs in the William Williams collection. If we have matched the same crest in both, the steeper trial puts it nearly four metres too low. The gentle trial and the earlier model come within about half a metre. A shallower hollow is still possible.</p>
-<p>The first 27 metres of our line fall within both outward photographs. In all three trials a nearer bank hides every sample from both cameras. Trees could hide more. The view from Tinakori Hill clears the bank.</p>
+<p>A second clue comes from a pair of photographs in the William Williams collection. If we have matched the same crest in both, the steeper trial puts it nearly four metres too low. The gentler slope comes within about half a metre. A shallower hollow is still possible.</p>
+<p>The first 27 metres of our line fall within both outward photographs. In both cases a nearer bank hides this stretch from the two cameras. Trees could hide more. The view from Tinakori Hill clears the bank.</p>
 <p><a href="https://natlib.govt.nz/records/22897104">William Williams collection ↗</a>　<a href="https://natlib.govt.nz/records/23020366">Davis, looking out ↗</a>　<a href="https://www.canterburystories.nz/collections/archives/archive892/ccl-cs-11781">May 1902, looking out ↗</a></p>
 </details>
 </section>
@@ -211,7 +207,7 @@
 <p>Earlier heights are estimates in metres, adjusted as far as we can to the reference level used by modern New Zealand surveys. The old road plans and later council records used different references.</p></div>
 <div><h3>What stays fixed?</h3>
 <p>Each date uses the same plan coordinates and scale. The view changes in steps because the land between records remains uncertain. A blank is a gap in the evidence. The lines of the films show where we placed the cameras.</p>
-<p>At X, one model for 1891 gives 65.3 metres and another gives 71.2. That difference is a disagreement about one hill. We use the higher trial here. You can compare this relief with the <a href="#descent">ground in the Pine Hill film</a>.</p></div></div>
+<p>The point marked X is one possible place to stand for the harbour view. Follow the <a href="#descent">Pine Hill walk</a> to see how the ground rises towards it. The painting alone cannot fix the spot or the height.</p></div></div>
 <details id="credits"><summary>Surveys, newspapers and image credits</summary><div id="sourcesList"></div>
 <p><a href="https://archivesonline.wcc.govt.nz/nodes/view/811124">1931 survey · Wellington City Council Archives</a> &nbsp; <a href="https://data.linz.govt.nz/layer/105023-wellington-city-lidar-1m-dem-2019-2020/">Modern ground · Toitū Te Whenua LINZ</a></p>
 </details>
