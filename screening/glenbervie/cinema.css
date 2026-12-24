@@ -287,3 +287,45 @@ html:not(.films-active) .cover[hidden]+p{margin:0}
 .old-pair figcaption{line-height:1.6;flex:1}
 .old-pair figure>a:last-child,.back-to-print{display:inline-block;margin-top:.65rem;font-size:1rem}
 @media(max-width:740px){.old-pair{grid-template-columns:1fr;gap:1.8rem}.old-pair figure>a:first-child{aspect-ratio:auto}}
+
+/* the reader can keep the whole garden in view while changing dates */
+.terrain-panel .map-links{display:flex;justify-content:space-between;gap:1.6rem}
+.terrain-panel .further{gap:.6rem;flex:1}
+.terrain-panel .further span{align-self:center}
+#mini-dates .years{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch}
+#mini-dates .years button{padding:.28rem .18rem;min-height:42px;line-height:1.25}
+#land #ground-story{max-width:none;min-height:0}
+#land .relief-figure{position:relative}
+#land #face{min-width:6.9em}
+#workshop .survey-example{margin:1.6rem 0 0;max-width:25rem;display:grid;grid-template-columns:minmax(0,.89fr) minmax(0,1fr);gap:14px;align-items:center}
+#workshop .survey-example figcaption{font-size:.86rem;line-height:1.47;padding:0;margin:0}
+@media(min-width:741px){
+ .terrain{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "draw" "controls";grid-template-rows:auto;gap:0;padding-block:clamp(32px,3.7vw,58px)}
+ .terrain-intro{display:grid;grid-template-columns:1fr 1.23fr;grid-template-rows:auto 1fr;column-gap:4vw;align-items:start;padding-bottom:1.5rem}
+ .terrain-intro h2{max-width:none;line-height:1.03;margin-bottom:0;letter-spacing:-.034em}
+ .terrain-intro .lede{grid-column:2;grid-row:1/3;max-width:61ch;align-self:center}
+ #land .lede{margin:0}
+ #terrain{height:clamp(375px,53svh,635px)}
+ .turns{position:absolute;right:1rem;bottom:1rem;padding:0}
+ #mini-dates{display:grid;grid-template-columns:1fr;grid-template-areas:"controls" "years" "info"}
+ #mini .when{position:absolute;top:1rem;left:1rem;display:grid;justify-items:start;gap:0;margin:0;text-shadow:#edf1f6 0 0 3px;pointer-events:none}
+ #mini .when span{font-size:.79rem;background:#edf1f6dd;padding:1px 5px;margin-left:-5px;border-radius:2px}
+ #land{position:relative}
+ #mini-dates .rail{grid-area:controls;margin:.85rem 0 .5rem}
+ #mini-dates .years{grid-area:years}
+ #land #ground-story{grid-area:info;display:grid;grid-template-columns:1fr 2.1fr;gap:1rem;align-items:baseline;padding-top:1.35rem;min-height:6.2rem}
+ #land #chapter{font-size:clamp(1.25rem,2vw,1.6rem);margin:0}
+ .terrain-panel .map-links{gap:2.6rem}
+ .terrain-panel .further{font-size:1.07rem}
+}
+@media(max-width:800px){
+ #mini-dates .years button{font-size:.8rem}
+}
+@media(max-width:740px){
+ #mini-dates .years{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #mini-dates .years button:last-child{grid-column:span 2}
+ .terrain-panel .map-links{display:block}
+ #measure{font-size:.76rem}
+ #land .when{align-items:baseline;min-height:1.8rem}
+}
+@media(max-width:365px){#workshop .survey-example{grid-template-columns:1fr}}

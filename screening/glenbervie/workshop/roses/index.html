@@ -5,69 +5,127 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Under the roses · Glenbervie</title>
-<meta name="description" content="Turn the valley in your hand. Follow the two ridges of Honeyman’s Gully before the road, through the cutting and under Anderson Park.">
+<meta name="description" content="Follow Wellington’s Botanic Garden from the stream in Honeyman’s Gully to today’s rose beds. Compare the photographs, the ground and the films.">
 <link rel="stylesheet" href="relief.css">
+<link rel="stylesheet" href="atlas.css">
+<script src="surface.js" defer></script>
+<script src="sections.js" defer></script>
+<script src="atlas.js" defer></script>
 <script src="relief.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#year">Go to the time slider</a>
-<header class="mast"><a class="brand" href="../../">Glenbervie</a><nav aria-label="Explore"><a href="#land">Land</a><a href="#inward">1902</a><a href="#cuts">Sections</a><a href="#descent">Dip</a><a href="#turn">Spur</a><a href="#paths">Paths</a><a href="#sources">Sources</a></nav></header>
+<header class="mast"><a class="brand" href="../../">Glenbervie</a><nav aria-label="Explore"><a href="#land">3D map</a><a href="#pictures">The photographs</a><a href="#works">The earthworks</a><a href="#paths">Pine Hill</a><a href="../../#films">Films</a></nav></header>
 <main>
 <header class="intro">
 <p class="kicker">Workshop &nbsp; / &nbsp; Wellington Botanic Garden</p>
 <h1>Under the roses</h1>
-<p class="lead">It’s a short, level walk from the fountain in the rose garden to the far end of Anderson Park. We wanted to know what that walk would have been like when there was still a stream at the bottom of the gully.</p>
+<p class="lead">It’s a short, level walk from the fountain in the rose garden to the far end of Anderson Park. We wanted to know what that walk would have been like when the Wai Piro stream ran through Honeyman’s Gully.</p>
 </header>
-<p id="loading" role="status">Opening the seven views…</p>
+<p class="outside" id="loading" role="status">Opening the seven views…</p>
 <noscript><p>The relief needs JavaScript. The photographs, findings and source notes below are still available.</p></noscript>
-<section id="land" class="panel interactive" aria-labelledby="landtitle" hidden>
-<div class="time">
-<div class="choice"><h2 id="landtitle">Before 1885</h2><span class="badge" id="kind"></span></div>
-<p class="hint">The slider changes the year. We’ve kept the markers in the same places so you can follow what happened to one small patch of ground.</p>
-<div class="rail"><button id="prev" aria-label="Previous period">←</button><input id="year" type="range" min="0" max="6" step="1" value="0" aria-label="Period shown in the model and sections"><button id="next" aria-label="Next period">→</button></div>
-<div id="years" class="tabs" role="group" aria-label="Choose a period"></div>
+<section id="land" class="interactive" aria-labelledby="landtitle" hidden>
+<div class="sheet" id="mapScreen">
+<div class="desk">
+<div class="choice">
+<h2 id="landtitle">Today</h2>
+<span id="kind"></span>
 </div>
-<div class="model">
-<div>
+<p id="cue"></p>
+<button id="swap" type="button">Before the road</button>
+</div>
 <div id="pane">
-<canvas id="relief" role="img" aria-label="Three-dimensional view of the western ridge, eastern ridge and gully floor. Use the controls below to rotate and inspect it."></canvas>
+<canvas id="relief" role="img" aria-label="Model of Honeyman’s Gully in Wellington. Change the date or choose a view below."></canvas>
 <div class="rubric"><span id="viewTag"></span><span id="scale">50 m</span></div>
+<button id="expand" aria-label="Enlarge map to fill this window" aria-pressed="false" type="button">Full view</button>
+<div class="focus" role="group" aria-label="Magnify around the selected place">
+<button type="button" id="nearer" aria-label="Zoom in">+</button><button type="button" id="farther" aria-label="Zoom out">−</button><button type="button" id="fit" aria-label="Reset the view">Reset</button>
 </div>
-<div class="tools" role="group" aria-label="Views across the gully"><button data-view="hill">Tinakori Hill</button><button data-view="city">City</button><button data-view="cottage">Cottage</button><button data-view="plan">North up</button></div>
-<p class="hint"><b>Q</b> marks the Pine Hill photograph, about 1885. <b>X</b> marks a possible lookout for the painting attributed to Harry Gore. <b>I</b> is our trial for the 1902 view into the gully. Yellow follows your selection. Drag to turn the land. Tap a point to check its height. Routes and letters show positions in plan and can appear through a hill.</p>
-<details class="settings"><summary>Adjust the view and overlays</summary>
-<label>Turn <input id="bearing" type="range" min="-180" max="180" step="1" value="0"></label>
-<label>Look down <input id="tilt" type="range" min="15" max="90" value="46"></label>
-<div class="checks"><label><input id="marks" type="checkbox" checked> Landmarks</label>
-<label><input id="curves" type="checkbox" checked> 10 m contours</label>
-<label><input id="outline" type="checkbox" checked> Field outline</label>
-<label><input id="oldPaths" type="checkbox"> 1875 paths and stream</label><label><input id="transect" type="checkbox"> Section line</label></div>
-<p id="legend" class="hint"></p></details>
+<div id="cardSlot"></div>
+<div id="readout" aria-live="polite"><b id="pinLabel">Fountain</b><span id="pinDelta"></span></div>
 </div>
-<div class="comment">
-<h3 id="story"></h3><p id="caption"></p>
-<div class="inspect">
-<label for="site">Keep a place in sight</label><select id="site"></select>
-<p class="level" id="height"></p><p class="small" id="siteInfo"></p>
-<p class="hint" id="spot"></p>
-</div>
-<p class="hint" id="about"></p>
-<p class="hint">Working reconstruction. The old crest, depth of the hollow and several camera positions remain open to revision.</p>
+<div class="clock">
+<div class="rail">
+<button id="prev" aria-label="Go to an earlier date">←</button>
+<div class="sliderbox"><input id="year" type="range" min="0" max="6" step="1" value="6" aria-label="Date of the land and sections"><div id="years" role="group" aria-label="Choose a date"></div></div>
+<button id="next" aria-label="Go to a later date">→</button>
 </div>
 </div>
-<div class="route">
-<h3>Follow a camera</h3><p><a href="../../#films">Watch the films</a></p><p>For each film we’ve marked where the camera went. The short line shows which way it was looking. The paths here are seen from above. We modelled the ground separately for each film, so some of the slopes differ.</p>
+</div>
+<div class="mapwidth">
+<div class="strip">
+<div class="angles" role="group" aria-label="Choose a view"><button data-view="city">City side</button><button data-view="hill">Tinakori side</button><button data-view="cottage">Cottage side</button><button data-view="plan">From above</button></div>
+<p class="hint">Drag sideways to turn. Tap a place to follow it. <a id="viewLink" href="#land">Link to this view</a></p>
+</div>
+<div id="cardRail"></div>
+<div id="cameraShelf">
+<span>Where did they stand?</span>
+<div><button type="button" data-lens="I">Into the Gardens</button><button type="button" data-lens="D">Davis looking out</button><button type="button" data-lens="M">Looking out in 1902</button><button type="button" data-lens="W">Across to Wesley Road</button></div>
+</div>
+<div id="filmShelf"><div id="routeBox" class="route">
+<div class="routeTitle"><h3>Where the films take you</h3><a href="../../#films">All three films →</a></div>
+<p class="small">The coloured line follows the camera. Its short pointer shows which way you’re looking. The films use more detailed versions of this ground, so some slopes differ.</p>
 <div class="tools" id="routes" role="group" aria-label="Film routes"></div>
 <p id="overview" class="small" hidden><span>Blue · Gully</span>　<span>Red · Pine Hill</span>　<span>Brown · Road</span><br>Three camera routes on one 1902 model for orientation. The films represent different dates. The break in blue is a change of camera.</p>
 <div id="scrubber" hidden>
 <div class="rail"><output id="beat" for="progress"></output><input type="range" min="0" max="100" id="progress" step="0.1" value="0" aria-label="Camera time"><a id="film" href="../../">Film ↗</a></div>
 <div class="tabs" id="stops"></div><p class="small" id="routeNote"></p>
 </div>
+</div></div>
+<div class="companion">
+<figure class="photograph" id="photograph" hidden><a id="imageOpen" href="#pictures"><img id="viewImage" alt="" width="700" height="444"><span id="imageTitle"></span></a>
+<figcaption id="imageBy"></figcaption></figure>
+<div class="reading">
+<p class="kicker" id="sceneDate"></p>
+<h3 id="story"></h3><p id="caption"></p>
+<a id="sceneLink" class="back" href="#inward">The photographer’s view ↓</a>
 </div>
+<div class="inspect">
+<label for="site">Follow a place</label><select id="site"></select>
+<p class="level" id="height"></p><p class="small" id="siteInfo"></p>
+</div>
+</div>
+<details class="settings"><summary>View settings, heights and sources</summary>
+<div class="settingsGrid">
+<div>
+<label>Turn <input id="bearing" type="range" min="-180" max="180" step="1" value="0"></label>
+<label>Look down <input id="tilt" type="range" min="15" max="90" value="46"></label>
+<div class="checks"><label><input id="marks" type="checkbox" checked> Landmarks</label>
+<label><input id="aerial" type="checkbox" checked> Aerial photograph today</label>
+<label><input id="curves" type="checkbox"> 10 m contours</label>
+<label><input id="outline" type="checkbox" checked> Field edges</label>
+<label><input id="oldPaths" type="checkbox"> Paths and stream in 1875</label><label><input id="transect" type="checkbox"> Section line</label></div>
+</div>
+<div>
+<p class="small" id="about"></p>
+<p class="hint" id="spot"></p><p id="legend" class="hint"></p>
+<p class="hint">In 1931, blue lines follow the low ground and brown lines climb the hill. Dots show where we traced the survey. The grey grid helps locate the gaps. The field outline uses an average height from 163 readings on the <a href="https://archivesonline.wcc.govt.nz/nodes/view/811144">April 1934 plan</a> and its <a href="https://archivesonline.wcc.govt.nz/nodes/view/150086">cross-sections</a>.</p>
+<p class="hint">We joined and resampled two tiles of the <a href="https://data.linz.govt.nz/layer/124698-wellington-0075m-urban-aerial-photos-2025/">24 October 2025 aerial photograph</a> by Aerial Surveys for Wellington City Council, via the LINZ Data Service (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). The photograph lies on the 2019–20 laser survey. Trees and roofs lie flat against the ground.</p>
+<p class="hint">On the other views, colour and light help show the slopes. Pale ridges are high, darker hollows are low. The colours tell us nothing about the plants. The straight sides are the edges of the model.</p>
+</div></div>
+</details>
+</div>
+</section>
+<section class="entry" id="pictures" aria-labelledby="pictures-title">
+<p class="kicker">The two ends of the gully</p>
+<h2 id="pictures-title">Which way was the camera facing?</h2>
+<p class="lead">If you stand by the pavilion at Anderson Park, you can look across the grass towards the rose beds. We think that’s roughly where the photographer stood in May 1902, looking into the Gardens. The other two views look down the gully towards town.</p>
+<div class="viewshelf">
+<figure id="inPhoto"><a href="/pictures/gully-1902.webp"><img loading="lazy" width="1196" height="1670" src="/pictures/gully-1902.webp" alt="A trail disappears to the left below the two white gables of the ranger’s cottage."></a>
+<figcaption><strong>Looking into the Gardens, May 1902.</strong> Look for the two little white gables among the trees. The ranger’s cottage still stands. <a href="https://www.canterburystories.nz/collections/archives/archive892/ccl-cs-11777">Samuel Anstey collection, Christchurch City Libraries, CCL-Arch892-087-001</a>.</figcaption><a href="?date=1905&amp;place=I#land" data-camera="I">From the pavilion towards the cottage ↑</a></figure>
+<div class="outpair">
+<figure id="davis"><a href="/pictures/davis-4500.webp"><img loading="lazy" width="700" height="466" src="/pictures/davis-700.webp" alt="The floor of the gully opens out beneath the embankment carrying Glenbervie Road."></a>
+<figcaption><strong>Looking towards town, W. H. W. Davis.</strong> The road crosses the hollow on a bank of earth. The library’s dates differ. <a href="https://natlib.govt.nz/records/23020366">Davis collection, Alexander Turnbull Library, Wellington, New Zealand, 1/2-230699-G</a>.</figcaption><a href="?date=1905&amp;place=D#land" data-camera="D">Where Davis may have stood ↑</a></figure>
+<figure id="mayOut"><a href="/pictures/outward-3584.webp"><img loading="lazy" width="700" height="517" src="/pictures/out.webp" alt="Beyond the trees the same gap leads to the road and houses."></a>
+<figcaption><strong>Looking towards town, May 1902.</strong> Trees have grown into the view. Find the gap above the road again. <a href="https://www.canterburystories.nz/collections/archives/archive892/ccl-cs-11781">Samuel Anstey collection, Christchurch City Libraries, CCL-Arch892-087-005</a>.</figcaption><a href="?date=1905&amp;place=M#land" data-camera="M">Looking past the cottage to town ↑</a></figure>
+</div></div>
+<p>Our best fit for both outward photographs is near a bend about 60 metres south of the cottage. That would put the photographers a little way up the gully from the house. The cottage would have been just outside the frame to their left. They needn’t have stood on exactly the same spot.</p>
+<p class="small">Open a photograph to examine the whole print. <a href="../../#gully">Watch the walk into the Gardens</a>. The arrows on the model show our best estimate of the direction each photographer faced. We’ve put all three on our model of the valley in 1902. We don’t know when Davis took his photograph.</p>
+<p>Another photographer went farther up the hillside. From below Druid Hill you could see across the gully to Wesley Road. <a href="?date=1886&amp;view=plan&amp;place=W#land" data-scene="1,plan,W">See where we think the camera was</a> or <a href="../wesley/#camera">try six positions with the photograph</a>.</p>
 </section>
 <section id="inward" class="entry" aria-labelledby="intitle">
 <p class="kicker">May 1902 &nbsp; / &nbsp; The view in</p>
-<h2 id="intitle">Stand beside the pavilion</h2>
+<h2 id="intitle">Where to stand today</h2>
 <p class="lead">From the grass by the pavilion you can still see the two gables of the ranger’s cottage to the south-west. We think a photographer in May 1902 stood quite close to this spot, about 230 metres from the cottage. The ground was much lower then.</p>
 <div class="duet">
 <figure>
@@ -98,20 +156,53 @@
 <h3>Where to look</h3>
 <p>Our estimate falls about six metres west of the pavilion roof, just beyond the end of the pitch nearest Bowen Street. The turf now lies well above the old track. How far down that path did the photographer carry the camera?</p>
 <p>In the film we pass over this stretch in a dissolve at 0:32. The two shots were made from either side of the estimated spot.</p>
-<div class="tools interactive" hidden><a class="back" id="seeIn" href="#land">See the spot in the gully ↑</a>
-<a class="back" id="seeNow" href="#land">See it on the field ↑</a></div>
+<div class="tools interactive" hidden><a class="back" id="seeIn" data-scene="2,plan,I" href="?date=1905&amp;view=plan&amp;place=I#land">See the spot in the gully ↑</a>
+<a class="back" id="seeNow" data-scene="6,plan,I" href="?date=2020&amp;view=plan&amp;place=I#land">See it on the field ↑</a></div>
 <p class="small"><a href="https://www.canterburystories.nz/collections/archives/archive892/ccl-cs-11777">See the original photograph ↗</a> · Anstey collection, Christchurch City Libraries</p>
 </div></div>
 <details><summary>What can the two gables tell us?</summary>
 <p>We used the gap between the peaks of the cottage roof as a ruler. How wide that gap looks depends on the lens. We estimated the lens from a second photograph looking out of the gully, and tried positions along a reconstructed path.</p>
-<p>Varying the lens, roof and camera assumptions moved the spot by up to eight metres on this path. Move the path itself and the answer can shift further. The 1875 plan puts the trial spot on the cemetery side of the stream, closer to Glenbervie Path than to the dotted Pine Hill Path. The road and later earthworks changed the ground before the shutter opened.</p>
-<p>Looking out was a different undertaking. Our candidates for the <a href="https://www.canterburystories.nz/collections/archives/archive892/ccl-cs-11781">other May photograph</a> and the <a href="https://natlib.govt.nz/records/23020366">Davis view</a> sit near a bend about 62 metres south of the cottage, beyond its front wall.</p>
+<p>Varying the lens, roof and camera assumptions moved the spot by up to eight metres on this path. Move the path itself and the answer can shift further. The 1875 plan puts the trial spot on the Bolton Street Cemetery side of the stream, closer to Glenbervie Path than to the dotted Pine Hill Path. The road and later earthworks changed the ground before the shutter opened.</p>
+<p>Looking out was a different undertaking. Our candidates for the <a href="https://www.canterburystories.nz/collections/archives/archive892/ccl-cs-11781">other May photograph</a> and the <a href="https://natlib.govt.nz/records/23020366">Davis view</a> sit near a bend about 60 metres south of the cottage, beyond its front wall.</p>
 <p><a href="https://www.google.com/maps?q=-41.279652,174.770869">Find the trial area on a map ↗</a></p>
 <p class="hint">Pitch lines and approximate roof outline drawn from council mapping and the <a href="https://data.linz.govt.nz/layer/124698-wellington-0075m-urban-aerial-photos-2025/">2025 Wellington aerial survey</a>, Toitū Te Whenua LINZ. The markings can change from season to season.</p>
 </details>
 </section>
+<section id="works" class="entry" aria-labelledby="workstitle">
+<p class="kicker">Making Anderson Park</p>
+<h2 id="workstitle">A field with a gully behind it</h2>
+<p class="lead">The ground under Anderson Park and the Lady Norwood Rose Garden went in a generation apart. After the first fill you could play cricket on the field, walk to the far end and look down into the gully.</p>
+<div class="plateNote" id="firstpark">
+<figure><a href="/pictures/field-2650.webp"><img src="/pictures/field-700.webp" width="700" height="444" loading="lazy" alt="A new playing field with a pale face of rock at its right edge and the cottage just beyond."></a>
+<figcaption>The first field, about 1910. <a href="https://natlib.govt.nz/records/22822357">Thorndon, Wellington, showing Anderson Park. Parton, L I, fl 1968 :Postcards. Ref: PAColl-4601-01. Alexander Turnbull Library, Wellington, New Zealand.</a></figcaption></figure>
+<div><h3>The first cut</h3>
+<p>Find the pale face on the right. The men who made the park cut across a spur of the western ridge. Just to the left of the cut you can make out the same two white gables as in the <a href="#inPhoto">1902 photograph</a>.</p>
+<p>In the <a href="https://natlib.govt.nz/records/23188554">earlier photograph by S. C. Smith</a> you can follow the rails the men used to cart the earth they cut from the hillside.</p>
+<a class="back" href="?date=1910&amp;view=hill&amp;place=field#land" data-scene="3,hill,field">Find the first field on the model ↑</a></div></div>
+<div class="workHeading" id="march"><p class="kicker">31 March 1932</p><h3>Where the roses would grow</h3>
+<p>Now look across the gully from the other side. The cottage is on the far left. Just below it, two banks of tipped earth nearly meet. Between them you can still see the shape of the valley.</p></div>
+<figure class="bigplate"><a href="/pictures/march-2650.webp"><img src="/pictures/march-700.webp" srcset="/pictures/march-700.webp 700w, /pictures/march-2650.webp 2650w" sizes="(max-width: 700px) 94vw, 1080px" width="700" height="508" loading="lazy" alt="The two white gables at far left overlook a hollow between banks of tipped earth. Beyond, stepped cuts climb the hill. The ground rises again on the right."></a>
+<figcaption><a href="https://natlib.govt.nz/records/22766246">Construction of Anderson Park extension, Wellington. Evening post (Newspaper. 1865-2002) :Photographic negatives and prints of the Evening Post newspaper. Ref: EP-2485-1/2-G. Alexander Turnbull Library, Wellington, New Zealand.</a></figcaption></figure>
+<div class="readWorks">
+<div><h3>The rise beyond the steps</h3>
+<p>Follow the steps cut into Pine Hill, from the trees towards the right. The skyline dips, then rises again to a bare knoll. We think this is the second rise on the council survey made three months earlier.</p>
+<p>The <a href="https://natlib.govt.nz/records/23016432">other photograph taken that day</a> carries the view farther to the right, onto the first field. Look for the same sheds and the path below them.</p></div>
+<div><p>The 290-foot contour on the <a href="https://archivesonline.wcc.govt.nz/nodes/view/811124">December 1931 survey</a> curves round the rise. The city surveyors measured from a different zero. That line sits about 76 metres above sea level on a modern map.</p><p>The right shoulder in the photograph looks a little lower than we expected. The men may have cut into it already. We can’t tell how much they had taken away.</p>
+<a href="?date=1931&amp;view=city&amp;place=rise#land" data-scene="4,city,rise" class="back">Find the 290-foot line on the model ↑</a><p>Closer to the fountain, the lowest contour lay about 12 metres below today’s garden. We don’t know how much deeper the hollow went.</p><a href="?date=1931&amp;view=city&amp;place=hollow#land" data-scene="4,city,hollow" class="back">Find the hollow ↑</a></div></div>
+<div class="workHeading" id="september"><p class="kicker">September 1932</p><h3>Rails round the playground</h3>
+<p>In one photograph the rails curve past the swings towards the first field. In the other, the cottage comes into view again, high on the right. The earth has almost reached the far side of the hollow.</p></div>
+<div class="twinWorks">
+<figure><a href="/pictures/north-2650.webp"><img src="/pictures/north-700.webp" width="700" height="886" loading="lazy" alt="Men dig in the foreground. Small trucks and rails curve round the playground towards a field with a white fence."></a>
+<figcaption><a href="https://natlib.govt.nz/records/22341179">Anderson Park extension works, Wellington. Evening post (Newspaper. 1865-2002) :Photographic negatives and prints of the Evening Post newspaper. Ref: 1/2-088315-G. Alexander Turnbull Library, Wellington, New Zealand.</a></figcaption></figure>
+<figure><a href="/pictures/works-2650.webp"><img src="/pictures/works-700.webp" width="700" height="910" loading="lazy" alt="A strip of lower ground survives below the white cottage and a sloping track at the back of the valley. Men work beside a short stretch of rails."></a>
+<figcaption><a href="https://natlib.govt.nz/records/22847438">Anderson Park extension, Wellington. Evening post (Newspaper. 1865-2002): Photographic negatives and prints of the Evening Post newspaper. Ref: 1/2-088316-G. Alexander Turnbull Library, Wellington, New Zealand.</a></figcaption></figure>
+</div>
+<p>By <a href="https://paperspast.natlib.govt.nz/newspapers/EP19350924.2.5">September 1935</a> the two fields had joined. The <a href="https://archivesonline.wcc.govt.nz/nodes/view/887286">Lady Norwood Rose Garden opened in 1953</a> on the ground the men were making here.</p>
+<a href="?date=1935&amp;place=fountain&amp;view=city#land" data-scene="5,city,fountain" class="back">Find the fountain on the plan for the second field ↑</a>
+</section>
+<nav class="deeperNav" aria-label="Further studies"><a href="#cuts">Across the hollow</a><a href="#descent">Along Pine Hill</a><a href="#turn">Beyond the lookout</a><a href="#paths">Buchanan’s plan</a><a href="../wesley/#camera">Wesley Road</a><a href="#sources">Sources</a></nav>
 <section id="cuts" class="entry interactive" aria-labelledby="cuttitle" hidden>
-<p class="kicker">01 &nbsp; / &nbsp; Across the land</p><h2 id="cuttitle">Where did the ground go?</h2>
+<p class="kicker">Across the land</p><h2 id="cuttitle">Where did the ground go?</h2>
 <p id="sectionLead" class="lead"></p>
 <div class="tools" id="sect" role="group" aria-label="Choose a section"><button data-cut="gully">From the fountain</button><button data-cut="ridge">Along the high walk</button><button data-cut="across">Ridge to ridge</button></div>
 <div class="block"><div class="rail"><strong id="shortDate"></strong><input type="range" id="period" min="0" max="6" value="0" step="1" aria-label="Period for this section and the relief"><label><input id="compare" type="checkbox" checked> Today</label></div>
@@ -126,7 +217,7 @@
 
 <section class="entry interactive" id="descent" aria-labelledby="descTitle" hidden>
 <p class="kicker">Pine Hill &nbsp; / &nbsp; The way down</p>
-<h2 id="descTitle">Which side of the ridge?</h2>
+<h2 id="descTitle">Where does the walk leave the ridge?</h2>
 <p class="lead">From the Pine Hill photograph, walk north-east towards the harbour. For the first 60 metres the film keeps you close to the crest. Just before the dip, the path slips onto the Tinakori side.</p>
 <div class="block">
 <div id="trackCuts" class="tools" role="group" aria-label="Choose a place along the Pine Hill walk"></div>
@@ -137,12 +228,12 @@
 </div>
 <details id="levels"><summary>Follow the ridge from photograph to painting</summary>
 <canvas id="longProfile" role="img" aria-label="Along the reconstructed walk the ridge drops from the photograph to a low point about 67 metres along, then rises towards a possible lookout."></canvas>
-<p class="hint">The blue line follows the walk we filmed. The dot marks your chosen spot. Distances run from the photograph at Q. Heights use a different scale.</p>
+<p class="hint">The blue line follows the walk we filmed. The dot marks your chosen spot. Distances run from the photograph stop. Heights use a different scale.</p>
 <p>How steep was the dip? A side view with a familiar roof below the crest could help us trace the slope between the two views.</p></details>
 </section>
 <section class="entry" id="turn" aria-labelledby="turntitle">
-<p class="kicker">02 &nbsp; / &nbsp; The western ridge</p><h2 id="turntitle">What lay beyond the lookout?</h2>
-<p class="lead">The walker has already dipped and climbed again when the harbour opens up. Now turn towards the cutting. Was there a second hollow ahead?</p>
+<p class="kicker">The western ridge</p><h2 id="turntitle">What lay beyond the lookout?</h2>
+<p class="lead">We think the ridge fell away quite gently beyond the view of the harbour. The best clue is a crest that seems to appear in two photographs. A steeper dip would put that crest about four metres too low.</p>
 <div class="duet"><div>
 <figure><div class="plate">
 <svg id="print" viewBox="0 0 2650 2189" aria-label="A view from Tinakori Hill across the light face of the cutting, with trees on the ridge above it." role="img"><image href="../../plates/spur-2650.webp" width="2650" height="2189"/><g id="guide"></g></svg>
@@ -150,46 +241,52 @@
 <figcaption><a href="https://natlib.govt.nz/records/22910829"><i>View of Thorndon</i></a> · about 1905 · Alexander Turnbull Library, 1/2-052464-F</figcaption></figure>
 <div class="tools interactive" hidden><button id="detail">Enlarge the cutting</button><button id="pin" aria-pressed="false">Show the test point</button></div>
 </div><div>
-<h3>Twenty metres beyond X</h3>
-<p>Start at X, a possible spot for Harry Gore to have stood. Look towards the place where Glenbervie Road cut the ridge. Choose a descent and watch where one point on that line would fall in the photograph.</p>
+<h3>Twenty metres beyond the lookout</h3>
+<p>Start at the lookout we chose for the painting attributed to Harry Gore. Look towards the place where Glenbervie Road cut the ridge. Choose a descent and watch where one point on that line would fall in the photograph.</p>
 <div id="shapes" role="group" aria-label="Possible descent" class="tools interactive" hidden><button data-shape="G">Gradual</button><button data-shape="H">Steep, then up</button></div>
 <div class="interactive" hidden><canvas id="saddle" role="img" aria-label="Different possible slopes from the lookout down towards the cutting. The chart stops 27 metres along the section."></canvas>
 <p id="variant" aria-live="polite" class="small"></p></div>
 <p>Both alternatives try to reach a possible fork beyond the cutting. The line runs about 22° east of north. A walker could have turned off it, including towards the north-west. No continuous trail has been established here.</p>
 </div></div>
 <details><summary>Which slope fits the photographs better?</summary>
-<p>The two slopes put the gold ring in visibly different places. The gentler slope puts the point near a pale edge. But the same edge could belong to ground roughly 17 metres farther away on the steeper trial.</p>
+<p>If we’ve matched the right crest, the gentler slope comes closer. The two slopes put the gold ring in visibly different places. The gentler slope puts the point near a pale edge. But the same edge could belong to ground roughly 17 metres farther away on the steeper trial.</p>
 <p>A second clue comes from a pair of photographs in the William Williams collection. If we have matched the same crest in both, the steeper trial puts it nearly four metres too low. The gentler slope comes within about half a metre. A shallower hollow is still possible.</p>
 <p>The first 27 metres of our line fall within both outward photographs. In both cases a nearer bank hides this stretch from the two cameras. Trees could hide more. The view from Tinakori Hill clears the bank.</p>
 <p><a href="https://natlib.govt.nz/records/22897104">William Williams collection ↗</a>　<a href="https://natlib.govt.nz/records/23020366">Davis, looking out ↗</a>　<a href="https://www.canterburystories.nz/collections/archives/archive892/ccl-cs-11781">May 1902, looking out ↗</a></p>
 </details>
 </section>
 <section id="paths" class="entry" aria-labelledby="pathtitle">
-<p class="kicker">03 &nbsp; / &nbsp; The 1875 plan</p>
-<h2 id="pathtitle">Two ways round Pine Hill</h2>
-<p class="lead">Follow the dotted path on John Buchanan’s plan. It crosses the stream soon after the fork. The Pine Hill film follows the ridge high above it.</p>
-<div id="pathStudy" class="duet interactive" hidden>
+<p class="kicker">John Buchanan’s plan &nbsp; / &nbsp; 1875</p>
+<h2 id="pathtitle">The path below Pine Hill</h2>
+<p class="lead">The walk in our <a href="../../#pine-hill">Pine Hill film</a> follows the high ground. Buchanan drew a path called Pine Hill Path much farther down the hillside. At the place where the film pauses for the photograph, we think his path was about 30 metres below the walker.</p>
+<div id="pathStudy" class="interactive" hidden>
+<div class="tools" id="stations" role="group" aria-label="Where to cut across the hill"></div>
+<div id="pathPair">
 <div>
-<div class="paper"><canvas id="lines" role="img" aria-label="North-up diagram. A dotted path runs between the crest walk to the west and the winding Wai Piro stream to the east."></canvas></div>
-<p class="hint">North up · the line across the slope measures the relative height of the dotted path. Switch layers to follow one line.</p>
+<h3>From above</h3>
+<canvas id="lines" role="img" aria-label="North is up. The line from the walk to the stream crosses the dotted Pine Hill Path."></canvas>
+<p class="hint">The dark line runs downhill, from the walker to the stream. Follow it in the side view.</p>
 </div>
 <div>
+<h3 id="slopePlace">From the photograph to the stream</h3>
+<canvas id="slope" role="img" aria-label="Side view, from high ground to the stream."></canvas>
+<div id="fraction" aria-live="polite"></div>
+<p id="percent" class="small"></p>
+</div>
+</div>
 <div class="checks layers">
-<label class="high"><input id="highPath" type="checkbox" checked> High walk in the film</label>
-<label class="dots"><input id="pinePath" type="checkbox" checked> Dotted Pine Hill Path</label>
-<label class="water"><input id="river" type="checkbox" checked> Wai Piro and a side stream</label>
-<label class="long"><input id="longPath" type="checkbox" checked> Glenbervie and Serpentine paths</label>
+<label class="high"><input id="highPath" type="checkbox" checked> Walk in the film</label>
+<label class="dots"><input id="pinePath" type="checkbox" checked> Pine Hill Path</label>
+<label class="water"><input id="river" type="checkbox" checked> Wai Piro and a branch</label>
+<label class="long"><input id="longPath" type="checkbox"> Glenbervie and Serpentine paths</label>
 </div>
-<h3>How far up the slope?</h3>
-<div class="tools" id="stations" role="group" aria-label="High walk stations"></div>
-<div class="level" id="fraction"></div>
-<p id="percent" class="small" aria-live="polite"></p>
-<p class="hint">Approximate plan redrawn from Buchanan. We combined the ink positions with two models of the earlier ground. The stream helped shape those models, so agreement is partly built in.</p>
-<a class="back" id="follow" href="#land">Trace the lines on the relief ↑</a>
-</div></div>
-<p>On a section from the photographic viewpoint towards the mapped stream, the dots sit roughly a quarter to a third of the way up the modelled slope. At the end towards X they are almost at stream level. To the south the path climbs much higher.</p>
-<p>At the photograph stop, the nearest part of the dotted path lies about 50 to 56 metres away on the map. That range comes from six ways of fitting the old plan to modern ground. A printed path need not have been open.</p>
-<p><a href="https://natlib.govt.nz/records/38994154">John Buchanan, <i>Colonial Botanic Garden, Wellington</i>, 1875 · Alexander Turnbull Library ↗</a></p>
+<a class="back" id="follow" href="#land">Find this part of the walk in 3D ↑</a>
+</div>
+<details><summary>What happens if the old plan is slightly out?</summary>
+<p>We tried six ways of fitting Buchanan’s plan to a modern map. For each one we drew a straight line from the walker to the nearest point on the stream. The small ticks in the side view show where the dotted path crossed those six lines.</p>
+<p>At the photograph stop, the path comes out between about 26 and 33 metres below the walker. As the walk approaches the harbour lookout, Buchanan’s path runs close to stream level. We haven’t found evidence of a climb from there to the crest.</p>
+<p>The side view uses the same scale for height and distance. We sampled a finer version of the earlier ground than the six-metre grid on the main model. The stream helped us shape the ground in both reconstructions, so the two give us only one line of evidence. An ink mark alone can’t tell us whether a path was open.</p></details>
+<p class="small">Redrawn from <a href="https://natlib.govt.nz/records/38994154">John Buchanan, <i>Colonial Botanic Garden, Wellington</i>, 1875, Alexander Turnbull Library, ACC-2750</a>.</p>
 <p>There’s one part of the ridge you can still walk. At the north end of the herb garden, the ground is much more level now than it was in 1931.</p>
 <details class="evidence"><summary>Has the surviving ridge been levelled too?</summary>
 <h3>Across the herb garden</h3>
@@ -200,18 +297,18 @@
 <p class="hint"><a href="https://archivesonline.wcc.govt.nz/nodes/view/811124">Council plan 7587</a> · Wellington City Council, CC BY 3.0 NZ. Modern LiDAR by Aerial Surveys, distributed by Toitū Te Whenua LINZ, <a href="https://data.linz.govt.nz/layer/105023-wellington-city-lidar-1m-dem-2019-2020/">2019–20</a> and <a href="https://data.linz.govt.nz/layer/123810-wellington-city-dem-and-dsm-lidar-1m-tile-index-2025/">2025</a>, CC BY 4.0.</p></details>
 </section>
 <section id="sources" class="entry">
-<p class="kicker">04 &nbsp; / &nbsp; Evidence</p><h2>How to read the heights</h2>
+<p class="kicker">Evidence</p><h2>How to read the heights</h2>
 <div class="duet"><div><h3>One site, different levels</h3>
 <p>The relief uses a sample every six metres. A narrow stream bed can fit between two points. The section from the fountain uses closer samples to keep the shape of the hollow.</p>
 <p>Earlier heights are estimates in metres, adjusted as far as we can to the reference level used by modern New Zealand surveys. The old road plans and later council records used different references.</p></div>
 <div><h3>What stays fixed?</h3>
 <p>Each date uses the same plan coordinates and scale. The view changes in steps because the land between records remains uncertain. A blank is a gap in the evidence. The lines of the films show where we placed the cameras.</p>
-<p>The point marked X is one possible place to stand for the harbour view. Follow the <a href="#descent">Pine Hill walk</a> to see how the ground rises towards it. The painting alone cannot fix the spot or the height.</p></div></div>
+<p>The harbour lookout is our best estimate for the painter’s position. Follow the <a href="#descent">Pine Hill walk</a> to see how the ground rises towards it. The painting alone cannot fix the spot or the height.</p></div></div>
 <details id="credits"><summary>Surveys, newspapers and image credits</summary><div id="sourcesList"></div>
 <p><a href="https://archivesonline.wcc.govt.nz/nodes/view/811124">1931 survey · Wellington City Council Archives</a> &nbsp; <a href="https://data.linz.govt.nz/layer/105023-wellington-city-lidar-1m-dem-2019-2020/">Modern ground · Toitū Te Whenua LINZ</a></p>
 </details>
 <p class="small">If you recognise a turn in the path, a photograph of the skyline from there would help. <a href="mailto:joseph.bulbulia@gmail.com?subject=Glenbervie%20gully%20study">Share an observation ↗</a></p>
 </section>
 </main>
-<footer><a href="../../#films">Watch the three films →</a><a href="#land">Back to the relief ↑</a></footer>
+<footer><a href="../../#films">Watch the three films →</a><a href="../wesley/#camera">Wesley Road →</a><a href="#land">Back to the relief ↑</a></footer>
 </body></html>
