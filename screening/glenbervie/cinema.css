@@ -248,6 +248,7 @@ html:not(.films-active) .cover[hidden]+p{margin:0}
 .letter .passage+.passage,.letter p+p{margin-top:.97em}
 .letter .first,.letter .recognition{font-family:var(--display);font-size:clamp(1.2rem,1.56vw,1.4rem);font-weight:410;line-height:1.45;letter-spacing:-.013em;color:var(--ink);font-optical-sizing:auto}
 .letter .passage{max-width:54ch}
+.letter .recognition p+p{font:400 clamp(1.045rem,1.34vw,1.18rem)/1.6 var(--sans);letter-spacing:normal;color:#252f40}
 .second{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);grid-template-areas:"print find" "print end";column-gap:clamp(36px,5vw,74px);row-gap:1em;align-items:start;padding-block:clamp(25px,3.5vw,50px) clamp(39px,5vw,74px);border-top:1px solid var(--rule)}
 .discovery{grid-area:find}
 .letter-end{grid-area:end}
