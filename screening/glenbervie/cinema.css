@@ -74,7 +74,7 @@ footer b{color:var(--ink);font-weight:550}
  .wrap{width:calc(100% - 36px);max-width:560px}
  .mast{height:62px;gap:8px}
  .brand{font-size:1.3rem;gap:6px}
- .brand img{width:31px}
+ .brand img{width:31px;height:auto}
  .mast nav{font-size:.83rem;gap:13px}
  .mast nav a:first-child{display:none}
  .programme{min-height:55px;gap:6px}
@@ -97,4 +97,4 @@ footer b{color:var(--ink);font-weight:550}
 }
 @media(max-width:365px){.mast nav{gap:8px}.brand img{display:none}.marks a{gap:.7rem}.marks a::after{display:none}}
 .mobile-preview{display:none}
-@media(max-width:965px){.mobile-preview{display:inline}}
+@media(max-width:740px){.mobile-preview{display:inline}}

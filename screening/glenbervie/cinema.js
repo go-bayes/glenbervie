@@ -30,7 +30,9 @@ for (const reel of reels) {
   }
   function playAt(t) {
     cue = t;
+    reel.querySelector('.warning')?.remove();
     if (!film.hasAttribute("src")) film.src = film.dataset.film;
+    else if (film.error) film.load();
     cover.hidden = true;
     film.controls = true;
     applyCue();
@@ -47,7 +49,12 @@ for (const reel of reels) {
     const note = document.createElement('p');
     note.className = 'warning';
     note.setAttribute('role','alert');
-    note.append('The player could not open this copy. ',reel.querySelector('.direct').cloneNode(true));
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.textContent = 'Try again';
+    const last = cue ?? film.currentTime;
+    retry.addEventListener('click', () => playAt(last));
+    note.append('The film couldn’t load. ',retry,' ',reel.querySelector('.direct').cloneNode(true));
     reel.querySelector('.frame').after(note);
   });
   cover.addEventListener('click',() => playAt(0));
