@@ -4,74 +4,234 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f6f7fb">
-<meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<title>Glenbervie · Walks through a lost Wellington landscape</title>
-<meta name="description" content="Follow a path beneath Anderson Park in Wellington. Look from a photograph taken in May 1902 to the same cottage today.">
+<title>Glenbervie · The ground beneath the roses</title>
+<meta name="description" content="Look beneath the Lady Norwood Rose Garden and Anderson Park in Wellington, New Zealand. Turn back seven stages of the landscape, then walk into the old gully in three short films.">
 <link rel="icon" href="/glenbervie.svg" type="image/svg+xml">
 <link rel="preload" href="/type/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/cinema.css">
 <script src="/cinema.js" defer></script>
+<script src="/ground.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#films">Skip to films</a>
 <header class="mast wrap">
 <a href="/" class="brand"><img src="/glenbervie.svg" alt="" width="45" height="30">Glenbervie</a>
-<span class="town">Wellington · New Zealand</span>
-<nav aria-label="Main"><a href="#films">Films</a><a href="#workshop">Workshop</a><a href="#credits">Credits</a></nav>
+<span class="town">Wellington · Aotearoa New Zealand</span>
+<nav aria-label="Main"><a href="#land">The land</a><a href="#films">Films</a><a href="#workshop">Workshop</a><a href="#credits">Credits</a></nav>
 </header>
-<main id="films" class="wrap">
-<div class="programme"><p class="kicker"><span></span>Preview &nbsp; / &nbsp; Thorndon</p><nav aria-label="Choose a film" hidden>
-<a href="#gully" aria-current="page">Honeyman’s Gully</a>
+<main class="wrap">
+<section class="opening" aria-labelledby="title">
+<div class="prologue">
+<p class="kicker"><span></span> Wellington Botanic Garden</p>
+<h1 id="title">The ground beneath the roses</h1>
+<p class="lede">Look at the level grass between the roses. A stream once ran through here. Follow its course towards the harbour today and you’ll walk straight onto a playing field.</p>
+<p>Here in Wellington, New Zealand, workers cut away much of a ridge and tipped the earth into Honeyman’s Gully. First came the playing field at Anderson Park, then the Lady Norwood Rose Garden.</p>
+<div class="actions"><a class="primary" href="#land">See the valley in 3D <span aria-hidden="true">↓</span></a><a href="#films">Go to the films</a></div>
+</div>
+<figure class="window">
+<div class="angles" role="group" aria-label="Three views of the same valley" hidden>
+<button type="button" aria-pressed="true" data-side="roses">The roses</button><button type="button" aria-pressed="false" data-side="ridge">The steps</button><button type="button" aria-pressed="false" data-side="field">The field</button></div>
+<div id="vista"><img width="1440" height="1076" fetchpriority="high" id="present" src="/pictures/among-the-roses.webp" alt="A small child reaches out between the rose beds, casting a long shadow on the grass. Beyond the roses the hillside rises steeply."></div>
+<figcaption aria-live="polite"><span id="view-label">Lady Norwood Rose Garden, Wellington.</span> <span>Joseph Bulbulia.</span></figcaption>
+</figure>
+</section>
+<section class="terrain" id="land" aria-labelledby="land-title">
+<div class="terrain-intro"><p class="kicker">The land &nbsp; / &nbsp; Seven views</p>
+<h2 id="land-title">Where did the ridge go?</h2>
+<p class="lede">Move the slider to the left. Watch the flat ground shrink and the western ridge return. The labels stay over the same places, even before the garden and the field existed.</p></div>
+<div class="relief-figure" id="mini" hidden>
+<canvas id="terrain" role="img" aria-label="Relief model of the gully. Drag left or right to rotate, or use the turn buttons. A description follows."></canvas>
+<div class="turns" role="group" aria-label="Turn the relief"><button id="left" aria-label="Turn left" type="button">↶</button><button id="face" type="button">Reset view</button><button id="right" aria-label="Turn right" type="button">↷</button></div>
+</div>
+<div class="terrain-panel">
+<div id="mini-dates" hidden>
+<div class="when"><output for="time" id="period"></output><span id="measure"></span></div>
+<div class="rail"><button type="button" aria-label="Earlier landscape" id="earlier">−</button><input id="time" aria-label="Landscape date" type="range" min="0" max="6" step="1" value="6"><button type="button" aria-label="Later landscape" id="later">+</button></div>
+<div class="years" role="group" aria-label="Choose the ground at a date"></div>
+<div id="ground-story" aria-live="polite" aria-atomic="true"><h3 id="chapter"></h3><p id="changed"></p></div>
+</div>
+<p class="note" id="waiting">The first models are estimates. Survey points, proposed levels and modern laser measurements tell different parts of the story.</p>
+<a class="further" id="deeper" href="/workshop/roses/?date=today&amp;place=fountain#land">Explore the full 3D model, paths and surveys <span>→</span></a>
+</div>
+</section>
+<section id="films" aria-label="Three films">
+<div class="programme"><p class="kicker"><span></span> Three films</p>
+<nav aria-label="Choose a film">
+<a href="#gully" aria-current="page"><small>01</small> The gully</a>
+<a href="#pine-hill"><small>02</small> Pine Hill</a>
+<a href="#glenbervie-road"><small>03</small> Glenbervie Road</a>
 </nav></div>
 <section id="gully" class="reel portrait" aria-labelledby="gully-title">
 <div class="copy">
-<p class="folio"><span class="mobile-preview">Preview &nbsp;/&nbsp; </span>01 &nbsp;/&nbsp; May 1902</p>
-<h1 id="gully-title" tabindex="-1">Into Honeyman’s Gully</h1>
-<p class="lede">In May 1902 a photographer caught the two white gables of the ranger’s cottage between the trees. Stand on the grass at Anderson Park today and you can still see that roof. The path lies under the field.</p>
+<p class="folio">01 &nbsp;/&nbsp; May 1902 &nbsp;·&nbsp; Reconstructed walk</p>
+<h2 id="gully-title" tabindex="-1">Into Honeyman’s Gully</h2>
+<p class="lede">Follow the bend in the path. Up ahead, between the trees, two white gables catch the light. Keep your eye on the ranger’s cottage as the field appears.</p>
 </div>
 <figure class="picture">
 <div class="frame">
 <video width="854" height="1192" data-film="/films/anderson-park.mp4" aria-label="Into Honeyman’s Gully. A reconstructed walk with garden sounds and music, no dialogue." controls playsinline preload="none" poster="/pictures/gully-1902.webp"></video>
 <noscript><a class="direct" href="/films/anderson-park.mp4">Watch the walk</a></noscript>
-<button class="cover" type="button" hidden><span class="disc" aria-hidden="true">▶</span>Play film <time datetime="PT2M1.5S">2:02</time></button>
+<button type="button" class="cover" hidden><span class="disc" aria-hidden="true">▶</span>Play film <time datetime="PT2M1.5S">2:02</time></button>
 </div>
-<figcaption><a href="https://www.canterburystories.nz/collections/archives/archive892/ccl-cs-11777">Anstey collection</a> · Christchurch City Libraries</figcaption>
+<figcaption>May 1902 · Samuel Anstey collection, Christchurch City Libraries, <a href="https://www.canterburystories.nz/collections/archives/archive892/ccl-cs-11777">CCL-Arch892-087-001</a>.</figcaption>
 </figure>
 <div class="notes">
-<nav class="marks" aria-label="Moments in the walk">
+<nav class="marks" aria-label="Moments in the gully">
 <a href="/films/anderson-park.mp4#t=0" data-at="0"><time>0:00</time>Take the path</a>
 <a href="/films/anderson-park.mp4#t=12" data-at="12"><time>0:12</time>Turn back to the road</a>
 <a href="/films/anderson-park.mp4#t=40" data-at="40"><time>0:40</time>Look across the trees</a>
-<a href="/films/anderson-park.mp4#t=98" data-at="98"><time>1:38</time>Keep your eye on the roof</a>
+<a href="/films/anderson-park.mp4#t=98" data-at="98"><time>1:38</time>Watch the ground rise</a>
 </nav>
-<p class="note">The walk is a reconstruction. At 1:41 the sound falls away as the field appears, photographed on 3 April 2026.</p>
-<details><summary>What changed underfoot?</summary>
-<p>The two gables give the game away. Watch the dark shrubs below the cottage as the field appears. The roof stays in place and the ground comes up to meet it.</p>
-<p>At the spot where we took the 2026 photograph, the field is about 52 metres above sea level. We put the old ground at about 35 metres. Allowing for uncertainty in the phone’s recorded position gives a difference of 14 to 19 metres. We don’t know how much of that difference is fill.</p>
-<p>The two gables help us place the photographer near today’s pavilion. We estimated the turns and the slope between surviving views. <a href="/workshop/roses/?date=1905&amp;place=I#inward">Where did the photographer stand?</a></p>
-<p>Music from J. S. Bach’s <i>Gottes Zeit ist die allerbeste Zeit</i>, BWV 106, Sonatina. Modern photograph by Joseph Bulbulia.</p>
+<p class="note">At 1:41 the music and garden sounds fall away. A photograph taken on 3 April 2026 brings us back to Anderson Park.</p>
+<details><summary>How far below the grass?</summary>
+<p>At the spot where we took the modern photograph the field is about 52 metres above sea level. We put the old ground at about 35 metres. Where exactly we stood matters. Within the phone’s reported margin of error the difference ranges from 14 to 19 metres. We don’t know how much of that difference is fill.</p>
+<p>The two roof peaks help us place the 1902 photographer near today’s pavilion. We estimated the turns and the slope between surviving views. <a href="/workshop/roses/?date=1905&amp;place=I#inward">Test the sightline</a>.</p>
 </details>
-<a class="direct" href="/films/anderson-park.mp4">Open film on its own ↗</a>
+<div class="route-links"><a href="/workshop/roses/?film=gully#land">Trace the walk</a><a class="direct" href="/films/anderson-park.mp4">Film only ↗</a></div>
+<a class="further" href="#pine-hill">Next &nbsp;·&nbsp; Walk the ridge above the gully <span>→</span></a>
 </div>
 </section>
+<section id="pine-hill" class="reel landscape" aria-labelledby="pine-title">
+<div class="copy"><p class="folio">02 &nbsp;/&nbsp; About 1885 &nbsp;·&nbsp; Reconstructed walk</p>
+<h2 id="pine-title" tabindex="-1">Pine Hill to Gore</h2>
+<p class="lede">Above the roses, a flight of steps looks out across the city. Imagine carrying on across the open hillside. A photograph stops us on the way. Beyond it, a painter has set down the harbour.</p></div>
+<figure class="picture"><div class="frame">
+<video width="1080" height="720" controls playsinline preload="none" data-film="/films/pine-hill-gore.mp4" poster="/pictures/pine-hill-gore.jpg" aria-label="Pine Hill to Gore. A reconstructed walk with wind and music, no dialogue."></video>
+<noscript><a class="direct" href="/films/pine-hill-gore.mp4">Watch the walk</a></noscript>
+<button type="button" class="cover" hidden><span class="disc" aria-hidden="true">▶</span>Play film <time datetime="PT3M30S">3:30</time></button>
+</div><figcaption>In the reconstruction at 0:46, just before the photograph appears. The final view is a painting attributed to Harry Gore. <a href="#pictures">Both museum records</a>.</figcaption></figure>
+<div class="notes">
+<nav class="marks" aria-label="Moments on Pine Hill">
+<a href="/films/pine-hill-gore.mp4#t=0" data-at="0"><time>0:00</time>Follow the high ground</a>
+<a href="/films/pine-hill-gore.mp4#t=46" data-at="46"><time>0:46</time>Meet the photograph</a>
+<a href="/films/pine-hill-gore.mp4#t=72" data-at="72"><time>1:12</time>Walk on past the camera</a>
+<a href="/films/pine-hill-gore.mp4#t=194" data-at="194"><time>3:14</time>Arrive at the painting</a>
+</nav>
+<p class="note">Part of this ridge survives near the Herb Garden. The route across the lost ground, the roofs below and the painter’s position are estimates.</p>
+<details><summary>Where would you stand today?</summary>
+<p>Our best comparison for the old photograph is within about ten metres of the steps near the Herb Garden. We used the line of the hills and the shapes of the trees. The exact spot and the depth of the dip beyond it are still open.</p>
+<figure class="aside"><img width="1320" height="1760" loading="lazy" src="/pictures/by-the-wall.webp" alt="A brick wall and steps on the surviving ridge, with a glimpse of the playing field below."><figcaption>16 September 2026 · Joseph Bulbulia. A similar position, facing a little farther east.</figcaption></figure>
+<p>For the harbour view we <a href="#angles">checked the angle to the observatory</a>. The attribution to Gore has support in Margaret Alington’s <i>Unquiet Earth</i>. We have left the painting’s date open. <a href="/workshop/roses/?place=X#descent">Compare two possible descents</a>.</p></details>
+<div class="route-links"><a href="/workshop/roses/?film=pine-hill&amp;t=46#land">Trace the walk</a><a class="direct" href="/films/pine-hill-gore.mp4">Film only ↗</a></div>
+<a class="further" href="#glenbervie-road">Next &nbsp;·&nbsp; Take the road through the hill <span>→</span></a></div>
+</section>
+<section id="glenbervie-road" class="reel landscape" aria-labelledby="road-title">
+<div class="copy"><p class="folio">03 &nbsp;/&nbsp; Early 1890s &nbsp;·&nbsp; Reconstructed drive</p>
+<h2 id="road-title" tabindex="-1">Glenbervie Road</h2>
+<p class="lede">Start on the city side. As the road bends over the gully, look left through the trees. Then the banks close in. The way through to Tinakori Road had to be cut out of the hill.</p></div>
+<figure class="picture"><div class="frame">
+<video width="1152" height="648" controls playsinline preload="none" data-film="/films/glenbervie-road.mp4" poster="/pictures/glenbervie-road.jpg" aria-label="Glenbervie Road. A reconstructed drive with wind and music, no dialogue."></video>
+<noscript><a class="direct" href="/films/glenbervie-road.mp4">Watch the drive</a></noscript>
+<button type="button" class="cover" hidden><span class="disc" aria-hidden="true">▶</span>Play film <time datetime="PT1M45S">1:45</time></button>
+</div><figcaption>The approach to the cutting in our model. The road carried traffic in 1886. This drive imagines the route a few years later, before the widening for Bowen Street.</figcaption></figure>
+<div class="notes">
+<nav class="marks" aria-label="Moments on the road">
+<a href="/films/glenbervie-road.mp4#t=0" data-at="0"><time>0:00</time>Pass the first houses</a>
+<a href="/films/glenbervie-road.mp4#t=31" data-at="31"><time>0:31</time>Look into the gully</a>
+<a href="/films/glenbervie-road.mp4#t=64" data-at="64"><time>1:04</time>Face the cutting</a>
+<a href="/films/glenbervie-road.mp4#t=93" data-at="93"><time>1:33</time>Reach Tinakori Road</a>
+</nav>
+<p class="note">The houses are provisional. The two roof peaks at the start belong to separate buildings. Later photographs suggest their roofs probably sloped back at the ends.</p>
+<details><summary>Why do the roofs differ between films?</summary>
+<p>Ward’s <a href="https://archivesonline.wcc.govt.nz/nodes/view/1989">survey of Wellington</a>, completed in 1892, marks two neighbouring houses here, each with two storeys and seven rooms. It leaves the shape of the roof open.</p>
+<p>On the Road each end rises to a gable. In the Pine Hill panorama the ends slope inwards. A <a href="https://natlib.govt.nz/records/22859612">later photograph</a> favours the second reading. Neither tells us precisely what stood here when the cutting opened.</p>
+<p>The low cottages along what is now Sydney Street West need their own comparison with <a href="https://wellington.recollect.co.nz/nodes/view/434">Frank Barker’s photograph of 20 May 1929</a>.</p></details>
+<div class="route-links"><a href="/workshop/roses/?film=glenbervie-road&amp;t=40#land">Trace the drive</a><a class="direct" href="/films/glenbervie-road.mp4">Film only ↗</a></div>
+<a class="further" href="#workshop">Look back from the trees <span>↓</span></a></div>
+</section>
+</section>
 <section class="study" id="workshop" aria-labelledby="study-title">
-<header><p class="kicker">Workshop &nbsp; / &nbsp; Photographs</p>
-<h2 id="study-title">Look the other way</h2>
-<p>Someone stood among the trees and looked back towards the road. Could we find that spot again?</p></header>
-<figure><a href="https://go-bayes.github.io/glenbervie/films/index.html#field-notes"><img src="/pictures/out.webp" loading="lazy" width="700" height="517" alt="Looking out from between tall trees to a pale line of road."></a>
-<figcaption>May 1902 &nbsp;·&nbsp; <a href="https://www.canterburystories.nz/collections/archives/archive892/ccl-cs-11781">CCL-Arch892-087-005</a></figcaption></figure>
+<header><p class="kicker">Workshop &nbsp; / &nbsp; The photographs</p>
+<h2 id="study-title">Turn around</h2>
+<p>In May 1902 someone looked back out of the gully. There’s a pale line between the trees. It’s Glenbervie Road. Could two of those trees tell us where the camera stood?</p></header>
+<figure><a href="https://go-bayes.github.io/glenbervie/films/index.html#field-notes"><img src="/pictures/out.webp" loading="lazy" width="700" height="517" alt="Looking out between tall trees towards a pale road crossing the gully."></a>
+<figcaption>May 1902 · Samuel Anstey collection, Christchurch City Libraries, <a href="https://www.canterburystories.nz/collections/archives/archive892/ccl-cs-11781">CCL-Arch892-087-005</a>.</figcaption></figure>
 <div class="links">
-<a href="/workshop/roses/">Explore the gully under the roses <span>→</span></a>
-<a href="/workshop/wesley/">Find St Mary’s above the gully <span>→</span></a>
 <a href="https://go-bayes.github.io/glenbervie/films/index.html#field-notes">Find two trees in the photographs <span>↗</span></a>
-<a href="https://go-bayes.github.io/glenbervie/films/index.html#story">How the gully became a playing field <span>↗</span></a>
-<a href="https://go-bayes.github.io/glenbervie/workshops/index.html">Visit the earlier workshops <span>↗</span></a>
+<a href="#angles">How we worked out the viewing angles <span>↓</span></a>
+<a href="/workshop/roses/?film=all#land">Trace all three routes on the land <span>→</span></a>
+<a href="/workshop/roses/#paths">Read John Buchanan’s garden plan <span>→</span></a>
+<a href="/workshop/wesley/">Find St Mary’s Cathedral from two ridges <span>→</span></a>
+<a href="https://go-bayes.github.io/glenbervie/films/index.html#story">How workers made a playing field <span>↗</span></a>
+</div>
+</section>
+<section class="history" id="angles" aria-labelledby="angles-title">
+<div>
+<p class="kicker">Workshop &nbsp; / &nbsp; The angles</p>
+<h2 id="angles-title">Where did the painter stand?</h2>
+<p>Look for the long roof of the Old Government Buildings in the <a href="#pine-hill">last moments of Pine Hill</a>. A small building on the nearer ridge sits to its right. It’s the <a href="https://teara.govt.nz/en/photograph/6695/colonial-time-service-observatory">observatory that kept time</a> for Wellington.</p>
+<p>Walk along the ridge and the nearer building seems to move faster than the distant one. From high on Pine Hill, the observatory would appear to the <em>left</em> of the long roof.</p>
+</div>
+<div class="angle-test">
+<figure id="align" hidden>
+<div class="angles" role="group" aria-label="Try a viewpoint"><button type="button" aria-pressed="false">High ridge</button><button type="button" aria-pressed="false">Farther along</button><button type="button" aria-pressed="true">Spur</button></div>
+<svg viewBox="0 0 340 143" role="img" aria-label="A gold ring places the observatory in the painting. A blue dot shows where we would see it from each viewpoint.">
+<path d="M10 54H330 M10 101H330" stroke="#b2bccc"/>
+<path d="M194 25V124 M263 25V124" stroke="#7a859b" stroke-dasharray="2 3"/>
+<path d="M194 54H263 M194 101H263" stroke="#17273d" stroke-width="10"/>
+<g fill="#263750" font-size="11.5"><text x="228" y="15" text-anchor="middle">Government Buildings</text>
+<text x="10" y="41">Painting</text><text id="stand" x="10" y="88">Spur</text>
+<text id="watch" x="308" y="137" text-anchor="end">Observatory</text></g>
+<circle id="paintPoint" fill="#f4d572" stroke="#7c5614" stroke-width="1.6" r="6.3" cx="308" cy="54"/>
+<circle id="trialPoint" fill="#304e81" stroke="#f6f7fb" stroke-width="1.6" r="7.5" cx="309" cy="101"/>
+</svg>
+<figcaption>The black bar holds the Government Buildings still. Compare the gold ring in the painting with the blue dot in the model.</figcaption>
+<p class="angle-answer" aria-live="polite" id="angle-answer"></p>
+</figure>
+<details><summary>How we measured the angles</summary>
+<p>At each trial spot we measured three directions clockwise from north. Two run to the outside edges of the Government Buildings. The third runs to the old observatory site. We lined up the two edges with the painting, then checked where the observatory fell.</p>
+<p>From the spur the two edges are about 91° and 98° from grid north. The observatory is at 102°. From farther back on the high ridge the edges are at 81° and 86°, and the observatory at 70°. Raising the viewpoint can clear a roof or a tree. It cannot reverse that left-to-right order.</p>
+<p>We read a reproduction of the painting and used the building footprint in <a href="https://archivesonline.wcc.govt.nz/nodes/view/1989">Ward’s survey</a>. We compared horizontal angles only. The painter could have shifted details. Several positions on the spur give a similar view.</p>
+<a href="/workshop/roses/#turn">See the trial lookout and the ground beyond it →</a>
+</details>
+<details><summary>How we placed the cameras</summary>
+<p>For the 1902 view we used the gap between the two gables of the ranger’s cottage. Step away and the gap looks smaller. A longer lens could make it look large again. We tried a range of lens settings and walked the camera along a possible track. <a href="/workshop/roses/?date=1905&amp;place=I#inward">See where the camera could have stood</a>.</p>
+<p>For Wesley Road we tried 3,600 positions. We lined up distant features, then checked where the nearer road and cottage would appear. <a href="/workshop/wesley/#camera">Move the camera between six of them</a>. You can also give more weight to places close to a path.</p>
+</details>
+</div>
+</section>
+<section class="history" aria-labelledby="garden-title">
+<div><p class="kicker">A question from the garden</p><h2 id="garden-title">What was a botanic garden for?</h2></div>
+<div>
+<p>In September 1870 a case of plants reached Wellington by way of Auckland. The garden was still so new that James Hector put the plants <a href="https://gsnz.org.nz/assets/Uploads/Shop/Products/MP133/MP133B.pdf#page=146">“out to nurse with Ludlam &amp; Mantell”</a>.</p>
+<p>In the next sentence of his letter to Joseph Hooker at Kew, Hector has something to send back. William Travers has been photographing New Zealand plants.</p>
+<p>One question the garden could answer mattered to anyone building a house. Which trees would grow well here and make good timber?</p>
+<details><summary>Follow the records</summary>
+<p>See <a href="https://gsnz.org.nz/assets/Uploads/Shop/Products/MP133/MP133B.pdf#page=146">letter 91, 3 September 1870</a>, in <cite>My Dear Hooker</cite>, transcribed by Rowan Burns and Simon Nathan. We don’t know which plants travelled in that case.</p>
+<p>Sir James Hector, Alfred Ludlam and William Travers served on the garden’s management committee. <a href="https://teara.govt.nz/en/biographies/1m11/mantell-walter-baldock-durrant">Walter Mantell</a>, son of the geologist Gideon Mantell, twice stood in for Hector. When Wellington took over in 1891, Travers secured a provision that the original thirteen acres would remain a botanic garden.</p>
+<p>Wellington City Council Archives sets out the <a href="https://archivesonline.wcc.govt.nz/nodes/view/888075">Board’s work and Travers’s part in the handover</a>. Read <a href="https://www.legislation.govt.nz/act/local/1891/0018/latest/whole.html">the 1891 Act</a> alongside <a href="https://www.heritage.org.nz/list-details/7573/Listing">Heritage New Zealand Pouhere Taonga’s account</a> of the trials and later changes to the gully.</p>
+<p>In <a href="https://gsnz.org.nz/assets/Uploads/Shop/Products/MP133/MP133B.pdf#page=100">another letter</a> Hector described a photograph taken in Mantell’s own garden with St Mary’s Cathedral behind. <a href="https://natlib.govt.nz/records/22775893">A photograph in the Alexander Turnbull Library</a> has a similar group, including John Buchanan. Hector also names Knight. We don’t yet know whether they are the same picture.</p>
+<p>On <a href="/workshop/roses/#paths">Buchanan’s 1875 plan</a> the dotted track passes along the side of the hill. Our film takes the higher ground. Tell us if you recognise a bend or a clearing.</p>
+</details>
 </div>
 </section>
 </main>
 <footer id="credits" class="wrap">
-<div><p><b>Joseph Bulbulia</b> · Director</p><p><b>gpt-6.3-astra</b> · Author</p></div>
-<p>Joseph Bulbulia is responsible for all decisions and errors.<br><a href="mailto:joseph.bulbulia@gmail.com?subject=Glenbervie%20correction">Send a correction</a></p>
+<div class="people">
+<p><b>Joseph Bulbulia</b> · Concept, direction, initial research and modern photographs. Responsible for all decisions and errors.</p>
+<p><b>gpt-6.3-astra</b> · Research, writing, models, films and site. <b>Claude Opus 5.6</b> and <b>Gemini Neon</b> · Analysis and review.</p>
+</div>
+<div class="credit-links"><a href="mailto:joseph.bulbulia@gmail.com?subject=Glenbervie%20correction">Send a correction ↗</a></div>
+<details id="pictures"><summary>Sources and licence</summary>
+<div>
+<h3>Reusing Glenbervie</h3>
+<p>You may copy, adapt and share our own work for any purpose, including commercially. This permission covers only the rights we hold. Please credit Glenbervie and link to the version you used.</p>
+<p>Original terms continue to apply to each source, including images and recordings within the films. Retain any required credits, notices and licences. Public domain material remains free to use. If an item’s status is unclear, check with the holding collection before reusing it.</p>
+<p>The opening photograph of the child in the rose garden is excluded from this permission. Please ask before reproducing it.</p>
+<h3>Photographs and painting</h3>
+<p><i>Botanical Gardens, Wellington</i>, May 1902. Samuel Anstey collection, Christchurch City Libraries, <a href="https://www.canterburystories.nz/collections/archives/archive892/ccl-cs-11777">CCL-Arch892-087-001</a> and <a href="https://www.canterburystories.nz/collections/archives/archive892/ccl-cs-11781">CCL-Arch892-087-005</a>. <a href="https://www.canterburystories.nz/licences/987">No known copyright</a>.</p>
+<p><i>Pine Hill to Gore</i> moves from a model into two images from the Wellington Museum collection, held by New Zealand Maritime Museum Hui Te Ananui a Tangaroa. The film includes details, dissolves and wider views.</p>
+<p><a href="https://collection.maritimemuseum.co.nz/objects/86310/negative-thorndon-from-botanical-gardens-c-1885"><i>Thorndon, from Botanical Gardens</i></a>, about 1885, photographer unknown, 2012.0.14094. <a href="https://digitalnz.org/records/64314077">DigitalNZ record</a>.</p>
+<p><a href="https://collection.maritimemuseum.co.nz/objects/84395/negative-copy-image-of-wellington-harbour-painting-1880"><i>Wellington Harbour</i></a>, attributed to Harry Gore, date uncertain. Copy negative, 2012.0.13441. <a href="https://digitalnz.org/records/63406805">DigitalNZ record</a>.</p>
+<p>Both DigitalNZ records list unknown rights, checked 24 December 2026. Neither museum image is included in our grant of permission. See the <a href="https://collection.maritimemuseum.co.nz/resources/image-use-policy">museum’s image policy</a>.</p>
+<h3>Land and research</h3>
+<p>We adapted elevation and mapping data from Wellington City Council, Aerial Surveys and Toitū Te Whenua Land Information New Zealand. The relief uses the <a href="https://data.linz.govt.nz/layer/105023-wellington-city-lidar-1m-dem-2019-2020/">2019–20 laser survey</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Council survey plan <a href="https://archivesonline.wcc.govt.nz/nodes/view/811124">7587</a> is used under <a href="https://creativecommons.org/licenses/by/3.0/nz/">CC BY 3.0 NZ</a>. We resampled heights and drew sections. The <a href="/workshop/roses/#sources">land study</a> and <a href="/workshop/wesley/#sources">photographic study</a> identify their further sources.</p>
+<p>Thanks to Victoria Grouden, Wellington City Libraries, Wellington City Council Archives, the Alexander Turnbull Library, the National Library of New Zealand and Papers Past.</p>
+<h3>Sound and type</h3>
+<p>The Gully and Pine Hill use our renditions of the Sonatina from J. S. Bach’s <i>Gottes Zeit ist die allerbeste Zeit</i>, BWV 106, from the 1876 edition. Glenbervie Road uses an original score made with Sound. The films have music and outdoor sound, with no dialogue.</p>
+<p>The typefaces are <a href="/type/fraunces-OFL.txt">Fraunces</a> and <a href="/type/jetbrainsmono-OFL.txt">JetBrains Mono</a>, both under the SIL Open Font Licence.</p>
+</div>
+</details>
 </footer>
 </body></html>

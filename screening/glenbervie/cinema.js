@@ -66,13 +66,86 @@ for (const reel of reels) {
     });
   }
 }
-picker.hidden = reels.length < 2;
-if (!show(location.hash)) show('');
-if (reels.some(r => '#'+r.id === location.hash)) window.scrollTo(0,0);
-window.addEventListener('hashchange',() => {
-  if (show(location.hash)) {
-    window.scrollTo(0,0);
-    document.querySelector('.reel:not([hidden]) h1').focus({preventScroll:true});
+picker.hidden = false;
+let listed = false;
+const programme = document.getElementById('films');
+const view = document.getElementById('present');
+const caption = document.getElementById('view-label');
+const angles = document.querySelector('.angles');
+const sides={
+  roses:[view.getAttribute('src'),view.alt,caption.textContent],
+  ridge:['/pictures/anderson-from-steps.webp','Anderson Park and its pavilion occupy a flat field. Part of the rose garden is on the right. Beyond the trees is Wellington Harbour.','From the steps near the Herb Garden, 28 March 2020. Look to the right of the field for the curve of the rose beds.'],
+  field:['/pictures/anderson-park.webp','A grassy playing field, with the two pale gables of the ranger’s cottage among the trees on the far hillside.','From Anderson Park, looking back towards the ranger’s cottage. 3 April 2026.']
+};
+for (const button of angles.querySelectorAll('button')) button.onclick=()=>{
+  const key=button.dataset.side;
+  [view.src,view.alt,caption.textContent]=sides[key];
+  view.width=key==='field'?1760:1440;
+  view.height=key==='field'?1320:key==='roses'?1076:1080;
+  for (const x of angles.children) x.setAttribute('aria-pressed',String(x===button));
+};
+angles.hidden=false;
+const aliases = {'#pine':'#pine-hill','#gore':'#pine-hill','#road':'#glenbervie-road','#printed-view':'#pine-hill','#anderson-park':'#gully','#long-walk':'#pine-hill'};
+function enter(first=false) {
+  const hash = aliases[location.hash] || location.hash;
+  if (hash==='#pictures') document.getElementById('pictures').open=true;
+  if (hash==='#films' && listed) {
+    programme.scrollIntoView();
+    return;
   }
-});
-window.addEventListener('pagehide',() => reels.forEach(r => r.querySelector('video').pause()));
+  if (show(hash)) {
+    listed=true;
+    if(hash) {
+      programme.scrollIntoView();
+      if (!first) document.querySelector('.reel:not([hidden]) h2').focus({preventScroll:true});
+    }
+  } else {
+    if (!listed) {show('#gully');listed=true;}
+    for (const reel of reels) reel.querySelector('video').pause();
+    const target=document.getElementById(hash.slice(1));
+    if (first && target) target.scrollIntoView();
+  }
+}
+// the relief is added above the films once its grids load. keep deep links in place
+// until the visitor deliberately moves away.
+let ready=false, moved=false;
+for (const name of ['pointerdown','wheel','touchstart','keydown']) window.addEventListener(name,()=>{moved=true;},{once:true,passive:true});
+const placeLink=()=>{
+  if (moved || !location.hash) return;
+  const h=aliases[location.hash]||location.hash;
+  const node=(h==='#films'||reels.some(r=>'#'+r.id===h))?programme:document.getElementById(h.slice(1));
+  node?.scrollIntoView();
+};
+enter(true);
+window.addEventListener('hashchange',()=>{moved=false;enter();if(!ready)placeLink()});
+window.addEventListener('load',placeLink,{once:true});
+window.addEventListener('reliefready',()=>{ready=true;requestAnimationFrame(placeLink)},{once:true});
+document.fonts.ready.then(placeLink);
+window.addEventListener('pagehide',()=>reels.forEach(r=>r.querySelector('video').pause()));
+
+// horizontal bearings of north edge, rear edge and observatory. H, K and X.
+{
+  const trials=[
+    [81.0375,86.0112,69.6611,'From the high ridge, the observatory falls well to the left.'],
+    [84.9113,90.4638,79.2062,'Closer to the harbour, the observatory is still on the left.'],
+    [90.9522,97.5789,102.0470,'On the spur the observatory comes out on the right, close to its place in the painting.']
+  ];
+  const figure=document.getElementById('align');
+  const buttons=[...figure.querySelectorAll('button')];
+  const x=(a,b,c)=>194+69*(c-a)/(b-a);
+  // measured across the earlier reproduction, from the left edge of the image.
+  figure.querySelector('#paintPoint').setAttribute('cx',x(1654,1872,2015));
+  const test=(i)=>{
+    const [a,b,c,words]=trials[i], p=x(a,b,c);
+    const label=figure.querySelector('#watch');
+    figure.querySelector('#trialPoint').setAttribute('cx',p);
+    figure.querySelector('#stand').textContent=buttons[i].textContent;
+    label.setAttribute('x',p);
+    label.setAttribute('text-anchor',p<50?'start':p>290?'end':'middle');
+    figure.querySelector('#angle-answer').textContent=words;
+    buttons.forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
+  };
+  buttons.forEach((b,i)=>b.onclick=()=>test(i));
+  test(2);
+  figure.hidden=false;
+}
