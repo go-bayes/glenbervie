@@ -71,28 +71,25 @@ function section(){
 $('marks').onchange=draw
 draw();section()
 
+
 // both views retain the catalogue scans' proportions. the drawing marks were measured on a different enlargement.
 const sheetPoint=(x,y)=>[.565898*x-.000103*y-1.791,.000103*x+.565898*y+9.89];
 const gold='#ffcf50',navy='#214982',ink='#171d29',halo='#f7f9ff';
-function ring(p,r){
- return dot(p,r,'none',ink,.31*r)+dot(p,r,'none',gold,.185*r)
-}
 function plus([x,y],r){
  const stroke=(c,k)=>line([x-r,y],[x+r,y],c,k)+line([x,y-r],[x,y+r],c,k)
  return stroke(halo,.5*r)+stroke(navy,.26*r)
 }
 function pictureMarks(){
  const show=$('pairMarks').checked;
- $('photolabels').innerHTML=show?ring(obs[3],42)+ring(obs[4],42)+plus(obs[2],46):'';
- $('artlabels').innerHTML=show?ring(sheetPoint(1130,965),13)+ring(sheetPoint(1320,1015),13)+plus(sheetPoint(1370,812),12):'';
+ $('photolabels').innerHTML=show?plus(obs[2],46):'';
+ $('artlabels').innerHTML=show?plus(sheetPoint(1370,812),12):'';
 }
 $('pairMarks').onchange=pictureMarks;
 pictureMarks();
-const trial=m.sketch.Shoulder, camera=m.sketch.Wesley;
 const plates=[
- ['Thorndon',[18,16,1069,761],'Follow the two gold rings to St Mary’s. The crosses show where the two roofs would fall from the southern trial point. We lined up the church, harbour and hills before drawing the crosses.'],
- ['Two roofs',[489,369,458,296],'The drawing puts the broad roof left of the west gable and the small one below the nave. The crosses fall a little to the left and low. We could be looking at the same pair.'],
- ['Left bank',[50.36,450.85,398.28,299.33],'The small roof in the ring is near the foot of the bank. The cross tests a rectangle in Ward’s 1891 survey. The shape, height and use of that building are unknown.'],
+ ['Thorndon',[18,16,1069,761],'Look for the tower above the trees, then the group of pale roofs below. The artist shows more of the slope than we can see in the photograph.'],
+ ['Two roofs',[489,369,458,296],'A canopy separates the pale roofs. The square tower behind them is the landmark we can test against the harbour. The identities of the nearer buildings remain open.'],
+ ['Left bank',[50.36,450.85,398.28,299.33],'Just above the fold of the bank, at lower right, there is a small pale shape. It may be a building. A single line of ink could join slopes at quite different distances.'],
  ['Karori Road',[1091,19.56,904,609],'The second picture looks across old Karori Road, now Glenmore Street. The high ground falls to the right. We would look north from the western walks, perhaps near Kiwi Path or West Path. We haven’t matched a railing or a house.'],
  ['Whole sheet',[0,0,2000,1467],'Four views of the garden. The first looks towards Thorndon, the second over Karori Road, the third towards Karori and the fourth at the main entrance on Tinakori Road.']
 ]
@@ -103,71 +100,10 @@ function displayPlate(){
  $('print').setAttribute('aria-label',name+'. '+words);
  $('sheetCaption').textContent=words;
  let a='';
- if(plate<=1){
-  a+=ring(sheetPoint(1130,965),radius)+ring(sheetPoint(1320,1015),radius);
-  for(let xy of trial.roofs)a+=plus(sheetPoint(...xy),radius*.92)
- }else if(plate===2){
-  a+=ring(sheetPoint(600,1089),12)+plus(sheetPoint(637,1058),10);
- }
+ if(plate<=1)a=plus(sheetPoint(1370,812),radius);
  $('drawingMarks').innerHTML=$('showDrawing').checked?a:'';
- $('showDrawing').parentElement.hidden=plate>2;
+ $('showDrawing').parentElement.hidden=plate>1;
  buttons('plates',plates.map(x=>x[0]),i=>{plate=i;displayPlate()},plate)
 }
 $('showDrawing').onchange=displayPlate;
 displayPlate();
-// the bearing display is a plan calculation. it makes no claim about intermediate visibility.
-const pos=(x,y)=>[64+(x-5)*1.08,419-(y-270)*1.08]
-const point=p=>pos(...p)
-const ray=(a,b,q)=>[a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q]
-const bearing=(p,t)=>Math.atan2(t[0]-p[0],t[1]-p[1])*180/Math.PI
-const shift=$('metres'), marks=m.targets;
-function plan(p){
- let q=point(p),from=point(camera.xy),to=point(trial.xy),c=point(m.front);
- let l=point(marks.big),s=point(marks.small),church=point(marks.church);
- let top=ray(q,church,(q[1]-14)/(q[1]-church[1]));
- let a='';
- for(let k=0;k<=350;k+=50){
-   a+=line(pos(k,300),pos(k,650),'#d7deeb',1)+line(pos(0,k+300),pos(350,k+300),'#d7deeb',1)
- }
- a+=line(from,to,'#707d91',3,'5 6')+line(q,l,'#aa7217',2.7)+line(q,s,'#aa7217',2.7)+line(q,top,navy,3);
- a+=dot(l,7,gold,ink,2)+dot(s,7,gold,ink,2)+dot(from,7,ink)+dot(to,7,ink)+dot(c,6,'#505a6b');
- a+=label(428,82,'Broad',18)+label(430,116,'Small',18);
- a+=label(176,126,'Cottage',18)+label(61,193,'Photo',19)+label(183,393,'Drawing trial',19);
- a+=label(top[0]+(top[0]<300?27:-31),30,'To St Mary’s',18,navy,top[0]<300?'start':'end');
- a+=line([31,84],[31,37],ink,3)+label(31,27,'N',18,ink,'middle');
- a+=line([30,427],[138,427],ink,4)+label(84,415,'100 m',18,ink,'middle');
- a+=dot(q,11,'#a74324',halo,3);
- $('north').innerHTML=a;
-}
-function move(v){
- shift.value=v;let walked=+shift.value;
- $('walked').textContent=walked+' m';
- let p=ray(camera.xy,trial.xy,walked/192);
- const tower=bearing(p,marks.church);
- const rel=target=>bearing(p,marks[target])-tower;
- const g=rel('west'),u=rel('big'),w=rel('small');
- const xx=theta=>128+theta*18;
- const at=x=>Math.abs(x)<.05?'Level':Math.abs(x).toFixed(1)+'° '+(x<0?'left':'right');
- let a='';
- for(let row of [96,172]){
-   a+=line([34,row],[618,row],'#c1c9d6',2)
- }
- a+='<rect x="'+xx(g)+'" y="53" width="'+(xx(0)-xx(g))+'" height="151" fill="#d8e3f6"/>';
- a+=line([128,46],[128,204],navy,3)+label(128,27,'Tower',22,navy,'middle');
- a+=line([xx(g),55],[xx(g),204],'#7389a8',1.6,'3 3');
- for(let [k,x,name] of [[96,u,'Broad roof'],[172,w,'Small roof']]){
-   a+=dot([xx(x),k],12,gold,ink,3);
-   a+=label(xx(x)+(x>12?-26:26),k+7,name+' · '+at(x),23,ink,x>12?'end':'start')
- }
- $('parallax').innerHTML=a;
- $('order').textContent=u<0&&w<0?'Both roofs are left of the tower, as in the drawing.':u<0?'The broad roof has crossed. The small roof is still on the right.':'Both roofs are right of the tower, as in the photograph.';
- $('parallax').setAttribute('aria-label','Broad roof '+at(u)+'. Small roof '+at(w)+'.')
- shift.setAttribute('aria-valuetext',walked+' metres. Broad roof '+at(u)+'. Small roof '+at(w)+'.')
- $('west').setAttribute('aria-pressed',walked===0);
- $('south').setAttribute('aria-pressed',walked===192);
- plan(p)
-}
-$('west').onclick=()=>move(0);
-$('south').onclick=()=>move(192);
-shift.oninput=()=>move(shift.value);
-move(shift.value);
