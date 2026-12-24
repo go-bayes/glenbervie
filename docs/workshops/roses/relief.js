@@ -47,20 +47,20 @@ async function readData(key){
   if(!r.ok)throw Error(key);
   return r.json();
 }
-function mount([relief,profile,routes,plan]){
+function mount([relief,profile,routes,plan,parts]){
  const g=relief.grid,epochs=profile.epochs,table=profile.sections,sites=profile.map.sites.slice();
  const bank=relief.shelf;
  sites.push({id:'bank',e:bank.e,n:bank.n,note:'A place to test the shape of the western slope beneath the trees.'});
  const names={bank:'Western bank',H:'High ground',Q:'Pine Hill photograph',X:'Possible Gore lookout',low:'Dip on the walk',R:'Cutting',turn:'Road bend',fountain:'Fountain',cottage:'Ranger’s Cottage',M:'May 1902, looking out',D:'Davis, looking out',I:'May 1902, looking in'};
  const epochNames=['Before 1885','1886','c. 1905','c. 1910','1931','1934–35','2019–20'];
  const kinds=['Reconstruction','1891 road trial','1902 trial','Field trial','Survey points','Design & turf','Laser survey'];
- const placeNotes={X:'The trial viewpoint for the painting attributed to Harry Gore. The cutting lies beyond it.',Q:'The camera pauses here for the photograph in the Maritime Museum. The exact spot is uncertain.',R:'The centre of the modelled cutting. Before the road, the marker shows its future position.',low:'The walker drops to this point before climbing towards X. The dip beyond X is a separate question.'};
+ const placeNotes={I:'The trial position lies near today’s pavilion. The photographer looked south-west to the ranger’s cottage. The short gold stroke shows how the estimates vary along one assumed path.',M:'A candidate position for the May view out, about 62 metres south of the cottage. The cottage lay in front of the photographer.',D:'One possible position for Davis, near the bend that also fits the other outward view. The individual spots remain uncertain.',X:'The trial viewpoint for the painting attributed to Harry Gore. The cutting lies beyond it.',Q:'The camera pauses here for the photograph in the Maritime Museum. The exact spot is uncertain.',R:'The centre of the modelled cutting. Before the road, the marker shows its future position.',low:'The walker drops to this point before climbing towards X. The dip beyond X is a separate question.'};
  const trackDates={gully:2,'pine-hill':0,'glenbervie-road':1};
  const trackNames={gully:'Gully walk','pine-hill':'Pine Hill to Gore','glenbervie-road':'Glenbervie Road'};
  const trackColours={gully:'#17468c','pine-hill':'#952d45','glenbervie-road':'#724119'};
  const views={hill:[147,43,'Tinakori Hill side'],city:[-67,39,'From the city'],cottage:[34,29,'From the cottage side'],plan:[0,90,'North up']};
  const aliases={before:0,road:1,park:3,today:6};
- let current=0,surface,year,mesh,az,tilt,site='X',pick=null,cut='gully',row=632,shot='G',detail=false,pin=false;
+ let cutOnMap=null,current=0,surface,year,mesh,az,tilt,site='X',pick=null,cut='gully',row=632,shot='G',detail=false,pin=false;
  let selected='none',seconds=0,mode='hill',pending=0,vertices=[];
  const meshCache=new Map(),flags=['marks','curves','dispute','outline','transect','oldPaths'];
  for(const id of ['X','Q','low','R','turn','bank','cottage','H','fountain','I','M','D']){
@@ -135,7 +135,7 @@ function mount([relief,profile,routes,plan]){
    if(!pending)pending=requestAnimationFrame(()=>{pending=0;draw();});
  }
  function markSite(id){
-   site=id;$('site').value=id;
+   site=id;cutOnMap=null;$('site').value=id;
    $('slopeTest').hidden=site!=='bank'||!bank.years.includes(year);
    if(site!=='bank'&&$('shelf').checked){
      $('shelf').checked=false;meshCache.clear();surface=layerAt(year);mesh=geometry();legend();section();
@@ -227,6 +227,17 @@ function mount([relief,profile,routes,plan]){
        samples.push(ground(e,n));
      }
      trace(samples,trackColours[track.id],selected==='all'?2.6:3.5,road?[8,3]:[]);
+   }
+   if(cutOnMap){
+     const t=cutOnMap,a=rad(t.bearing);
+     trace(t.levels.map(([d])=>ground(t.e+Math.cos(a)*d,t.n-Math.sin(a)*d)),blue,2.7);
+   }
+   if(site==='I'){
+     const guide=([e,n])=>ground(e,n)||at(e,n,18);
+     const path=[[297.39,682.88],[304.66,685.91],[310.14,689.66]].map(guide);
+     trace(path,'#c18317',6);
+     const wall=sites.find(v=>v.id==='cottage');
+     trace([path[1],guide([wall.e,wall.n])],ink,1.7,[4,4]);
    }
    const p=point(),main=ground(p.e,p.n)||(p.z!=null?at(p.e,p.n,p.z):at(p.e,p.n,18));
    if($('marks').checked){
@@ -333,6 +344,7 @@ function mount([relief,profile,routes,plan]){
    return [E+(e-E)*p,N+(n-N)*p,B===null||b===null?null:(B+p*wrap(b-B)+360)%360];
  }
  function scrub(t){
+   if(cutOnMap&&Math.abs(cutOnMap.time-t)>.11){cutOnMap=null;if(site==='picked'&&pick){pick.note='The same plan position. Use the section buttons to place a line here again.';$('siteInfo').textContent=pick.note;}}
    seconds=t;const track=routes.tracks.find(q=>q.id===selected);
    if(!track)return;
    const q=where(track,t);
@@ -486,6 +498,35 @@ function mount([relief,profile,routes,plan]){
  }
  srcs.append(links);
  $('loading').hidden=true;all('.interactive').forEach(e=>e.hidden=false);
+ let slice=5;
+ function pathProfile(){
+   const sample=parts.stations[slice];
+   const near=(list,offset)=>list.find(p=>p[0]===offset);
+   const asLines=data=>[ [data.map(([d,,v])=>[d,v]),green,2,[6,5]],[data.map(([d,v])=>[d,v]),blue,2.8,[]] ];
+   const sides=sample.levels;
+   const [,base,old]=near(sides,0);
+   const describe=v=>Math.abs(v)<.05?'level':px(Math.abs(v))+(v<0?' lower':' higher');
+   graph($('bankProfile'),[-30,30],[35,85],asLines(sides),[[-19,'Tinakori'],[0,'You'],[19,'Gully']],[[0,base]],[-24,-12,0,12,24],[40,50,60,70,80]);
+   $('whereStep').textContent=stamp(sample.time)+' in the film. The ground at your feet is '+px(base)+', compared with '+px(old)+' in the relief. Look 12 metres to each side. On the left the ground is '+describe(near(sides,-12)[1]-base)+'. On the right it’s '+describe(near(sides,12)[1]-base)+'.';
+   choose('#trackCuts',b=>+b.dataset.id===slice);
+   if($('levels').open)graph($('longProfile'),[0,131],[48,83],asLines(parts.along),[[0,'Q'],[67.13,'Dip'],[130.14,'X']],[[sample.d,base]],[0,30,60,90,120],[50,60,70,80]);
+ }
+ for(const [i,q]of parts.stations.entries()){
+   btn($('trackCuts'),q.label.startsWith('+')?q.label.slice(1)+' m':q.label,()=>{slice=i;pathProfile();},i);
+ }
+ $('levels').ontoggle=pathProfile;
+ $('locateStep').onclick=()=>{
+   const step=parts.stations[slice];
+   routesOn('pine-hill');resetView('plan');
+   pick={e:step.e,n:step.n,note:'Across the Pine Hill walk at '+stamp(step.time)+'. The blue line crosses your route. This height comes from the relief.'};
+   markSite('picked');cutOnMap=step;scrub(step.time);schedule();
+ };
+ function cameraPlace(i){
+   routesOn('none');setYear(i);resetView('plan');markSite('I');
+ }
+ $('seeIn').onclick=()=>cameraPlace(2);
+ $('seeNow').onclick=()=>cameraPlace(6);
+ new ResizeObserver(pathProfile).observe($('bankProfile'));pathProfile();
  const query=new URLSearchParams(location.search);
  const chosen=query.get('date')||location.hash.slice(1);
  const index=epochs.findIndex(t=>t.id===chosen);
@@ -547,7 +588,7 @@ function mount([relief,profile,routes,plan]){
  new ResizeObserver(()=>{schedule();section();variant();}).observe($('pane'));
  if(location.hash&&document.getElementById(location.hash.slice(1)))requestAnimationFrame(()=>$(location.hash.slice(1)).scrollIntoView());
 }
-Promise.all(['relief','profile','routes','plan'].map(readData)).then(mount).catch(error=>{
+Promise.all(['relief','profile','routes','plan','sections'].map(readData)).then(mount).catch(error=>{
  $('loading').hidden=false;$('loading').textContent='The model could not open. Reload to try again. The historical notes are available below.';
  console.error(error);
 });
