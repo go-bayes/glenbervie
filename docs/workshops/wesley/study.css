@@ -73,6 +73,25 @@ button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--
 .rule.blue{border-bottom:3px solid #345a78}
 .rule.view{border-bottom:3px solid #b64d28}
 #metrics{font-size:1.2em;line-height:1.3}
+#access .instrument{padding-top:clamp(16px,2vw,25px)}
+#accessControls p{margin:1em 0 .4em}
+#access .actions{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#access .actions button{padding:7px 4px}
+#access #preference{grid-template-columns:1fr 1fr 1.4fr 1fr}
+#accessAssumption{margin:.65em 0 1em}
+.shares{border-top:1px solid var(--rule);padding:1em 0 .4em}
+.shares .read{margin:.8em 0 .35em;font-size:.93rem;flex-wrap:nowrap}
+.shares .read span{font:600 1.06rem var(--mono);color:var(--blue)}
+.shares svg{background:#e6ebf3;height:14px}
+#priorBar{fill:#986019}
+#photoBar{fill:var(--blue)}
+#accessMethod{font-size:.94rem;padding:.5em 0 0}
+@media(prefers-reduced-motion:no-preference){
+ .shares rect{transition:width .24s ease-out}
+}
+@media(max-width:420px){
+ #access #preference{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 dl{margin:0 0 12px;display:grid;grid-template-columns:1fr 1.4fr;font-size:.95rem;gap:0}
 dt,dd{margin:0;padding:.55em 0;border-bottom:1px solid #d8dee5;overflow-wrap:anywhere}
 dd{font-variant-numeric:tabular-nums}

@@ -107,3 +107,35 @@ function displayPlate(){
 }
 $('showDrawing').onchange=displayPlate;
 displayPlate();
+
+function accessStudy(){
+ // paired shares within five metres, in per cent, for uniform and 15, 5 and 2 metre decay
+ const shares=[
+  [[39.9,42.5],[50.4,51.4],[66.0,66.8],[82.4,83.9]],
+  [[10.8,11.9],[28.1,28.8],[52.7,54.6],[75.3,77.4]]
+ ]
+ const assumptions=[
+  'Every patch of ground starts with equal weight.',
+  'A walk nearby helps, even from 15 metres away.',
+  'Weight falls away more quickly, over about 5 metres.',
+  'Give the most weight to spots right beside the path.'
+ ]
+ let walks=0,strength=0
+ function update(){
+  for(const [id,choice] of [['walkSet',walks],['preference',strength]]){
+   Array.from($(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',i===choice))
+  }
+  $('accessAssumption').textContent=assumptions[strength]
+  $('shareTitle').textContent='Share of weight within 5 m of '+(walks?'Junction Path':'a mapped walk')
+  const [prior,photo]=shares[walks][strength]
+  $('priorShare').textContent=z(prior)+'%'
+  $('photoShare').textContent=z(photo)+'%'
+  $('priorBar').setAttribute('width',prior)
+  $('photoBar').setAttribute('width',photo)
+ }
+ buttons('walkSet',['Mapped walks','Junction only'],i=>{walks=i;update()},walks)
+ buttons('preference',['None','Slight','Moderate','Strong'],i=>{strength=i;update()},strength)
+ update()
+ $('accessControls').hidden=false
+}
+accessStudy()
