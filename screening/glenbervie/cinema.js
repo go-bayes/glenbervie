@@ -108,19 +108,29 @@ function enter(first=false) {
 }
 // the relief is added above the films once its grids load. keep deep links in place
 // until the visitor deliberately moves away.
-let ready=false, moved=false;
-for (const name of ['pointerdown','wheel','touchstart','keydown']) window.addEventListener(name,()=>{moved=true;},{once:true,passive:true});
-const placeLink=()=>{
+let moved=false, pending=0;
+function disengage(){moved=true}
+for (const eventName of ['pointerdown','wheel','touchstart','keydown']) window.addEventListener(eventName,disengage,{passive:true});
+function placeLink(){
   if (moved || !location.hash) return;
   const h=aliases[location.hash]||location.hash;
   const node=(h==='#films'||reels.some(r=>'#'+r.id===h))?programme:document.getElementById(h.slice(1));
-  node?.scrollIntoView();
-};
+  node?.scrollIntoView({behavior:'instant',block:'start'});
+}
+function afterLayout(){
+  if(moved||pending||!location.hash)return;
+  pending=requestAnimationFrame(()=>{pending=0;placeLink()});
+}
 enter(true);
-window.addEventListener('hashchange',()=>{moved=false;enter();if(!ready)placeLink()});
-window.addEventListener('load',placeLink,{once:true});
-window.addEventListener('reliefready',()=>{ready=true;requestAnimationFrame(placeLink)},{once:true});
-document.fonts.ready.then(placeLink);
+window.addEventListener('hashchange',()=>{moved=false;enter();afterLayout()});
+window.addEventListener('load',afterLayout,{once:true});
+window.addEventListener('reliefready',afterLayout,{once:true});
+document.fonts.ready.then(afterLayout);
+document.fonts.addEventListener('loadingdone',afterLayout);
+if('ResizeObserver' in window){
+  const observer=new ResizeObserver(afterLayout);
+  for(const block of document.querySelectorAll('main>section'))observer.observe(block);
+}
 window.addEventListener('pagehide',()=>reels.forEach(r=>r.querySelector('video').pause()));
 
 // horizontal bearings of north edge, rear edge and observatory. H, K and X.
