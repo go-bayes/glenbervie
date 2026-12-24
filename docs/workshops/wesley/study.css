@@ -58,7 +58,6 @@ button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--
 .actions{margin:1.2rem 0 12px;gap:7px}
 .switch{padding:10px 14px;border-top:1px solid var(--rule);gap:9px 16px;font-size:.92rem}
 .switch label,.keyline label{min-height:40px;gap:8px}
-.switch .actions{margin:0 auto 0 0}
 .plate{max-width:940px}
 .plate svg{max-height:76svh;background:#e5ddca}
 #photo{max-height:78svh;background:#27292b}
@@ -106,6 +105,8 @@ td:first-child,th:first-child{text-align:left}
 }
 @media(max-width:570px){
  main{width:91%}
+ #section text{font-size:32px}
+ #map text{font-size:29px}
  .mast{padding:17px 0 13px;align-items:baseline;gap:16px}
  .mast div{justify-content:space-between;gap:7px;width:100%}
  .mast div a{padding:6px 0}

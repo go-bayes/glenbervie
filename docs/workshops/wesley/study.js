@@ -17,6 +17,7 @@ function buttons(id,items,select,index){
 }
 function line(a,b,c,w,d=''){return '<line x1="'+a[0]+'" x2="'+b[0]+'" y1="'+a[1]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>'}
 function dot(a,r,c,edge='#fff',width=4){return '<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" stroke="'+edge+'" stroke-width="'+width+'" fill="'+c+'"/>'}
+function ring(a,r){return dot(a,r,'none','#222',r/3)+dot(a,r,'none','#f5c744',r*2/9)}
 function label(x,y,t,size=24,c='#202d3a',align='start'){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="600" fill="'+c+'" text-anchor="'+align+'" stroke="#f7f8f5" stroke-width="6" stroke-linejoin="round" paint-order="stroke">'+t+'</text>'}
 function draw(){
  let t=m.trials[current],g=t.gable
@@ -24,7 +25,7 @@ function draw(){
  let box=[[0,620,3067,1100],[0,810,1070,760],[1516,701,1137,637],[crop,1050,1100,895],[0,0,3067,2038]][mode]
  $('photo').setAttribute('viewBox',box.join(' '))
  let s=box[2]/3067,a='',scale=mode===0||mode===4?1:.54
- for(const o of obs)a+=dot(o,36*scale,'none','#222',12*scale)+dot(o,36*scale,'none','#f5c744',8*scale)
+ for(const o of obs)a+=ring(o,36*scale)
  for (let [x,y] of [t.bend,...t.church,t.roof1,t.roof2]){
     let r=25*scale
     for(let [c,w]of [['#fff',17],['#006195',10]])a+=line([x-r,y],[x+r,y],c,w*scale)+line([x,y-r],[x,y+r],c,w*scale)
@@ -32,7 +33,11 @@ function draw(){
  let roofIn=g&&g[0][0]>0&&g[0][0]<3067&&g[0][1]<2038
  if(roofIn) a+='<ellipse cx="'+g[0][0]+'" cy="'+(g[0][1]+g[1][1])/2+'" rx="'+Math.min(339,15500/t.near)+'" ry="153" fill="none" stroke="white" stroke-width="7" stroke-dasharray="21 19"/>'
  $('pins').innerHTML=$('marks').checked?a:''
- $('caption').textContent=mode===3&&!roofIn?(g?'The selected trial puts the cottage outside this part of the view.':'A viewer standing at the cottage cannot test its own roof.'):captions[mode]
+ let words=captions[mode]
+ if(mode===3&&!roofIn)words=g?'The selected trial puts the cottage outside this part of the view.':'A viewer standing at the cottage cannot test its own roof.'
+ else if(mode===3&&!$('marks').checked)words='The shrubs below the houses could hide the cottage. Show marks to see where the model places its roof.'
+ $('photo').setAttribute('aria-label',views[mode]+'. '+words)
+ if($('caption').textContent!==words)$('caption').textContent=words
  buttons('views',views,i=>{mode=i;draw()},mode)
  buttons('cases',m.trials.map(v=>v.name),i=>{current=i;draw()},current)
  let r=mk(t.xy), c=mk(m.front),off=r[1]<24
@@ -42,7 +47,7 @@ function draw(){
  let spread=m.trials.slice(0,3).map(q=>dot(mk(q.xy),6,'#2e6486','#fff',2)).join('')
  $('stations').innerHTML=a1+spread+dot(mk(m.druid),10,'#202d3a')+dot(c,10,'#202d3a')+dot(mk(m.start),10,'#202d3a')+
   label(85,484,'Druid Hill',25)+label(593,355,'Cottage',24)+label(349,50,'Pine walk start',23,'#202d3a','end')+
-  dot(rshow,12,'#b64d28')+(off?label(r[0]+18,38,'↑  To Pine Hill',21):'')
+  dot(rshow,12,'#b64d28')+(off?label(r[0]+18,38,'↑ Pine Hill',21):'')
  $('tag').textContent='Test '+(current+1)+' of 6  ·  '+t.name
  $('metrics').textContent=current===4?'At the modern front edge':t.near+' m from the cottage · looking '+Math.round(t.camera[3])+'° from grid north'
  $('result').textContent=readings[current]
@@ -74,15 +79,10 @@ draw();section()
 
 // both views retain the catalogue scans' proportions. the drawing marks were measured on a different enlargement.
 const sheetPoint=(x,y)=>[.565898*x-.000103*y-1.791,.000103*x+.565898*y+9.89];
-const gold='#ffcf50',navy='#214982',ink='#171d29',halo='#f7f9ff';
-function plus([x,y],r){
- const stroke=(c,k)=>line([x-r,y],[x+r,y],c,k)+line([x,y-r],[x,y+r],c,k)
- return stroke(halo,.5*r)+stroke(navy,.26*r)
-}
 function pictureMarks(){
  const show=$('pairMarks').checked;
- $('photolabels').innerHTML=show?plus(obs[2],46):'';
- $('artlabels').innerHTML=show?plus(sheetPoint(1370,812),12):'';
+ $('photolabels').innerHTML=show?ring(obs[2],46):'';
+ $('artlabels').innerHTML=show?ring(sheetPoint(1370,812),12):'';
 }
 $('pairMarks').onchange=pictureMarks;
 pictureMarks();
@@ -100,7 +100,7 @@ function displayPlate(){
  $('print').setAttribute('aria-label',name+'. '+words);
  $('sheetCaption').textContent=words;
  let a='';
- if(plate<=1)a=plus(sheetPoint(1370,812),radius);
+ if(plate<=1)a=ring(sheetPoint(1370,812),radius);
  $('drawingMarks').innerHTML=$('showDrawing').checked?a:'';
  $('showDrawing').parentElement.hidden=plate>1;
  buttons('plates',plates.map(x=>x[0]),i=>{plate=i;displayPlate()},plate)
