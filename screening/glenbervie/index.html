@@ -11,6 +11,7 @@
 <link rel="preload" href="/type/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/cinema.css">
 <script src="/cinema.js" defer></script>
+<script src="/field-section.js" defer></script>
 <script src="/field.js" defer></script>
 <script src="/workshop/roses/surface.js" defer></script>
 <script src="/ground.js" defer></script>
@@ -60,7 +61,13 @@
 <header class="terrain-intro">
 <p class="kicker">Anderson Park &nbsp; / &nbsp; 1875–2021</p>
 <h2 id="field-title">From gully to playing field</h2>
+<div class="field-tools">
 <p class="lede" id="field-help">Choose a year to see how the gully filled up.</p>
+<div class="field-modes" role="group" aria-label="View of the ground" hidden>
+<button type="button" id="field-above" aria-pressed="true">From above</button>
+<button type="button" id="field-side" aria-pressed="false">Cross-section</button>
+</div>
+</div>
 </header>
 <div class="field-sequence" role="group" aria-label="Anderson Park through the years">
 <span class="field-stamp field-period" aria-hidden="true" hidden></span>
@@ -69,6 +76,24 @@
 <span class="field-stamp field-start" aria-hidden="true">1875</span>
 <span class="field-stamp field-end" aria-hidden="true">2021</span>
 <span class="field-divider" aria-hidden="true"><svg width="32" height="20" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4l-6 6 6 6m10-12 6 6-6 6"/></svg></span>
+</div>
+<div class="field-guide" aria-hidden="true" hidden>
+<svg viewBox="0 0 10000 5625"></svg>
+<span class="field-pin">A</span><span class="field-pin">B</span>
+</div>
+<div class="field-plot" hidden>
+<div class="field-key">
+<span class="field-current"></span>
+<span class="field-reference">2021</span>
+<label><input type="checkbox" id="field-magnify" checked aria-describedby="field-scale"> Heights ×3</label>
+</div>
+<div class="field-profile" role="img">
+<svg viewBox="0 0 280 135" aria-hidden="true"></svg>
+<span class="field-place">Hollow</span><span class="field-place">First field</span>
+<div class="field-distance">
+<span><b class="field-pin">A</b> 0 m</span><span>140 m</span><span>280 m <b class="field-pin">B</b></span>
+</div>
+</div>
 </div>
 <div class="rail field-rail" hidden>
 <button type="button" id="field-earlier" aria-label="Previous year shown" disabled>←</button>
@@ -122,7 +147,7 @@
 </figure>
 <figure id="scene-1934">
 <img src="/pictures/park-1934-800.webp" srcset="/pictures/park-1934-800.webp 800w, /pictures/park-1934-1600.webp 1600w" sizes="(max-width:1280px) 92vw, 1180px" width="1600" height="900" loading="lazy" alt="A straight path runs between bare ground on the left and the green field on the right.">
-<figcaption><h3><span>1934</span> Two fields, two levels</h3><p>The new field on the left covered the hollow. The plan put it higher than the old field, with a path between them.</p></figcaption>
+<figcaption><h3><span>1934</span> Two fields, two levels</h3><p>The new field on the left covered the hollow. The plan put it higher than the old field, with a path between them.<span class="field-rounding"> At the two dots, both heights round to 52 metres.</span></p></figcaption>
 </figure>
 <figure id="scene-1935">
 <img src="/pictures/park-1935-800.webp" srcset="/pictures/park-1935-800.webp 800w, /pictures/park-1935-1600.webp 1600w" sizes="(max-width:1280px) 92vw, 1180px" width="1600" height="900" loading="lazy" alt="The left field is now green and the right one is bare.">
@@ -138,7 +163,7 @@
 </figure>
 </div>
 </div>
-<p class="field-note">We used plans, photographs and surveys to reconstruct this view from the same spot each time. The early slopes are estimates.</p>
+<p class="field-note">We used plans, photographs and surveys to reconstruct this view from the same spot each time. The early slopes are estimates.<span id="field-scale" hidden> The gold line runs for 280 metres. We show heights above sea level to the nearest metre. With “Heights ×3” on, the slopes look three times as steep.</span></p>
 </section>
 <section class="terrain" id="land" aria-labelledby="land-title">
 <div class="terrain-intro"><p class="kicker">The land &nbsp; / &nbsp; Seven views</p>

@@ -17,6 +17,8 @@
   const right = compare.querySelector('.field-end');
   const handle = compare.querySelector('.field-divider');
   const period = section.querySelector('.field-period');
+  let profile;
+  let sideView = false;
   let historyIndex = 0;
   let overlay;
   let settle;
@@ -51,6 +53,14 @@
 
   function refresh() {
     if (!period.hidden) return roll(slider.valueAsNumber);
+    if (sideView) {
+      compare.hidden = true;
+      const ready = available(slider.valueAsNumber);
+      help.textContent = ready ? 'Move the slider to see the ground along the gold line from A to B.' :
+        'Move the slider to see how the ground changed from A to B.';
+      profile.draw(slider.valueAsNumber, ready);
+      return;
+    }
     const ready = available(historyIndex) && available(last);
     compare.hidden = !ready;
     if (!ready) sequence.classList.remove('comparing');
@@ -144,6 +154,7 @@
     if (mixing && images[other].loading === 'lazy') images[other].loading = 'eager';
     const both = mixing && available(nearest) && available(other);
     const pair = both ? years[low].value + ' – ' + years[high].value : years[active].value;
+    if (sideView) profile.draw(both ? position : active, available(active));
     if (period.textContent !== pair) period.textContent = pair;
     slider.setAttribute('aria-valuetext', both ?
       years[low].value + ' to ' + years[high].value + ', ' + Math.round((position - low) * 100) + '%' :
@@ -223,6 +234,28 @@
   });
   show(0);
   section.querySelector('.field-rail').hidden = false;
+
+  // keep the ordinary roller available if the optional section cannot load.
+  async function enableSection() {
+    if (typeof createFieldSection !== 'function') return;
+    profile = await createFieldSection(section, years.map(year => year.value));
+    const above = document.getElementById('field-above');
+    const side = document.getElementById('field-side');
+    function chooseView(sideOn) {
+      if (sideOn === sideView) return;
+      sideView = sideOn;
+      above.setAttribute('aria-pressed', !sideOn);
+      side.setAttribute('aria-pressed', sideOn);
+      section.classList.toggle('in-section', sideOn);
+      profile.setVisible(sideOn);
+      show(Math.round(slider.valueAsNumber));
+    }
+    above.addEventListener('click', () => chooseView(false));
+    side.addEventListener('click', () => chooseView(true));
+    section.querySelector('.field-modes').hidden = false;
+    chooseView(section.dataset.view === 'section' || new URLSearchParams(location.search).get('view') === 'section');
+  }
+  enableSection().catch(error => console.warn('Cross-section unavailable', error));
 
   // load the two ends first. leave other dates on demand in data saver mode.
   async function prepare() {
