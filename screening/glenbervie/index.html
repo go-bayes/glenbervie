@@ -60,9 +60,15 @@
 <header class="terrain-intro">
 <p class="kicker">Anderson Park &nbsp; / &nbsp; 1875–2021</p>
 <h2 id="field-title">From gully to playing field</h2>
-<p class="lede" id="field-help"><span>Choose a year</span> to see how the gully filled up.</p>
+<p class="lede" id="field-help">Choose a year to see how the gully filled up.</p>
 </header>
 <div class="field-sequence" role="group" aria-label="Anderson Park through the years">
+<div class="field-compare" hidden>
+<input type="range" id="field-split" min="0" max="100" step="1" value="100" aria-label="Compare the two views" aria-describedby="field-help">
+<span class="field-stamp field-start" aria-hidden="true">1875</span>
+<span class="field-stamp field-end" aria-hidden="true">2021</span>
+<span class="field-divider" aria-hidden="true"><svg width="32" height="20" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4l-6 6 6 6m10-12 6 6-6 6"/></svg></span>
+</div>
 <div class="rail field-rail" hidden>
 <button type="button" id="field-earlier" aria-label="Previous year shown" disabled>←</button>
 <input type="range" id="field-time" min="0" max="11" step="1" value="0" aria-label="Year of the reconstruction" aria-valuetext="1875, before Glenbervie Road" aria-describedby="field-help">
