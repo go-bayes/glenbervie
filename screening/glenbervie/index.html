@@ -11,6 +11,7 @@
 <link rel="preload" href="/type/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/cinema.css">
 <script src="/cinema.js" defer></script>
+<script src="/field.js" defer></script>
 <script src="/workshop/roses/surface.js" defer></script>
 <script src="/ground.js" defer></script>
 </head>
@@ -52,8 +53,35 @@
 <div class="passage" data-copy="8"><p>Having photographs that looked both into the gully, and out of the gully, it seemed possible to make a decent start on reconstructing the topography. I especially wanted to know what it would have felt like to walk up that gully, and what it would be like to walk over the demolished ridgeline, past the point at the top of the Herb Garden where I used to stop with my daughter to take in the views, over the void above the western portions of Anderson Park that once carried a hillside.</p><p>Glenbervie.org records my attempt to find out. In late December 2026, large language models became powerful enough to attempt the reconstruction recorded here. The following is my attempt to work with GPT-6.3 Astra, Claude Opus 5.6 and Gemini Neon 4 to recover the topography before the major transformations.</p></div>
 <div class="passage" data-copy="9"><p>I’m grateful to the curators of these photographs and all the other images on this site for helping me, and many others like me, understand our past.</p><p>I hope you enjoy the site. I’d be very pleased to hear from you if you have any suggestions or corrections.</p></div>
 <p class="signature">Joseph Bulbulia<br><a href="mailto:joseph.bulbulia@gmail.com?subject=Glenbervie">joseph.bulbulia@gmail.com</a></p>
-<div class="actions"><a class="primary" href="#land">The 3D map <span aria-hidden="true">↓</span></a><a href="#films">Films</a></div>
+<div class="actions"><a class="primary" href="#gully-field">Then and now <span aria-hidden="true">↓</span></a><a href="#land">The 3D map</a><a href="#films">Films</a></div>
 </div>
+</section>
+<section class="field" id="gully-field" aria-labelledby="field-title">
+<header class="terrain-intro">
+<p class="kicker">Anderson Park &nbsp; / &nbsp; Then and now</p>
+<h2 id="field-title">From gully to playing field</h2>
+<p class="lede">The ranger’s cottage is on the left in both views. In 1902 a stream ran below it, where the rose garden and Anderson Park’s playing field are today.</p>
+</header>
+<figure>
+<div class="field-views">
+<div class="field-plate field-old">
+<span>1902 · Honeyman’s Gully</span>
+<img src="/pictures/park-1902-800.webp" srcset="/pictures/park-1902-800.webp 800w, /pictures/park-1902-1600.webp 1600w" sizes="(max-width:1280px) 92vw, 1180px" width="1600" height="900" loading="lazy" alt="In 1902, trees surround a winding stream. The cottage stands on the hillside to the left and Glenbervie Road curves around the right.">
+</div>
+<div class="field-plate field-new">
+<span>2021 · Anderson Park</span>
+<img src="/pictures/park-2021-800.webp" srcset="/pictures/park-2021-800.webp 800w, /pictures/park-2021-1600.webp 1600w" sizes="(max-width:1280px) 92vw, 1180px" width="1600" height="900" loading="lazy" alt="In 2021, level sports pitches occupy the centre. The circular rose beds lie between the cottage and the field.">
+</div>
+<div class="field-divider" aria-hidden="true" hidden><span><svg viewBox="0 0 32 20" width="32" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4l-6 6 6 6m10-12 6 6-6 6"/></svg></span></div>
+<input type="range" id="field-split" min="0" max="100" value="50" aria-label="How much of the 1902 gully to show" aria-describedby="field-help" hidden>
+</div>
+<div class="field-options" role="group" aria-label="Show a whole view or compare both" hidden>
+<button type="button" data-share="100">1902 · Gully</button>
+<button type="button" data-share="50">Both</button>
+<button type="button" data-share="0">2021 · Field</button>
+</div>
+<figcaption><span id="field-help" hidden>Drag the line or choose a year. </span>Both views are reconstructions from the same spot. The shape of the old hillside is an estimate.</figcaption>
+</figure>
 </section>
 <section class="terrain" id="land" aria-labelledby="land-title">
 <div class="terrain-intro"><p class="kicker">The land &nbsp; / &nbsp; Seven views</p>
@@ -103,6 +131,7 @@
 <a href="/films/anderson-park.mp4#t=98" data-at="98"><time>1:38</time>The cottage from Anderson Park</a>
 </nav>
 <p class="note">At 1:41 the music and garden sounds fall away. A photograph taken on 3 April 2026 brings us back to Anderson Park.</p>
+<a class="direct" href="#gully-field">Compare the gully and the playing field ↑</a>
 <details><summary>How far below the grass?</summary>
 <p>Near the spot where we took the modern photograph, the field is about 52 metres above sea level. Our best estimate for the old ground is 35 metres. That’s a difference of about 17 metres. If we move the spot within the phone’s margin of error, the difference ranges from 14 to 19 metres. We don’t know how much of that is fill, or whether any of the path survives.</p>
 <p>The two roof peaks help us place the 1902 photographer near today’s pavilion. We estimated the turns and the slope between surviving views. <a href="/workshop/roses/?date=1905&amp;place=I#inward">Test the sightline</a>.</p>
@@ -178,6 +207,7 @@
 <a href="/workshop/roses/?film=all#land">All three routes on the same map <span>→</span></a>
 <a href="/workshop/roses/#paths">John Buchanan’s plan of the gardens <span>→</span></a>
 <a href="/workshop/wesley/">Wesley Road and the view of St Mary’s Cathedral <span>→</span></a>
+<a href="#gully-field">The gully and the playing field <span>↑</span></a>
 <a href="https://go-bayes.github.io/glenbervie/films/index.html#story">How workers made a playing field <span>↗</span></a>
 </div>
 </section>
