@@ -434,8 +434,10 @@ html:not(.films-active) .cover[hidden]+p{margin:0}
 .field-guide polyline,.field-profile polyline,.field-profile line,.field-profile circle{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;fill:none}
 .field-guide .edge{stroke:#14202c;stroke-width:4.6}
 .field-guide .cut{stroke:#ffda68;stroke-width:2.4}
-.field-pin{display:inline-grid;place-items:center;flex-shrink:0;font:700 .85rem/1 var(--sans);border-radius:50%;background:#ffda68;color:var(--ink);border:1.5px solid var(--ink);width:1.55rem;height:1.55rem}
-.field-guide .field-pin{position:absolute;transform:translate(-50%,-50%)}
+.field-pin{position:absolute;transform:translate(-50%,-50%);width:.94rem;height:.94rem;background:#ffda68;border:2px solid var(--ink);border-radius:50%}
+.field-pin span{position:absolute;white-space:nowrap;padding:.16rem .44rem;font:610 clamp(.74rem,1.2vw,.94rem)/1.34 var(--sans);color:#ffdf7b;background:#152338f5;border-radius:3px}
+.field-pin.south span{top:calc(100% + 3px);left:-1.6rem}
+.field-pin.north span{bottom:calc(100% + 3px);right:-1.6rem}
 @media(forced-colors:active){
  .field-profile svg,.field-guide svg,.field-pin,.field-station{forced-color-adjust:none}
  .field-modes [aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}
@@ -469,6 +471,7 @@ html:not(.films-active) .cover[hidden]+p{margin:0}
 .field-level{right:calc(100% + .4rem);transform:translateY(-50%)}
 .field-distance{position:absolute;top:100%;left:-.78rem;right:-.78rem;margin-top:.38rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 .field-distance span{display:flex;align-items:center;gap:.3rem}
+.field-distance b{color:var(--blue);font-weight:650}
 .field-distance span:last-child{justify-content:end}
 @media(min-width:741px){
  .field.in-section>header,.in-section .field-sequence,.in-section .field-note{max-width:none}
@@ -481,6 +484,7 @@ html:not(.films-active) .cover[hidden]+p{margin:0}
  .field{padding-top:1rem}
  .field h2{font-size:clamp(1.3rem,6.85vw,2.2rem);max-width:none;margin:.23em 0 .31em}
  .field-tools{padding-bottom:.65rem}
+ .in-section .field-tools .lede{font-size:1rem;text-wrap:balance}
  .field-tools .lede{line-height:1.38}
  .field-modes{width:100%}
  .field-modes button{flex:1;padding-inline:.25rem}
@@ -488,12 +492,15 @@ html:not(.films-active) .cover[hidden]+p{margin:0}
  .in-section .field-views figcaption{grid-row:6}
 }
 @media(max-width:365px){
- .field-key{gap:.45rem}
+ .in-section .field-modes{margin-top:.4rem}
+ .in-section .field-tools{padding-bottom:.5rem}
+ .field-key{gap:.45rem;padding-block:.42rem}
+ .field-pin span{font-size:.705rem}
  .field-key label{font-size:.76rem}
  .field-key input{width:.95rem;height:.95rem}
  .field-place{font-size:.76rem}
  .field-plot{font-size:.79rem}
  .field-current::before,.field-reference::before{width:1.15rem}
  .field-level,.field-distance{font-size:.73rem}
- .field-profile{margin-left:2.3rem}
+ .field-profile{margin-left:2.3rem;margin-bottom:1.85rem}
 }

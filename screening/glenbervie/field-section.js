@@ -134,7 +134,7 @@ async function createFieldSection(section, years) {
       'The ground is about ' + heights[0] + ' metres above sea level at the hollow and ' +
       heights[1] + ' metres at the site of the first field.' :
       'The two dated views overlap as the slider moves.';
-    profile.setAttribute('aria-label', 'Cross-section from A to B, ' + dates + '. ' + description +
+    profile.setAttribute('aria-label', 'Cross-section running north from the trees south of today’s Rose Garden, across Anderson Park to the far side of Bowen Street, ' + dates + '. ' + description +
       (low === last ? '' : ' The dashed line shows the ground in 2021.'));
   }
   function setVisible(on) {

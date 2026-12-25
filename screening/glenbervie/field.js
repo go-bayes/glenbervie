@@ -56,8 +56,8 @@
     if (sideView) {
       compare.hidden = true;
       const ready = available(slider.valueAsNumber);
-      help.textContent = ready ? 'Move the slider to see the ground along the gold line from A to B.' :
-        'Move the slider to see how the ground changed from A to B.';
+      help.textContent = ready ? 'The line starts south of today’s Rose Garden and ends beyond Bowen Street.' :
+        'Move the slider to see how the ground changed between the Rose Garden and Bowen Street.';
       profile.draw(slider.valueAsNumber, ready);
       return;
     }
