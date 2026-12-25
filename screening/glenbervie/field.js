@@ -1,45 +1,42 @@
 'use strict';
 
 (() => {
-  const slider = document.getElementById('field-split');
-  const views = slider.parentElement;
-  const section = slider.closest('figure');
-  const choices = section.querySelector('.field-options');
-  const buttons = [...choices.querySelectorAll('button')];
-  const extras = [slider, choices, section.querySelector('.field-divider'), document.getElementById('field-help')];
+  const section = document.getElementById('gully-field');
+  const slider = document.getElementById('field-time');
+  const earlier = document.getElementById('field-earlier');
+  const later = document.getElementById('field-later');
+  const years = [...section.querySelectorAll('.field-choice')];
+  const frames = years.map(year => document.getElementById(year.getAttribute('aria-controls')));
 
-  function compare() {
-    const share = slider.valueAsNumber;
-    views.style.setProperty('--share', share + '%');
-    slider.setAttribute('aria-valuetext', share === 0 ? '2021 playing field only' :
-      share === 100 ? '1902 gully only' : '1902 gully on the left, ' + share + '%, and 2021 playing field on the right, ' + (100 - share) + '%');
-    for (const button of buttons) {
-      const selected = button.dataset.share === '50' ? share > 0 && share < 100 : Number(button.dataset.share) === share;
-      button.setAttribute('aria-pressed', String(selected));
-    }
+  function show(index) {
+    index = Math.max(0, Math.min(index, years.length - 1));
+    years[index].checked = true;
+    slider.value = index;
+    slider.setAttribute('aria-valuetext', frames[index].querySelector('h3').textContent);
+    earlier.disabled = index === 0;
+    later.disabled = index === years.length - 1;
   }
 
-  function enable(active) {
-    views.classList.toggle('split', active);
-    for (const element of extras) element.hidden = !active;
-  }
+  slider.max = years.length - 1;
+  slider.addEventListener('input', () => show(slider.valueAsNumber));
+  earlier.addEventListener('click', () => show(slider.valueAsNumber - 1));
+  later.addEventListener('click', () => show(slider.valueAsNumber + 1));
+  years.forEach((year, index) => year.addEventListener('change', () => show(index)));
+  show(0);
+  section.querySelector('.field-rail').hidden = false;
+  document.querySelector('#field-help span').textContent = 'Drag the slider or choose a year';
 
-  // show the surviving view and the alt text if either picture is unavailable.
-  const images = [...views.querySelectorAll('img')];
-  function refresh() {
-    enable(!images.some(image => image.complete && !image.naturalWidth));
+  // fetch the other views only as the reader approaches the slider.
+  function prepare() {
+    for (const frame of frames) frame.querySelector('img').loading = 'eager';
   }
-  for (const image of images) {
-    image.addEventListener('error', refresh);
-    image.addEventListener('load', refresh);
+  if ('IntersectionObserver' in window && !navigator.connection?.saveData) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        prepare();
+      }
+    }, { rootMargin: '300px' });
+    observer.observe(section);
   }
-  slider.addEventListener('input', compare);
-  for (const button of buttons) {
-    button.addEventListener('click', () => {
-      slider.value = button.dataset.share;
-      compare();
-    });
-  }
-  compare();
-  refresh();
 })();

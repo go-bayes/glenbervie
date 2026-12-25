@@ -53,40 +53,90 @@
 <div class="passage" data-copy="8"><p>Having photographs that looked both into the gully, and out of the gully, it seemed possible to make a decent start on reconstructing the topography. I especially wanted to know what it would have felt like to walk up that gully, and what it would be like to walk over the demolished ridgeline, past the point at the top of the Herb Garden where I used to stop with my daughter to take in the views, over the void above the western portions of Anderson Park that once carried a hillside.</p><p>Glenbervie.org records my attempt to find out. In late December 2026, large language models became powerful enough to attempt the reconstruction recorded here. The following is my attempt to work with GPT-6.3 Astra, Claude Opus 5.6 and Gemini Neon 4 to recover the topography before the major transformations.</p></div>
 <div class="passage" data-copy="9"><p>I’m grateful to the curators of these photographs and all the other images on this site for helping me, and many others like me, understand our past.</p><p>I hope you enjoy the site. I’d be very pleased to hear from you if you have any suggestions or corrections.</p></div>
 <p class="signature">Joseph Bulbulia<br><a href="mailto:joseph.bulbulia@gmail.com?subject=Glenbervie">joseph.bulbulia@gmail.com</a></p>
-<div class="actions"><a class="primary" href="#gully-field">Then and now <span aria-hidden="true">↓</span></a><a href="#land">The 3D map</a><a href="#films">Films</a></div>
+<div class="actions"><a class="primary" href="#gully-field">The gully through time <span aria-hidden="true">↓</span></a><a href="#land">The 3D map</a><a href="#films">Films</a></div>
 </div>
 </section>
 <section class="field" id="gully-field" aria-labelledby="field-title">
 <header class="terrain-intro">
-<p class="kicker">Anderson Park &nbsp; / &nbsp; Then and now</p>
+<p class="kicker">Anderson Park &nbsp; / &nbsp; 1875–2021</p>
 <h2 id="field-title">From gully to playing field</h2>
-<p class="lede">The ranger’s cottage is on the left in both views. In 1902 a stream ran below it, where the rose garden and Anderson Park’s playing field are today.</p>
+<p class="lede" id="field-help"><span>Choose a year</span> to see how the gully filled up.</p>
 </header>
-<figure>
-<div class="field-views">
-<div class="field-plate field-old">
-<span>1902 · Honeyman’s Gully</span>
-<img src="/pictures/park-1902-800.webp" srcset="/pictures/park-1902-800.webp 800w, /pictures/park-1902-1600.webp 1600w" sizes="(max-width:1280px) 92vw, 1180px" width="1600" height="900" loading="lazy" alt="In 1902, trees surround a winding stream. The cottage stands on the hillside to the left and Glenbervie Road curves around the right.">
+<div class="field-sequence" role="group" aria-label="Anderson Park through the years">
+<div class="rail field-rail" hidden>
+<button type="button" id="field-earlier" aria-label="Previous year shown" disabled>←</button>
+<input type="range" id="field-time" min="0" max="11" step="1" value="0" aria-label="Year of the reconstruction" aria-valuetext="1875, before Glenbervie Road" aria-describedby="field-help">
+<button type="button" id="field-later" aria-label="Next year shown">→</button>
 </div>
-<div class="field-plate field-new">
-<span>2021 · Anderson Park</span>
-<img src="/pictures/park-2021-800.webp" srcset="/pictures/park-2021-800.webp 800w, /pictures/park-2021-1600.webp 1600w" sizes="(max-width:1280px) 92vw, 1180px" width="1600" height="900" loading="lazy" alt="In 2021, level sports pitches occupy the centre. The circular rose beds lie between the cottage and the field.">
-</div>
-<div class="field-divider" aria-hidden="true" hidden><span><svg viewBox="0 0 32 20" width="32" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4l-6 6 6 6m10-12 6 6-6 6"/></svg></span></div>
-<input type="range" id="field-split" min="0" max="100" value="50" aria-label="How much of the 1902 gully to show" aria-describedby="field-help" hidden>
-</div>
-<div class="field-options" role="group" aria-label="Show a whole view or compare both" hidden>
-<button type="button" data-share="100">1902 · Gully</button>
-<button type="button" data-share="50">Both</button>
-<button type="button" data-share="0">2021 · Field</button>
-</div>
-<figcaption><span id="field-help" hidden>Drag the line or choose a year. </span>Both views are reconstructions from the same spot. The shape of the old hillside is an estimate.</figcaption>
+<input type="radio" class="field-choice" name="field-year" id="field-1875" aria-controls="scene-1875" value="1875" checked><label for="field-1875">1875</label>
+<input type="radio" class="field-choice" name="field-year" id="field-1891" aria-controls="scene-1891" value="1891"><label for="field-1891">1891</label>
+<input type="radio" class="field-choice" name="field-year" id="field-1902" aria-controls="scene-1902" value="1902"><label for="field-1902">1902</label>
+<input type="radio" class="field-choice" name="field-year" id="field-1907" aria-controls="scene-1907" value="1907"><label for="field-1907">1907</label>
+<input type="radio" class="field-choice" name="field-year" id="field-1910" aria-controls="scene-1910" value="1910"><label for="field-1910">1910</label>
+<input type="radio" class="field-choice" name="field-year" id="field-1928" aria-controls="scene-1928" value="1928"><label for="field-1928">1928</label>
+<input type="radio" class="field-choice" name="field-year" id="field-1931" aria-controls="scene-1931" value="1931"><label for="field-1931">1931</label>
+<input type="radio" class="field-choice" name="field-year" id="field-1932" aria-controls="scene-1932" value="1932"><label for="field-1932">1932</label>
+<input type="radio" class="field-choice" name="field-year" id="field-1934" aria-controls="scene-1934" value="1934"><label for="field-1934">1934</label>
+<input type="radio" class="field-choice" name="field-year" id="field-1935" aria-controls="scene-1935" value="1935"><label for="field-1935">1935</label>
+<input type="radio" class="field-choice" name="field-year" id="field-1936" aria-controls="scene-1936" value="1936"><label for="field-1936">1936</label>
+<input type="radio" class="field-choice" name="field-year" id="field-2021" aria-controls="scene-2021" value="2021"><label for="field-2021">2021</label>
+<div class="field-views" aria-live="polite" aria-atomic="true">
+<figure id="scene-1875">
+<img src="/pictures/park-1875-800.webp" srcset="/pictures/park-1875-800.webp 800w, /pictures/park-1875-1600.webp 1600w" sizes="(max-width:1280px) 92vw, 1180px" width="1600" height="900" loading="lazy" alt="The stream crosses the lower part of the view. A grassy ridge rises behind it.">
+<figcaption><h3><span>1875</span> Before Glenbervie Road</h3><p>The Wai Piro stream winds through Honeyman’s Gully. The narrow track on the right climbs over the ridge to Tinakori Road.</p></figcaption>
 </figure>
+<figure id="scene-1891">
+<img src="/pictures/park-1891-800.webp" srcset="/pictures/park-1891-800.webp 800w, /pictures/park-1891-1600.webp 1600w" sizes="(max-width:1280px) 92vw, 1180px" width="1600" height="900" loading="lazy" alt="A new road curves over the stream. The ranger’s cottage stands on the wooded slope to the left.">
+<figcaption><h3><span>1891</span> A road across the gully</h3><p>By 1886, road builders had cut through the ridge. At the bend on the right, they carried Glenbervie Road over the stream on a bank of earth.</p></figcaption>
+</figure>
+<figure id="scene-1902">
+<img src="/pictures/park-1902-800.webp" srcset="/pictures/park-1902-800.webp 800w, /pictures/park-1902-1600.webp 1600w" sizes="(max-width:1280px) 92vw, 1180px" width="1600" height="900" loading="lazy" alt="The red roof looks out over a wooded hollow. The stream is still open below the hill.">
+<figcaption><h3><span>1902</span> Below the cottage</h3><p>The ranger’s cottage is on the left. Below it, among the trees, is the path in the May 1902 photographs.</p></figcaption>
+</figure>
+<figure id="scene-1907">
+<img src="/pictures/park-1907-800.webp" srcset="/pictures/park-1907-800.webp 800w, /pictures/park-1907-1600.webp 1600w" sizes="(max-width:1280px) 92vw, 1180px" width="1600" height="900" loading="lazy" alt="A pale shelf cuts into the hillside. Lines of rails lead down towards the bend in the road.">
+<figcaption><h3><span>1907</span> The stream goes underground</h3><p>Workers put the stream into a pipe. They cut into the hill beside the road and tipped the earth into the gully.</p></figcaption>
+</figure>
+<figure id="scene-1910">
+<img src="/pictures/park-1910-800.webp" srcset="/pictures/park-1910-800.webp 800w, /pictures/park-1910-1600.webp 1600w" sizes="(max-width:1280px) 92vw, 1180px" width="1600" height="900" loading="lazy" alt="A level green field occupies the right half of the gully. A higher shoulder remains behind the hollow on the left.">
+<figcaption><h3><span>1910</span> The first playing field</h3><p>The turf runs to the edge of the bank and the ground falls away to the road. Below the cottage, the hollow is still there.</p></figcaption>
+</figure>
+<figure id="scene-1928">
+<img src="/pictures/park-1928-800.webp" srcset="/pictures/park-1928-800.webp 800w, /pictures/park-1928-1600.webp 1600w" sizes="(max-width:1280px) 92vw, 1180px" width="1600" height="900" loading="lazy" alt="A strip of bare ground and small buildings separate the grass from the wooded slope.">
+<figcaption><h3><span>1928</span> A playground beside the field</h3><p>Children played on the shelf to the left of the field. Behind the playground, part of the hill still stood.</p></figcaption>
+</figure>
+<figure id="scene-1931">
+<img src="/pictures/park-1931-800.webp" srcset="/pictures/park-1931-800.webp 800w, /pictures/park-1931-1600.webp 1600w" sizes="(max-width:1280px) 92vw, 1180px" width="1600" height="900" loading="lazy" alt="The road cuts diagonally past the far corner of the green. The ground on the left is still uneven.">
+<figcaption><h3><span>1931</span> A corner lost</h3><p>Widening and lowering the road cost the park a corner of the field. Surveyors traced the hollow below the cottage that December.</p></figcaption>
+</figure>
+<figure id="scene-1932">
+<img src="/pictures/park-1932-800.webp" srcset="/pictures/park-1932-800.webp 800w, /pictures/park-1932-1600.webp 1600w" sizes="(max-width:1280px) 92vw, 1180px" width="1600" height="900" loading="lazy" alt="Two pale tongues of earth approach one another below the cottage.">
+<figcaption><h3><span>1932</span> The last strip of grass</h3><p>In March, two banks of tipped earth reached into the hollow. A strip of grass still ran between them.</p></figcaption>
+</figure>
+<figure id="scene-1934">
+<img src="/pictures/park-1934-800.webp" srcset="/pictures/park-1934-800.webp 800w, /pictures/park-1934-1600.webp 1600w" sizes="(max-width:1280px) 92vw, 1180px" width="1600" height="900" loading="lazy" alt="A straight path runs between bare ground on the left and the green field on the right.">
+<figcaption><h3><span>1934</span> Two fields, two levels</h3><p>The new field on the left covered the hollow. The plan put it higher than the old field, with a path between them.</p></figcaption>
+</figure>
+<figure id="scene-1935">
+<img src="/pictures/park-1935-800.webp" srcset="/pictures/park-1935-800.webp 800w, /pictures/park-1935-1600.webp 1600w" sizes="(max-width:1280px) 92vw, 1180px" width="1600" height="900" loading="lazy" alt="The left field is now green and the right one is bare.">
+<figcaption><h3><span>1935</span> The turf changes sides</h3><p>Workers lifted the turf from the first field and laid it on the new one. They raised the old field and sowed it again.</p></figcaption>
+</figure>
+<figure id="scene-1936">
+<img src="/pictures/park-1936-800.webp" srcset="/pictures/park-1936-800.webp 800w, /pictures/park-1936-1600.webp 1600w" sizes="(max-width:1280px) 92vw, 1180px" width="1600" height="900" loading="lazy" alt="An unbroken lawn extends from the trees below the cottage to the road.">
+<figcaption><h3><span>1936</span> One stretch of grass</h3><p>Grass grew across both fields. We’ve kept the 1935 ground levels here to show the change in the turf.</p></figcaption>
+</figure>
+<figure id="scene-2021">
+<img src="/pictures/park-2021-800.webp" srcset="/pictures/park-2021-800.webp 800w, /pictures/park-2021-1600.webp 1600w" sizes="(max-width:1280px) 92vw, 1180px" width="1600" height="900" loading="lazy" alt="Circular rose beds surround the fountain on the left. White lines mark the sports pitches on the right.">
+<figcaption><h3><span>2021</span> The roses and the field</h3><p>The Lady Norwood Rose Garden opened in 1953. Its fountain stands where the hollow was still visible in 1932.</p></figcaption>
+</figure>
+</div>
+</div>
+<p class="field-note">We used plans, photographs and surveys to reconstruct this view from the same spot each time. The early slopes are estimates.</p>
 </section>
 <section class="terrain" id="land" aria-labelledby="land-title">
 <div class="terrain-intro"><p class="kicker">The land &nbsp; / &nbsp; Seven views</p>
 <h2 id="land-title">Where did the ridge go?</h2>
-<div class="passage lede" data-copy="10"><p>Those who made Anderson Park dug away much of the western ridge and tipped the earth into the gully. What surprised us was how far that ridge had reached towards the harbour. You can see it if you move the slider back to the years before the road.</p></div></div>
+<div class="passage lede" data-copy="10"><p>Those who made Anderson Park dug away much of the western ridge and tipped the earth into the gully. What surprised us was how far that ridge had reached towards the harbour. You can see it in the 1875 view, before Glenbervie Road went through.</p></div></div>
 <div class="relief-figure" id="mini" hidden>
 <canvas id="terrain" role="img" aria-label="Relief model of the gully. Drag left or right to rotate, or use the turn buttons. A description follows."></canvas>
 <div class="turns" role="group" aria-label="Turn the relief"><button id="left" aria-label="Turn left" type="button">↶</button><button id="face" type="button">Reset view</button><button id="right" aria-label="Turn right" type="button">↷</button></div>
@@ -94,12 +144,12 @@
 <div class="terrain-panel">
 <div id="mini-dates" hidden>
 <div class="when"><output for="time" id="period"></output><span id="measure"></span></div>
-<div class="rail"><button type="button" aria-label="Earlier landscape" id="earlier">−</button><input id="time" aria-label="Landscape date" type="range" min="0" max="6" step="1" value="6"><button type="button" aria-label="Later landscape" id="later">+</button></div>
+<div class="rail"><button type="button" aria-label="Earlier landscape" id="earlier">−</button><input id="time" aria-label="Landscape date" type="range" min="0" max="6" step="1" value="0"><button type="button" aria-label="Later landscape" id="later">+</button></div>
 <div class="years" role="group" aria-label="Choose the ground at a date"></div>
 <div id="ground-story" aria-live="polite" aria-atomic="true"><h3 id="chapter"></h3><p id="changed"></p></div>
 </div>
 <p class="note" id="waiting">The first models are estimates. Survey points, proposed levels and modern laser measurements tell different parts of the story.</p>
-<nav class="map-links" aria-label="Explore the ground"><a class="further" id="deeper" href="/workshop/roses/?date=today&amp;place=fountain#land">Full map and photographs <span>→</span></a><a class="further" href="/workshop/roses/#works">How they filled the gully <span>→</span></a></nav>
+<nav class="map-links" aria-label="Explore the ground"><a class="further" id="deeper" href="/workshop/roses/?date=1875&amp;place=fountain#land">Full map and photographs <span>→</span></a><a class="further" href="/workshop/roses/#works">How they filled the gully <span>→</span></a></nav>
 </div>
 </section>
 <section id="films" aria-label="Three films">

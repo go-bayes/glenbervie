@@ -46,7 +46,7 @@ const descriptions=[
 ];
 const base='/workshop/roses/';
 function init([relief,profile,plan]){
- const g=relief.grid,epochs=profile.epochs,meshCache=new Map(),sites=profile.map.sites;
+ const g=relief.grid,epochs=profile.epochs.map(e=>e.id==='1875'?{...e,label:'1875'}:e),meshCache=new Map(),sites=profile.map.sites;
  let year,surface,az=-59,tilt=innerWidth>740?25:35,photoFailed=false,pending=0,mesh;
  const anchor=$('deeper');
  function link(){if(year)anchor.href=base+'?date='+year+'&view='+(az===-59?'city':'custom')+'&place=fountain&turn='+encodeURIComponent(az.toFixed(1))+'#land';}
@@ -200,8 +200,8 @@ function init([relief,profile,plan]){
    }else{
      const pos=ground(...field),roses=ground(fountain.e,fountain.n);
      const sign=pos[0]>=roses[0]?1:-1,vert=pos[1]<=roses[1]?-1:1;
-     marker([fountain.e,fountain.n],'Rose garden',-sign,-vert);
-     marker(field,'Anderson Park',sign,vert);
+     marker([fountain.e,fountain.n],year==='2020'?'Rose garden':'Rose garden site',-sign,-vert);
+     marker(field,year==='1910'||year==='2020'?'Anderson Park':'Field site',sign,vert);
    }
    const bar=50*s;
    line(c,[[14,h-22],[14,h-17],[14+bar,h-17],[14+bar,h-22]],ink,1.9);
@@ -256,7 +256,7 @@ function init([relief,profile,plan]){
  };
  canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>{drag=null;schedule()};
  $('waiting').hidden=true;$('mini').hidden=false;$('mini-dates').hidden=false;
- paint(6);scaleInfo();
+ paint(0);scaleInfo();
  const obs=new ResizeObserver(schedule);obs.observe(canvas);
 }
 function fail(){

@@ -56,7 +56,7 @@ function mount([relief,profile,routes,plan,parts]){
    {id:'hollow',e:202.13,n:578.4,note:'On the low contour in 1931, about 22 metres south-east of today’s fountain. The floor of the gully was even lower.'},
    {id:'rise',e:135.4,n:653.4,note:'A point on the December 1931 contour at 290 feet. We think the bare rise in the March photograph is close to this spot. The summit itself is harder to place.'});
  const names={field:'Anderson Park',pavilion:'Pavilion',rise:'290 ft contour',hollow:'Hollow in 1931',herbs:'Herb garden',H:'High ground',Q:'Pine Hill photograph',X:'Harbour lookout',low:'Dip on the walk',R:'Cutting',turn:'Glenbervie Road bend',fountain:'Fountain',cottage:'Ranger’s Cottage',W:'Wesley Road view',M:'May 1902, looking out',D:'Davis, looking out',I:'May 1902, looking in'};
- const epochNames=['Before 1885','1886','c. 1905','c. 1910','1931','1934–35','Today'];
+ const epochNames=['1875','1886','c. 1905','c. 1910','1931','1934–35','Today'];
  const kinds=['Reconstruction','Reconstruction','1902 reconstruction','Reconstruction','Survey points','Proposed level','Laser survey'];
  const placeNotes={I:'We favour a spot just west of the pavilion. The short gold stroke shows how the estimate varies along one possible path.',M:'A candidate position for the May view out, about 60 metres south of the cottage. The cottage lay off to the left.',D:'One possible position for Davis, near the bend that also fits the other outward view. The individual spots remain uncertain.',X:'The trial viewpoint for the painting attributed to Harry Gore. The cutting lies beyond it.',Q:'The camera pauses here for the photograph in the Maritime Museum. The exact spot is uncertain.',R:'The centre of the modelled cutting. Before the road, the marker shows its future position.',low:'From this hollow the walker climbs again to the harbour lookout. There may have been a second dip farther on.'};
  const trackDates={gully:2,'pine-hill':0,'glenbervie-road':1};
@@ -132,7 +132,7 @@ function mount([relief,profile,routes,plan,parts]){
    if(!pending)pending=requestAnimationFrame(()=>{pending=0;draw();});
  }
  const stories=window.GardenAtlas.stories;
- const intro=['Before 1885','1886','c. 1905','c. 1910','1931','1934–35','Today'];
+ const intro=['1875','1886','c. 1905','c. 1910','1931','1934–35','Today'];
  const cameraTitles={W:'From the slopes of Druid Hill',I:'Into the Gardens',D:'Davis looking out',M:'Looking towards town'};
  const cameraNotes={W:'We favour a spot uphill from the cottage, looking across to Wesley Road. Our trial camera is about 74 metres west of the cottage.',I:'The arrow looks from near today’s pavilion towards the cottage, about 230 metres away.',D:'The arrow looks towards town. Davis probably stood near a bend about 60 metres south of the cottage. His date is uncertain.',M:'The arrow looks towards town from a bend about 60 metres south of the cottage. That’s close to the position we favour for Davis.'};
  const imageTarget={I:'inPhoto',M:'mayOut',D:'davis'};
@@ -563,7 +563,7 @@ function mount([relief,profile,routes,plan,parts]){
  }
  epochNames.forEach((label,i)=>{
    const b=btn($('years'),label,()=>setYear(i),i);
-   b.setAttribute('aria-label',label);b.dataset.short=['Pre-1885','1886','c. 1905','c. 1910','1931','1934–35','Today'][i];
+   b.setAttribute('aria-label',label);b.dataset.short=['1875','1886','c. 1905','c. 1910','1931','1934–35','Today'][i];
    b.style.left=(i*100/6)+'%';
  });
  $('prev').onclick=()=>setYear(current-1);$('next').onclick=()=>setYear(current+1);
@@ -715,7 +715,8 @@ function mount([relief,profile,routes,plan,parts]){
    const q=new URLSearchParams(location.search);
    const chosen=q.get('date')||location.hash.slice(1),place=q.get('place');
    const index=epochs.findIndex(t=>t.id===chosen);
-   const initial=Object.hasOwn(aliases,chosen)?aliases[chosen]:['I','M','D'].includes(place)?2:place==='W'?1:place==='X'?0:6;
+   const fallback=!place||place==='X'?0:['I','M','D'].includes(place)?2:place==='W'?1:6;
+   const initial=Object.hasOwn(aliases,chosen)?aliases[chosen]:fallback;
    const number=(k,def)=>q.has(k)&&Number.isFinite(+q.get(k))?+q.get(k):def;
    const view=q.get('view');
    selected='none';site='fountain';cutOnMap=null;

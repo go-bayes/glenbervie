@@ -349,37 +349,53 @@ html:not(.films-active) .cover[hidden]+p{margin:0}
 .tree-reading p+p{margin-top:.85rem}
 @media(max-width:740px){.tree-reading{grid-template-columns:1fr;gap:.85rem}}
 
-/* leave both reconstructions in the reading order without scripting */
-.field{border-top:1px solid var(--rule);padding-block:clamp(32px,3.7vw,58px)}
+/* native year choices keep the same sequence usable without scripts */
+.field{border-top:1px solid var(--rule);padding-block:clamp(28px,3.7vw,58px)}
 .field .lede{font-size:1.08rem}
+.field-sequence{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));position:relative}
+.field-rail{grid-column:1/-1;grid-row:2;margin:.48rem 0 .2rem}
+.field-rail button{width:46px;height:44px;line-height:1}
+.field-rail input{appearance:none;-webkit-appearance:none;height:46px;background:transparent;touch-action:pan-y pinch-zoom}
+.field-rail input::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:var(--blue)}
+.field-rail input::-moz-range-track{height:6px;border-radius:6px;background:var(--blue)}
+.field-rail input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;background:var(--gold);border:3px solid var(--ink);border-radius:50%}
+.field-rail input::-moz-range-thumb{width:22px;height:22px;background:var(--gold);border:3px solid var(--ink);border-radius:50%}
+.field-choice{position:absolute;width:1px;height:1px;clip-path:inset(50%);margin:0;bottom:7rem}
+.field-choice+label{display:grid;place-items:center;min-height:44px;cursor:pointer;touch-action:manipulation;font:540 .96rem/1.2 var(--sans);font-variant-numeric:tabular-nums;color:var(--blue);border-bottom:1px solid var(--rule)}
+.field-choice+label:hover{background:#e7ebf3}
+.field-choice:focus-visible+label{outline:3px solid var(--blue);outline-offset:-3px}
+.field-choice:checked+label{color:white;background:var(--blue);font-weight:650;border-color:var(--blue);box-shadow:inset 0 -3px var(--gold)}
+.field-choice:checked:focus-visible+label{outline-color:var(--gold)}
+.field-views{display:contents}
+.field-views figure{display:none}
+#field-1875:checked~.field-views #scene-1875,
+#field-1891:checked~.field-views #scene-1891,
+#field-1902:checked~.field-views #scene-1902,
+#field-1907:checked~.field-views #scene-1907,
+#field-1910:checked~.field-views #scene-1910,
+#field-1928:checked~.field-views #scene-1928,
+#field-1931:checked~.field-views #scene-1931,
+#field-1932:checked~.field-views #scene-1932,
+#field-1934:checked~.field-views #scene-1934,
+#field-1935:checked~.field-views #scene-1935,
+#field-1936:checked~.field-views #scene-1936,
+#field-2021:checked~.field-views #scene-2021{display:contents}
+.field-views img{display:block;grid-column:1/-1;grid-row:1;aspect-ratio:16/9;width:100%;height:auto;object-fit:contain;background:#dce2e8;color:var(--ink)}
+.field-views figcaption{grid-column:1/-1;grid-row:5;display:grid;align-items:baseline;grid-template-columns:1fr 1.55fr;gap:1.5rem;color:var(--ink);font-size:1.05rem;line-height:1.52;margin-top:1.08rem;min-height:5.4rem}
+.field-views h3{margin:0;font:500 clamp(1.28rem,2.15vw,1.78rem)/1.2 var(--display);letter-spacing:-.025em}
+.field-views h3 span{display:block;color:var(--blue);font:590 .98rem/1.5 var(--mono);margin-bottom:.18rem;letter-spacing:.025em}
+.field-note{color:var(--quiet);font-size:.9rem;line-height:1.5;margin-top:.75rem;max-width:82ch}
 @media(min-width:971px){
- .field>header,.field>figure{max-width:clamp(800px,calc(177.78svh - 540px),100%);margin-inline:auto}
- .field h2{font-size:clamp(2.35rem,4vw,3.2rem)}
+ .field>header,.field-sequence,.field-note{max-width:clamp(690px,calc(177.78svh - 680px),100%);margin-inline:auto}
+ .field h2{font-size:clamp(2rem,min(4vw,5.2svh),3.1rem)}
 }
-.field-plate img{display:block;width:100%;height:auto}
-.field-plate span,.field-options button{font:550 .98rem/1.35 var(--sans);color:var(--blue)}
-.field-plate span{display:block;margin:1.2rem 0 .5rem}
-.field-views.split{position:relative;isolation:isolate;aspect-ratio:16/9;background:#e0e5ea;--share:50%}
-.split .field-plate{position:absolute;inset:0}
-.split .field-plate span{display:none}
-.split .field-old{z-index:1;clip-path:inset(0 calc(100% - var(--share)) 0 0)}
-.field-divider{position:absolute;inset:0;z-index:2;pointer-events:none}
-.field-divider::before{content:"";position:absolute;inset:0 auto 0 clamp(0px,calc(var(--share) - 1.5px),calc(100% - 3px));width:3px;background:white;box-shadow:0 0 5px #101826b3}
-.field-divider span{position:absolute;top:50%;left:clamp(25px,var(--share),calc(100% - 25px));transform:translate(-50%,-50%);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:white;color:var(--ink);box-shadow:0 1px 8px #0d1f3777}
-.field-views input{position:absolute;z-index:3;inset:0;appearance:none;-webkit-appearance:none;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:pan-y pinch-zoom;opacity:0}
-.field-views input::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:48px}
-.field-views input::-moz-range-thumb{width:1px;height:48px;border:0}
-.field-views:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:4px}
-.field-views:has(input:is(:active,:focus-visible)) .field-divider span{background:#ffdc76}
-.field-options{display:grid;grid-template-columns:1fr auto 1fr;gap:1.2rem;border-bottom:1px solid var(--rule);padding-top:.24rem}
-.field-options button{background:none;border:0;border-bottom:3px solid transparent;padding:.6rem .1rem;min-height:46px;min-width:48px}
-.field-options button:first-child{justify-self:start}
-.field-options button:last-child{justify-self:end}
-.field-options button[aria-pressed=true]{border-color:#d7ae40;color:var(--ink);font-weight:650}
-.field-options button:hover{background:#e9edf6}
-.field figcaption{font-size:.9rem}
+@media(max-width:970px){.field .lede{margin-bottom:1rem;font-size:1.04rem}}
 @media(max-width:740px){
- .field .lede{margin-bottom:1rem;font-size:1.04rem}
- .field-options{gap:.5rem}
- .field-options button{font-size:.89rem}
+ .field-sequence{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .field-choice+label{font-size:.93rem}
+ .field-views figcaption{display:block;min-height:7.8rem;font-size:1rem;margin-top:.9rem}
+ .field-views h3{font-size:1.35rem;margin-bottom:.45rem}
+ .field-views h3 span{display:inline;margin-right:.4em;font-size:1.05rem;vertical-align:.06em}
+ .field-note{font-size:.86rem}
 }
+@media(max-width:350px){.field-choice+label{font-size:.85rem}}
