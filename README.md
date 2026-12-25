@@ -13,4 +13,4 @@ The films reconstruct possible views. The [photographs and plans](https://go-bay
 
 ## Reading offline
 
-Open [the start page](docs/index.html) in a current browser. Keep the contents of the `docs` folder together. The exhibition and still photographs can be read without JavaScript. The film programme uses JavaScript for playback controls, the moving map and the two-tree exercise. It also has ordinary links to each film, the separate music and written descriptions. The synchronised music option works on the hosted site. Links to library catalogues and newspapers require an internet connection.
+Open [the start page](docs/index.html) in a current browser. Keep the contents of the `docs` folder together. The exhibition and still photographs can be read without JavaScript. The film programme uses JavaScript for playback controls and the moving map. It also has ordinary links to each film, the separate music and written descriptions. The synchronised music option works on the hosted site. Links to library catalogues and newspapers require an internet connection.
