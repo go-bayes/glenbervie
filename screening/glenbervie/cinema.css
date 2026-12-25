@@ -402,6 +402,10 @@ html:not(.films-active) .cover[hidden]+p{margin:0}
 
 /* match the two full frames before clipping the later one */
 .field-sequence{isolation:isolate;--split:100%}
+.field-period{left:.65rem;z-index:2;pointer-events:none}
+.field-views figure.blending{display:contents}
+.field-views figure.blending figcaption{display:none}
+.field-views figure.blending img{z-index:1;opacity:var(--mix)}
 .field-sequence.comparing #scene-2021{display:contents}
 .field-sequence.comparing #scene-2021 figcaption{display:none}
 .field-sequence.comparing #scene-2021 img{z-index:1;clip-path:inset(0 0 0 var(--split))}

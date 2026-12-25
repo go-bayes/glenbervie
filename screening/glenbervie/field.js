@@ -16,7 +16,11 @@
   const left = compare.querySelector('.field-start');
   const right = compare.querySelector('.field-end');
   const handle = compare.querySelector('.field-divider');
+  const period = section.querySelector('.field-period');
   let historyIndex = 0;
+  let overlay;
+  let settle;
+  let wheelEnd;
 
   function select(index) {
     years[index].checked = true;
@@ -46,15 +50,25 @@
   }
 
   function refresh() {
+    if (!period.hidden) return roll(slider.valueAsNumber);
     const ready = available(historyIndex) && available(last);
     compare.hidden = !ready;
     if (!ready) sequence.classList.remove('comparing');
     help.textContent = ready ?
-      'Drag across the picture to compare ' + left.textContent + ' and ' + right.textContent + '. Choose a year below.' :
-      'Choose a year to see how the gully filled up.';
+      'Move the gold slider through the years. Drag the white handle to compare with 2021.' :
+      'Move the gold slider or choose a year to see the gully fill.';
+  }
+
+  function stopMotion() {
+    cancelAnimationFrame(settle);
+    settle = null;
+    clearTimeout(wheelEnd);
   }
 
   function show(index) {
+    stopMotion();
+    clearOverlay();
+    period.hidden = true;
     index = Math.max(0, Math.min(index, last));
     if (index < last) historyIndex = index;
     left.textContent = years[historyIndex].value;
@@ -100,14 +114,109 @@
   compare.addEventListener('lostpointercapture', () => { drag = null; });
   split.addEventListener('input', () => reveal(split.valueAsNumber));
 
+  function clearOverlay() {
+    if (!overlay) return;
+    overlay.classList.remove('blending');
+    overlay.style.removeProperty('--mix');
+    overlay.removeAttribute('aria-hidden');
+    overlay = null;
+  }
+
+  // dissolve adjacent views without assuming any heights between the surveys.
+  function roll(position) {
+    const low = Math.floor(position);
+    const high = Math.ceil(position);
+    const nearest = Math.round(position);
+    const other = nearest === low ? high : low;
+    // keep the loaded view visible if the next picture is slow to arrive.
+    const fallback = !available(nearest) && available(other);
+    const active = fallback ? other : nearest;
+    if (fallback) images[nearest].loading = 'eager';
+    sequence.classList.remove('comparing');
+    compare.hidden = true;
+    period.hidden = false;
+    if (!years[active].checked) years[active].checked = true;
+    if (slider.valueAsNumber !== position) slider.value = position;
+    earlier.disabled = position === 0;
+    later.disabled = position === last;
+
+    const mixing = low !== high;
+    if (mixing && images[other].loading === 'lazy') images[other].loading = 'eager';
+    const both = mixing && available(nearest) && available(other);
+    const pair = both ? years[low].value + ' – ' + years[high].value : years[active].value;
+    if (period.textContent !== pair) period.textContent = pair;
+    slider.setAttribute('aria-valuetext', both ?
+      years[low].value + ' to ' + years[high].value + ', ' + Math.round((position - low) * 100) + '%' :
+      frames[active].querySelector('h3').textContent);
+
+    if (overlay !== frames[other] || !both) clearOverlay();
+    if (both) {
+      if (!overlay) {
+        overlay = frames[other];
+        overlay.classList.add('blending');
+        overlay.setAttribute('aria-hidden', 'true');
+      }
+      overlay.style.setProperty('--mix', Math.abs(position - nearest));
+    }
+  }
+
+  // settle on a single view when the reader lets go.
+  function finish() {
+    clearTimeout(wheelEnd);
+    if (period.hidden || settle) return;
+    const start = slider.valueAsNumber;
+    const end = Math.round(start);
+    if (start === end || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      show(end);
+      return;
+    }
+    const began = performance.now();
+    function ease(now) {
+      const t = Math.max(0, (now - began) / 140);
+      if (t >= 1) return show(end);
+      roll(end + (start - end) * (1 - t) ** 3);
+      settle = requestAnimationFrame(ease);
+    }
+    settle = requestAnimationFrame(ease);
+  }
+
+  function scrub(position) {
+    stopMotion();
+    roll(Math.max(0, Math.min(last, position)));
+  }
+
+  // a horizontal trackpad gesture rolls time. leave normal page scrolling alone.
+  sequence.addEventListener('wheel', event => {
+    if (event.ctrlKey || event.metaKey || drag) return;
+    const sideways = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+    if (!sideways && !event.shiftKey) return;
+    const delta = sideways ? event.deltaX : event.deltaY;
+    if (!delta) return;
+    event.preventDefault();
+    const unit = event.deltaMode === 1 ? 3 : event.deltaMode === 2 ? 1 : 100;
+    scrub(slider.valueAsNumber + delta / unit);
+    wheelEnd = setTimeout(finish, 160);
+  }, {passive: false});
+
   slider.max = last;
-  slider.addEventListener('input', () => show(slider.valueAsNumber));
-  earlier.addEventListener('click', () => show(slider.valueAsNumber - 1));
-  later.addEventListener('click', () => show(slider.valueAsNumber + 1));
+  slider.addEventListener('input', () => scrub(slider.valueAsNumber));
+  slider.addEventListener('change', finish);
+  slider.addEventListener('pointerup', finish);
+  slider.addEventListener('touchend', finish, {passive: true});
+  slider.addEventListener('touchcancel', finish, {passive: true});
+  slider.addEventListener('blur', finish);
+  slider.addEventListener('keydown', event => {
+    const keys = {ArrowLeft: -1, ArrowDown: -1, PageDown: -1, ArrowRight: 1, ArrowUp: 1, PageUp: 1};
+    if (!Object.hasOwn(keys, event.key)) return;
+    event.preventDefault();
+    show(Math.round(slider.valueAsNumber) + keys[event.key]);
+  });
+  earlier.addEventListener('click', () => show(Math.ceil(slider.valueAsNumber) - 1));
+  later.addEventListener('click', () => show(Math.floor(slider.valueAsNumber) + 1));
   years.forEach((year, index) => year.addEventListener('click', () => show(index)));
   images.forEach((image, index) => {
     function update() {
-      if (index === historyIndex || index === last) refresh();
+      if (!period.hidden || index === historyIndex || index === last) refresh();
     }
     image.addEventListener('load', update);
     image.addEventListener('error', update);

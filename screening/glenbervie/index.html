@@ -63,6 +63,7 @@
 <p class="lede" id="field-help">Choose a year to see how the gully filled up.</p>
 </header>
 <div class="field-sequence" role="group" aria-label="Anderson Park through the years">
+<span class="field-stamp field-period" aria-hidden="true" hidden></span>
 <div class="field-compare" hidden>
 <input type="range" id="field-split" min="0" max="100" step="1" value="100" aria-label="Compare the two views" aria-describedby="field-help">
 <span class="field-stamp field-start" aria-hidden="true">1875</span>
@@ -71,7 +72,7 @@
 </div>
 <div class="rail field-rail" hidden>
 <button type="button" id="field-earlier" aria-label="Previous year shown" disabled>←</button>
-<input type="range" id="field-time" min="0" max="11" step="1" value="0" aria-label="Year of the reconstruction" aria-valuetext="1875, before Glenbervie Road" aria-describedby="field-help">
+<input type="range" id="field-time" min="0" max="11" step="0.001" value="0" aria-label="Year of the reconstruction" aria-valuetext="1875, before Glenbervie Road" aria-describedby="field-help">
 <button type="button" id="field-later" aria-label="Next year shown">→</button>
 </div>
 <input type="radio" class="field-choice" name="field-year" id="field-1875" aria-controls="scene-1875" value="1875" checked><label for="field-1875">1875</label>
