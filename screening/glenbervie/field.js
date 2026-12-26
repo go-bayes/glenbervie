@@ -24,6 +24,37 @@
   let settle;
   let wheelEnd;
 
+  let readingAddress = true;
+  let choose = null;
+  const magnify = document.getElementById('field-magnify');
+  function remember() {
+    if (readingAddress || section.hidden || location.hash !== '#gully-field') return;
+    const url = new URL(location.href);
+    const mark = years[Math.round(slider.valueAsNumber)].value;
+    if (sideView) url.searchParams.set('view','section');
+    else url.searchParams.delete('view');
+    if (mark !== years[0].value) url.searchParams.set('year',mark);
+    else url.searchParams.delete('year');
+    if (sideView && magnify.checked) url.searchParams.set('heights','3');
+    else url.searchParams.delete('heights');
+    if (url.href!==location.href) {
+      try { history.replaceState(history.state,'',url.href); } catch { /* a file viewer can restrict address changes */ }
+    }
+  }
+
+  function readAddress() {
+    readingAddress = true;
+    const query = new URLSearchParams(location.search);
+    const year = years.findIndex(y=>y.value===query.get('year'));
+    if (magnify.checked!==(query.get('heights')==='3')) {
+      magnify.checked=query.get('heights')==='3';
+      magnify.dispatchEvent(new Event('change'));
+    }
+    if (choose) choose(section.dataset.view==='section' || query.get('view')==='section');
+    show(Math.max(0,year));
+    readingAddress = false;
+  }
+
   function select(index) {
     years[index].checked = true;
     slider.value = index;
@@ -56,7 +87,7 @@
     if (sideView) {
       compare.hidden = true;
       const ready = available(slider.valueAsNumber);
-      help.textContent = ready ? 'The line starts south of today’s Rose Garden and ends beyond Bowen Street.' :
+      help.textContent = ready ? 'The line runs from south of the Rose Garden to the far side of Bowen Street. Compare each year with 2021.' :
         'Move the slider to see how the ground changed between the Rose Garden and Bowen Street.';
       profile.draw(slider.valueAsNumber, ready);
       return;
@@ -85,6 +116,7 @@
     right.textContent = years[last].value;
     split.setAttribute('aria-label', 'Compare ' + left.textContent + ' and ' + right.textContent);
     select(index);
+    remember();
     reveal(index === last ? 0 : 100);
     refresh();
   }
@@ -232,7 +264,11 @@
     image.addEventListener('load', update);
     image.addEventListener('error', update);
   });
-  show(0);
+  readAddress();
+  document.addEventListener('visit',event=>{
+    if (event.detail.panel==='gully-field') readAddress();
+  });
+  magnify.addEventListener('change',remember);
   section.querySelector('.field-rail').hidden = false;
 
   // keep the ordinary roller available if the optional section cannot load.
@@ -253,9 +289,15 @@
     above.addEventListener('click', () => chooseView(false));
     side.addEventListener('click', () => chooseView(true));
     section.querySelector('.field-modes').hidden = false;
-    chooseView(section.dataset.view === 'section' || new URLSearchParams(location.search).get('view') === 'section');
+    choose=chooseView;
+    readAddress();
   }
-  enableSection().catch(error => console.warn('Cross-section unavailable', error));
+  enableSection().catch(() => {
+    const warning = document.createElement('p');
+    warning.className = 'note';
+    warning.textContent = 'The cross-section couldn’t load. You can still compare the overhead views.';
+    help.after(warning);
+  });
 
   // load the two ends first. leave other dates on demand in data saver mode.
   async function prepare() {

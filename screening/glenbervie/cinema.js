@@ -22,6 +22,29 @@ for (const reel of reels) {
   film.controls = false;
   cover.hidden = false;
   let cue = null;
+  let entry = 0;
+  const playLabel=cover.childNodes[1];
+  const preview = (time) => {
+    entry=time;
+    cue=time;
+    cover.hidden=false;
+    film.controls=false;
+    playLabel.textContent = time>0 ? 'Play from '+Math.floor(time/60)+':'+String(Math.floor(time%60)).padStart(2,'0')+' ' : 'Play film ';
+    if (time>0 && !film.hasAttribute('src')) {
+      film.preload='metadata';
+      film.src=film.dataset.film;
+    }
+    applyCue();
+  };
+  document.addEventListener('visit',event=>{
+    if(event.detail.panel!=='films' || reel.hidden) return;
+    const desired=Number(new URLSearchParams(location.search).get('t'));
+    const duration={gully:121.5,'pine-hill':210.167,'glenbervie-road':105}[reel.id];
+    if (Number.isFinite(desired) && desired>0 && desired<duration) {
+      if (!film.paused) film.pause();
+      preview(desired);
+    } else if (!film.hasAttribute('src') || film.ended || !cover.hidden) preview(0);
+  });
   function applyCue() {
     if (cue !== null && film.readyState) {
       film.currentTime = cue;
@@ -40,7 +63,8 @@ for (const reel of reels) {
     if (run) run.catch(() => { film.controls = true; });
     film.focus({preventScroll:true});
     const pos = film.getBoundingClientRect();
-    if (pos.top < 0 || pos.bottom > window.innerHeight) film.scrollIntoView({block:'center'});
+    if (matchMedia('(max-width:740px)').matches) alignTop(film);
+    else if (pos.top < 80 || pos.bottom > window.innerHeight) film.scrollIntoView({block:'center'});
   }
   film.addEventListener('loadedmetadata',applyCue);
   film.addEventListener('play',() => {cover.hidden = true; film.controls = true;});
@@ -54,10 +78,10 @@ for (const reel of reels) {
     retry.textContent = 'Try again';
     const last = cue ?? film.currentTime;
     retry.addEventListener('click', () => playAt(last));
-    note.append('The film couldn’t load. ',retry,' ',reel.querySelector('.direct').cloneNode(true));
+    note.append('The film couldn’t load. ',retry,' ',reel.querySelector('.route-links .direct').cloneNode(true));
     reel.querySelector('.frame').after(note);
   });
-  cover.addEventListener('click',() => playAt(0));
+  cover.addEventListener('click',() => playAt(entry));
   for (const mark of reel.querySelectorAll('[data-at]')) {
     mark.addEventListener('click',event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -67,7 +91,6 @@ for (const reel of reels) {
   }
 }
 picker.hidden = false;
-let listed = false;
 const programme = document.getElementById('films');
 const view = document.getElementById('present');
 const caption = document.getElementById('view-label');
@@ -86,52 +109,162 @@ for (const button of angles.querySelectorAll('button')) button.onclick=()=>{
 };
 angles.hidden=false;
 const aliases = {'#pine':'#pine-hill','#gore':'#pine-hill','#road':'#glenbervie-road','#printed-view':'#pine-hill','#anderson-park':'#gully','#long-walk':'#pine-hill'};
-function enter(first=false) {
+const screens = [...document.querySelectorAll('main.wrap > section,main.wrap > article')];
+const sections = {
+  'gully-field':'then', land:'then', letter:'stories', garden:'stories',
+  'two-trees':'workshop', outward:'workshop', angles:'workshop'
+};
+const nextLinks = {
+  'gully-field':[['#home','See the ridge today'],['#gully','Walk the gully']],
+  land:[['#gully-field','Time roller'],['#films','Choose a film']],
+  films:[['#gully-field','Compare the ground'],['#places','Visit the places']],
+  letter:[['#stories','All stories'],['#gully','Walk the gully']],
+  garden:[['#people','People'],['#stories','All stories']],
+  workshop:[['#places','Places'],['#stories','Stories']],
+  places:[['#people','People'],['#stories','Stories']],
+  people:[['#places','Places'],['#stories','Stories']],
+  stories:[['#home','Home'],['#workshop','Visit the workshop']],
+  outward:[['#workshop','Workshop'],['#two-trees','The two trees']],
+  'two-trees':[['#workshop','Workshop'],['#outward','The views out']],
+  angles:[['#workshop','Workshop'],['#pine-hill','Watch Pine Hill']]
+};
+const more = document.querySelector('.more-nav');
+const topbar = more.parentElement;
+const mainNav = document.getElementById('main-nav');
+const next = document.getElementById('onward');
+const initialTitle = document.title;
+function menu(open) {
+  topbar.classList.toggle('is-open',open);
+  more.setAttribute('aria-expanded',String(open));
+}
+more.hidden = false;
+topbar.classList.add('enhanced');
+more.onclick = event => {
+  const open=more.getAttribute('aria-expanded')!=='true';
+  menu(open);
+  if (open && event.detail===0) mainNav.querySelector('a').focus({preventScroll:true});
+};
+document.addEventListener('keydown',event=>{
+  if (event.key==='Escape' && topbar.classList.contains('is-open')) {
+    menu(false);
+    more.focus();
+  }
+});
+document.addEventListener('click',event=>{
+  if (!topbar.contains(event.target) || event.target.closest('a')) menu(false);
+});
+topbar.addEventListener('focusout',event=>{
+  if (event.relatedTarget && !topbar.contains(event.relatedTarget)) menu(false);
+});
+
+// one view per address. retain the older film and photograph links.
+function alignTop(item) {
+  const bar=document.querySelector('.site-head');
+  const inset=getComputedStyle(bar).position==='sticky' ? bar.offsetHeight+10 : 8;
+  window.scrollTo(0,window.scrollY+item.getBoundingClientRect().top-inset);
+}
+function enter(first=false, restore=null) {
   const hash = aliases[location.hash] || location.hash;
-  if (hash==='#pictures') document.getElementById('pictures').open=true;
-  if (hash==='#films' && listed) {
-    programme.scrollIntoView();
-    return;
+  const target = document.getElementById(hash.slice(1));
+  const inFooter = target?.closest('footer');
+  const panel = target?.closest('main.wrap > section,main.wrap > article') || screens[0];
+  const film = panel===programme;
+  const category = sections[panel.id] || panel.id;
+  const inner = target && target!==panel && !film && !inFooter;
+  screens.forEach(screen=>{screen.hidden=screen!==panel});
+  if (film) show(hash==='#films' ? '#gully' : hash);
+  else reels.forEach(reel=>reel.querySelector('video').pause());
+  if (target?.closest('details')) target.closest('details').open=true;
+  for(const link of mainNav.children) {
+    if(link.dataset.screen===category)link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
   }
-  if (show(hash)) {
-    listed=true;
-    if(hash) {
-      programme.scrollIntoView();
-      if (!first) document.querySelector('.reel:not([hidden]) h2').focus({preventScroll:true});
+  const heading = film ? panel.querySelector('.reel:not([hidden]) h2') : panel.querySelector('h1,h2');
+  const name=heading?.textContent || 'Glenbervie';
+  document.title = panel.id==='home' ? initialTitle : name+' · Glenbervie';
+  next.replaceChildren();
+  next.hidden = !(panel.id in nextLinks);
+  for (const [href,label] of nextLinks[panel.id] || []) {
+    const link=document.createElement('a');
+    link.href=href;
+    link.textContent=label;
+    next.append(link);
+  }
+  document.dispatchEvent(new CustomEvent('visit',{detail:{panel:panel.id,hash}}));
+  const dest=(inFooter || inner) ? target : heading;
+  if (!first && dest && restore===null) {
+    dest.tabIndex=-1;
+    dest.focus({preventScroll:true});
+  }
+  if (restore!==null) window.scrollTo(0,restore);
+  else if (inner || inFooter) alignTop(target);
+  else window.scrollTo(0,0);
+}
+if ('scrollRestoration' in history) history.scrollRestoration='manual';
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a[href]');
+  if (!link || event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || link.target || link.hasAttribute('download')) return;
+  const dest=link.getAttribute('href');
+  if (!dest.startsWith('#') && !dest.startsWith('?')) return;
+  const url=new URL(dest,location.href);
+  if (dest.startsWith('#')) url.search='';
+  if (!document.getElementById(url.hash.slice(1)) && !aliases[url.hash]) return;
+  event.preventDefault();
+  if (url.href!==location.href) {
+    try {
+      history.replaceState({y:window.scrollY},'',location.href);
+      history.pushState(null,'',url.href);
+    } catch {
+      location.assign(url.href);
+      return;
     }
-  } else {
-    if (!listed) {show('#gully');listed=true;}
-    for (const reel of reels) reel.querySelector('video').pause();
-    const target=document.getElementById(hash.slice(1));
-    if (first && target) target.scrollIntoView();
   }
-}
-// the relief is added above the films once its grids load. keep deep links in place
-// until the visitor deliberately moves away.
-let moved=false, pending=0;
-function disengage(){moved=true}
-for (const eventName of ['pointerdown','wheel','touchstart','keydown']) window.addEventListener(eventName,disengage,{passive:true});
-function placeLink(){
-  if (moved || !location.hash) return;
-  const h=aliases[location.hash]||location.hash;
-  const node=(h==='#films'||reels.some(r=>'#'+r.id===h))?programme:document.getElementById(h.slice(1));
-  node?.scrollIntoView({behavior:'instant',block:'start'});
-}
-function afterLayout(){
-  if(moved||pending||!location.hash)return;
-  pending=requestAnimationFrame(()=>{pending=0;placeLink()});
-}
+  enter();
+});
+let lastPop;
+window.addEventListener('popstate',event=>{
+  lastPop=location.href;
+  enter(false,event.state?.y ?? null);
+});
+window.addEventListener('hashchange',()=>{
+  if (lastPop!==location.href) enter();
+  lastPop=null;
+});
 enter(true);
-window.addEventListener('hashchange',()=>{moved=false;enter();afterLayout()});
-window.addEventListener('load',afterLayout,{once:true});
-window.addEventListener('reliefready',afterLayout,{once:true});
-document.fonts.ready.then(afterLayout);
-document.fonts.addEventListener('loadingdone',afterLayout);
-if('ResizeObserver' in window){
-  const observer=new ResizeObserver(afterLayout);
-  for(const block of document.querySelectorAll('main>section'))observer.observe(block);
+// native fragment scrolling can happen after the initial route is selected.
+let untouched=true;
+function disengage(){untouched=false}
+for (const event of ['pointerdown','wheel','touchstart','keydown','popstate','click']) {
+  window.addEventListener(event,disengage,{once:true,passive:true});
 }
+function placeEntry(){
+  if(!untouched || !location.hash)return;
+  const target=document.getElementById((aliases[location.hash] || location.hash).slice(1));
+  if (!target) return;
+  if (target.closest('#films') || screens.includes(target)) window.scrollTo(0,0);
+  else alignTop(target);
+}
+window.addEventListener('load',()=>requestAnimationFrame(placeEntry),{once:true});
+document.fonts.ready.then(placeEntry);
 window.addEventListener('pagehide',()=>reels.forEach(r=>r.querySelector('video').pause()));
+
+const ridge = document.getElementById('ridge');
+const lost = document.getElementById('ridge-toggle');
+const looks = [...ridge.querySelectorAll('[data-look]')];
+const ridgeText = document.getElementById('ridge-text');
+function illustrate(model,shown) {
+  ridge.querySelector('.photo-view').hidden=model;
+  ridge.querySelector('.model-view').hidden=!model;
+  ridge.classList.toggle('unmarked',!shown);
+  lost.setAttribute('aria-pressed',String(shown));
+  looks.forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.look==='model')===model)));
+  ridgeText.textContent=(model ? 'Anderson Park in the 2021 model.' : 'Anderson Park from the Herb Garden steps, 2020. Joseph Bulbulia.')+
+    (shown ? (model ? ' Gold shows where the 1875 ridge rose above today’s field.' : ' Gold shows the estimated profile of the old ridge above the field.') : '');
+}
+lost.onclick=()=>illustrate(ridge.querySelector('.photo-view').hidden,lost.getAttribute('aria-pressed')!=='true');
+looks.forEach(b=>b.onclick=()=>illustrate(b.dataset.look==='model',lost.getAttribute('aria-pressed')==='true'));
+ridge.querySelector('.view-select').hidden=false;
+illustrate(false,true);
 
 // horizontal bearings of north edge, rear edge and observatory. H, K and X.
 {

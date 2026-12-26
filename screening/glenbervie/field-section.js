@@ -63,6 +63,14 @@ async function createFieldSection(section, years) {
       svg(ground, 'rect', {width: length, height, class: 'sky'});
       const points = '0,' + height + ' ' + levels[index] + ' ' + length + ',' + height;
       svg(ground, 'polygon', {points, class: 'earth'});
+      // compare each reconstructed station to the same station on the 2021 profile.
+      if (index !== last) {
+        const then=rows[index].z, today=rows[last].z;
+        for (const [name,combine] of [['cut',Math.min],['fill',Math.max]]) {
+          const join=then.map((z,i)=>i+','+level(combine(z,today[i]))).reverse();
+          svg(ground,'polygon',{points:levels[index]+' '+join.join(' '),class:name});
+        }
+      }
       for (const z of [40, 50, 60, 70]) {
         const y = (75 - z) * factor;
         svg(ground, 'line', {x1: 0, y1: y, x2: length, y2: y, class: 'grid'});
@@ -123,6 +131,7 @@ async function createFieldSection(section, years) {
     previousDates = dates;
     key.textContent = dates;
     reference.hidden = low === last;
+    plot.querySelector('.difference-key').hidden = low === last;
     const heights = marks.map(x => Math.round(sample(z, x) / 10));
     places.forEach(({dot, reading}, i) => {
       dot.style.left = sample(xy, marks[i], 2) / 100 + '%';
@@ -135,7 +144,7 @@ async function createFieldSection(section, years) {
       heights[1] + ' metres at the site of the first field.' :
       'The two dated views overlap as the slider moves.';
     profile.setAttribute('aria-label', 'Cross-section running north from the trees south of today’s Rose Garden, across Anderson Park to the far side of Bowen Street, ' + dates + '. ' + description +
-      (low === last ? '' : ' The dashed line shows the ground in 2021.'));
+      (low === last ? '' : ' The dashed line shows the ground in 2021. Gold above it marks earth removed. Blue below it marks fill.'));
   }
   function setVisible(on) {
     guide.hidden = plot.hidden = scale.hidden = !on;

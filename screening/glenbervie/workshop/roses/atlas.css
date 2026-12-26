@@ -292,3 +292,7 @@ html.inMap{overflow:hidden;overscroll-behavior:none}
  .big #relief{min-height:0}
  .big .rubric{top:3px}
 }
+
+.from-reel:not([hidden]){max-width:1240px;width:92%;display:flex;gap:.65rem;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:auto;padding:.2rem 0;font-size:.92rem}
+.from-reel a{padding:.6rem 0;font-weight:600}
+@media(max-width:400px){.from-reel:not([hidden]){font-size:.78rem}}

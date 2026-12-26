@@ -3,59 +3,87 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f6f7fb">
+<meta name="theme-color" content="#f8f8f3">
 <meta name="referrer" content="no-referrer">
 <title>Glenbervie · The lost wilderness beneath the roses</title>
 <meta name="description" content="How a photograph of Honeyman’s Gully led to three films and a history of the ground beneath Anderson Park and the Lady Norwood Rose Garden in Wellington, New Zealand.">
 <link rel="icon" href="/glenbervie.svg" type="image/svg+xml">
 <link rel="preload" href="/type/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/cinema.css">
+<link rel="stylesheet" href="/guide.css">
 <script src="/cinema.js" defer></script>
+<script src="/journey.js" defer></script>
 <script src="/field-section.js" defer></script>
 <script src="/field.js" defer></script>
 <script src="/workshop/roses/surface.js" defer></script>
 <script src="/ground.js" defer></script>
 </head>
 <body>
+
 <a class="skip" href="#films">Skip to films</a>
-<header class="mast wrap">
-<a href="/" class="brand"><img src="/glenbervie.svg" alt="" width="45" height="30">Glenbervie</a>
-<span class="town">Wellington · Aotearoa New Zealand</span>
-<nav aria-label="Main"><a href="#land">3D map</a><a href="#films">Films</a><a href="#workshop">Workshop</a><a href="#credits">Credits</a></nav>
+<header class="site-head">
+<div class="wrap topbar">
+<a href="#home" class="brand"><img src="/glenbervie.svg" alt="" width="45" height="30">Glenbervie</a>
+<nav aria-label="Main" id="main-nav">
+<a href="#gully-field" data-screen="then">Then &amp; now</a><a href="#films" data-screen="films">Films</a>
+<a href="#places" data-screen="places">Places</a><a href="#people" data-screen="people">People</a><a href="#stories" data-screen="stories">Stories</a><a href="#workshop" data-screen="workshop">Workshop</a>
+</nav>
+<button class="more-nav" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu <span aria-hidden="true"></span></button>
+</div>
 </header>
 <main class="wrap">
-<section class="opening" aria-labelledby="title">
-<div class="prologue">
+<section id="home" class="start" aria-labelledby="title">
+<div class="arrival">
+<div class="welcome">
 <p class="kicker"><span></span> Wellington Botanic Garden</p>
 <h1 id="title">The lost wilderness beneath the roses</h1>
+<p class="intro">Those who made Anderson Park dug away much of the western ridge and tipped the earth into the gully.</p>
 </div>
-<div class="opening-copy letter">
-<div class="passage first" data-copy="1"><p>Like many Wellingtonians, I’m a big fan of the Botanic Gardens. When my daughter was a newborn I used to walk her up and down the tracks in the early hours of the morning. I’d carry her up the steps from the Rose Garden to the Herb Garden to watch the sun rise (I was rather hoping she’d sleep through it).</p></div>
-<div class="passage" data-copy="2"><p>When my daughter was learning to walk I used to race her down the grassy hill by the Henry Moore sculpture. She wasn’t much of a runner (or, for that matter, a walker). She’d get a few steps, tumble over herself and we’d both burst out laughing.</p></div>
-<div class="passage" data-copy="3"><p>As my daughter grew older I’d try to persuade her to attempt longer treks. We’d walk through Anderson Park and up the gullies to the bell on Druid Hill, then along the western ridge to the back of the park, where we’d sprint up Hector’s Steps (she’d sprint, I’d claim sprinting was beneath my dignity). We’d drop down to the Soundshell and then back up along Pine Hill Path through the little bee yard and fountain in the Herb Garden out to the lookout above the rose garden where I used to watch the sun rise during those early morning walks when she was a newborn, struggling to sleep.</p></div>
-<div class="passage" data-copy="4"><p>As my daughter entered her early teen years, we’d walk late in the afternoons, I suspect because there are fewer people around and it’s not cool to go on walks with your father. The benefit is that we’d often have the Gardens to ourselves. There’s a wonderful solitude in the gardens, particularly in the deeper gullies, which is the opposite of loneliness or fear. You feel at home, safe, and sheltered. I imagine some of you enjoy those meditative moments strolling through the gardens, listening to bird life, and feeling grateful to be protected from a buffeting northerly.</p></div>
+<figure class="ridge" id="ridge">
+<div class="viewfinder">
+<div class="photo-view">
+<img src="/pictures/anderson-from-steps.webp" width="1440" height="1080" fetchpriority="high" alt="Anderson Park from the Herb Garden steps. The pavilion is at the far end. The Rose Garden curves into view on the right.">
+<img class="ghost" src="/pictures/ridge.svg" width="1440" height="1080" alt="The gold profile estimates how high the lost ridge once rose above the left side of the field.">
+<span class="pointer hill" aria-hidden="true">Lost ridge</span>
+<span class="pointer hut" aria-hidden="true">Pavilion</span>
 </div>
-<figure class="window">
-<div class="angles" role="group" aria-label="Three views of the same valley" hidden>
-<button type="button" aria-pressed="true" data-side="roses">Roses</button><button type="button" aria-pressed="false" data-side="ridge">Steps</button><button type="button" aria-pressed="false" data-side="field">Sports Field</button></div>
-<div id="vista"><img width="1440" height="1076" fetchpriority="high" id="present" src="/pictures/among-the-roses.webp" alt="A small child reaches out between the rose beds, casting a long shadow on the grass. Beyond the roses the hillside rises steeply."></div>
-<figcaption aria-live="polite"><span id="view-label">Lady Norwood Rose Garden, Wellington.</span> <span>Joseph Bulbulia.</span></figcaption>
+<div class="model-view" hidden>
+<img src="/pictures/park-2021-1600.webp" width="1600" height="900" alt="The Rose Garden beside Anderson Park in the 2021 model. Bowen Street runs along the right of the field.">
+<img class="ghost" src="/pictures/ridge-plan.svg" width="1600" height="900" alt="The gold surface shows the part of the reconstructed ridge above today’s playing field.">
+<span class="pointer hill" aria-hidden="true">Lost ridge</span>
+<span class="pointer roses" aria-hidden="true">Rose Garden</span>
+<span class="pointer bowen" aria-hidden="true">Bowen St</span>
+</div>
+</div>
+<div class="view-select" hidden>
+<button type="button" aria-pressed="true" id="ridge-toggle"><span aria-hidden="true"></span>1875 ridge</button>
+<div role="group" aria-label="Where to look from">
+<button type="button" aria-pressed="true" data-look="photo">From the steps</button>
+<button type="button" aria-pressed="false" data-look="model">Above</button>
+</div>
+</div>
+<figcaption id="ridge-text" aria-live="polite">Anderson Park from the Herb Garden steps, 2020. Gold shows the estimated height of the lost ridge above the field.</figcaption>
 </figure>
+<nav class="start-links" aria-label="Explore Anderson Park">
+<a href="#gully-field" class="first-view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h7m6 0h7M2 17h13m6 0h1"/><circle cx="12" cy="7" r="3"/><circle cx="18" cy="17" r="3"/></svg><span>Time roller<small>1875–2021</small></span></a>
+<a href="?view=section#gully-field"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5q7 27 13 6 4-12 7-4M2 20h20"/><path stroke-dasharray="2 3" d="M2 11h20"/></svg><span>Cross-section<small>Under the field</small></span></a>
+<a href="#land"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span>3D map<small>Rotate the view</small></span></a>
+</nav>
+</div>
+<section class="watch" aria-labelledby="watch-label">
+<div class="shelf-title"><h2 id="watch-label">Three journeys through Wellington</h2><a href="#films">All films <span aria-hidden="true">→</span></a></div>
+<div class="reels-list">
+<a href="#gully"><span class="still"><img src="/pictures/gully-1902.webp" alt="" loading="lazy" width="1196" height="1670"><span>2:02</span></span><span><small>May 1902</small>Into Honeyman’s Gully<em>Beneath Anderson Park</em></span></a>
+<a href="#pine-hill"><span class="still"><img src="/pictures/pine-hill-gore.jpg" alt="" loading="lazy" width="1152" height="648"><span>3:30</span></span><span><small>About 1885</small>Pine Hill to Gore<em>Beyond the Herb Garden steps</em></span></a>
+<a href="#glenbervie-road"><span class="still"><img src="/pictures/glenbervie-road.jpg" alt="" loading="lazy" width="1152" height="648"><span>1:45</span></span><span><small>Early 1890s</small>Glenbervie Road<em>Today’s Bowen Street</em></span></a>
+</div>
 </section>
-<section class="letter second" aria-label="A photograph of Honeyman’s Gully">
-<div class="discovery">
-<div class="passage" data-copy="5"><p>I’d been walking and running through the Gardens for fifteen years before I gave much thought to how they were made, and what was underneath Anderson Park. During the Covid lockdowns I became curious about its history and collected hundreds of old photographs. I couldn’t work out the shape of Honeyman’s Gully from the maps.</p></div>
-<div class="passage" data-copy="6"><p>I’d seen <a href="#outward">William Henry Whitmore Davis’s photograph</a> looking out of the gully towards the city. What I thought I’d never see was the view the other way, into the Gardens.</p><p>In 2025, while combing through hundreds of photos, I came across this photograph from the Samuel Anstey collection. I remember leaping out of my chair! At last a view into the gully showing its features, which were much more elaborate than I had imagined.</p></div>
-</div>
-<figure id="inward"><a href="/pictures/gully-1902.webp" aria-label="Open the full photograph looking into the Gardens"><img src="/pictures/gully-1902.webp" loading="lazy" width="1196" height="1670" alt="A path bends out of sight on the left. Across the gully, high among the trees, are the two white gables of the ranger’s cottage."></a>
-<figcaption>Looking into Honeyman’s Gully, May 1902. The path comes in at the bottom left. The white gables above it belong to the ranger’s cottage. Samuel Anstey collection, Christchurch City Libraries, <a href="https://www.canterburystories.nz/collections/archives/archive892/ccl-cs-11777">CCL-Arch892-087-001</a>. <a href="/workshop/roses/?date=1905&amp;place=I&amp;view=plan#land">Where was the photographer?</a></figcaption></figure>
-<div class="letter-end">
-<div class="passage recognition" data-copy="7"><p>It’s eerie to think you can walk across Anderson Park without the slightest idea there was a path down there. It’s a bit like looking out over calm water, understanding there are enormous shipwrecks beneath.</p><p>Where today there is a flat playing field there was once a rolling wilderness teeming with life.</p></div>
-<div class="passage" data-copy="8"><p>Having photographs that looked both into the gully, and out of the gully, it seemed possible to make a decent start on reconstructing the topography. I especially wanted to know what it would have felt like to walk up that gully, and what it would be like to walk over the demolished ridgeline, past the point at the top of the Herb Garden where I used to stop with my daughter to take in the views, over the void above the western portions of Anderson Park that once carried a hillside.</p><p>Glenbervie.org records my attempt to find out. In late December 2026, large language models became powerful enough to attempt the reconstruction recorded here. The following is my attempt to work with GPT-6.3 Astra, Claude Opus 5.6 and Gemini Neon 4 to recover the topography before the major transformations.</p></div>
-<div class="passage" data-copy="9"><p>I’m grateful to the curators of these photographs and all the other images on this site for helping me, and many others like me, understand our past.</p><p>I hope you enjoy the site. I’d be very pleased to hear from you if you have any suggestions or corrections.</p></div>
-<p class="signature">Joseph Bulbulia<br><a href="mailto:joseph.bulbulia@gmail.com?subject=Glenbervie">joseph.bulbulia@gmail.com</a></p>
-<div class="actions"><a class="primary" href="#gully-field">The gully through time <span aria-hidden="true">↓</span></a><a href="#land">The 3D map</a><a href="#films">Films</a></div>
-</div>
+<aside class="invitation">
+<img src="/pictures/among-the-roses.webp" alt="A little girl among the rose beds." loading="lazy" width="1440" height="1076">
+<div><p class="kicker">Joseph’s story</p>
+<blockquote>“When my daughter was a newborn I used to walk her up and down the tracks in the early hours of the morning. I’d carry her up the steps from the Rose Garden to the Herb Garden to watch the sun rise (I was rather hoping she’d sleep through it).”</blockquote>
+<a href="#letter">Read the opening letter <span aria-hidden="true">→</span></a></div>
+</aside>
 </section>
 <section class="field" id="gully-field" aria-labelledby="field-title">
 <header class="terrain-intro">
@@ -63,9 +91,11 @@
 <h2 id="field-title">From gully to playing field</h2>
 <div class="field-tools">
 <p class="lede" id="field-help">Choose a year to see how the gully filled up.</p>
+<noscript><p>Each year has a still view below. The time roller, cross-section and 3D map need JavaScript.</p></noscript>
 <div class="field-modes" role="group" aria-label="View of the ground" hidden>
 <button type="button" id="field-above" aria-pressed="true">From above</button>
 <button type="button" id="field-side" aria-pressed="false">Cross-section</button>
+<a href="#land">3D map</a>
 </div>
 </div>
 </header>
@@ -86,8 +116,9 @@
 <div class="field-key">
 <span class="field-current"></span>
 <span class="field-reference">2021</span>
-<label><input type="checkbox" id="field-magnify" checked aria-describedby="field-scale"> Heights ×3</label>
+<label><input type="checkbox" id="field-magnify" aria-describedby="field-scale"> Heights ×3</label>
 </div>
+<div class="difference-key"><span>Ground removed</span><span>Ground filled in</span></div>
 <div class="field-profile" role="img">
 <svg viewBox="0 0 280 135" aria-hidden="true"></svg>
 <span class="field-place">Hollow</span><span class="field-place">First field</span>
@@ -168,6 +199,7 @@
 </section>
 <section class="terrain" id="land" aria-labelledby="land-title">
 <div class="terrain-intro"><p class="kicker">The land &nbsp; / &nbsp; Seven views</p>
+<nav class="within" aria-label="Other views"><a href="#gully-field">Time roller</a> · <a href="?view=section#gully-field">Cross-section</a></nav>
 <h2 id="land-title">Where did the ridge go?</h2>
 <div class="passage lede" data-copy="10"><p>Those who made Anderson Park dug away much of the western ridge and tipped the earth into the gully. What surprised us was how far that ridge had reached towards the harbour. You can see it in the 1875 view, before Glenbervie Road went through.</p></div></div>
 <div class="relief-figure" id="mini" hidden>
@@ -185,6 +217,7 @@
 <nav class="map-links" aria-label="Explore the ground"><a class="further" id="deeper" href="/workshop/roses/?date=1875&amp;place=fountain#land">Full map and photographs <span>→</span></a><a class="further" href="/workshop/roses/#works">How they filled the gully <span>→</span></a></nav>
 </div>
 </section>
+
 <section id="films" aria-label="Three films">
 <div class="programme"><p class="kicker"><span></span> Three films</p>
 <nav aria-label="Choose a film">
@@ -196,7 +229,7 @@
 <div class="copy">
 <p class="folio">01 &nbsp;/&nbsp; May 1902 &nbsp;·&nbsp; Reconstructed walk</p>
 <h2 id="gully-title" tabindex="-1">Into Honeyman’s Gully</h2>
-<div class="passage lede" data-copy="11"><p>Look high on the left of the photograph, above the bend in the path. Can you see the two white gables of the ranger’s cottage? Near the end of the walk we look up at them again, this time from Anderson Park.</p></div>
+<p class="now-place">At the Bowen Street end of Anderson Park, on a path now buried beneath the grass.</p>
 </div>
 <figure class="picture">
 <div class="frame">
@@ -206,7 +239,19 @@
 </div>
 <figcaption>May 1902 · Samuel Anstey collection, Christchurch City Libraries, <a href="https://www.canterburystories.nz/collections/archives/archive892/ccl-cs-11777">CCL-Arch892-087-001</a>.</figcaption>
 </figure>
+
+<aside class="bearings" aria-label="Present-day landmarks">
+<div class="cue-head"><p class="kicker">Where am I?</p><div role="group" aria-label="Film guide" hidden>
+<button type="button" data-guide="text" aria-pressed="true">Text</button>
+<button type="button" data-guide="map" aria-pressed="false">Map</button>
+<button type="button" data-guide="off" aria-pressed="false">Off</button></div></div>
+<div class="cue-body">
+<div class="cue-map" hidden></div>
+<div class="cue-text"><b>Bowen Street end of Anderson Park</b><p>The old path ran well below today’s grass, near the pavilion. Look for the cottage high among the trees.</p></div>
+</div>
+</aside>
 <div class="notes">
+<div class="passage lede" data-copy="11"><p>Look high on the left of the photograph, above the bend in the path. Can you see the two white gables of the ranger’s cottage? Near the end of the walk we look up at them again, this time from Anderson Park.</p></div>
 <nav class="marks" aria-label="Moments in the gully">
 <a href="/films/anderson-park.mp4#t=0" data-at="0"><time>0:00</time>The entrance to the gully</a>
 <a href="/films/anderson-park.mp4#t=12" data-at="12"><time>0:12</time>Looking back at the road</a>
@@ -214,11 +259,12 @@
 <a href="/films/anderson-park.mp4#t=98" data-at="98"><time>1:38</time>The cottage from Anderson Park</a>
 </nav>
 <p class="note">At 1:41 the music and garden sounds fall away. A photograph taken on 3 April 2026 brings us back to Anderson Park.</p>
-<a class="direct" href="#gully-field">Compare the gully and the playing field ↑</a>
+<a class="direct" href="#gully-field">Compare the gully and the playing field →</a>
 <details><summary>How far below the grass?</summary>
 <p>Near the spot where we took the modern photograph, the field is about 52 metres above sea level. Our best estimate for the old ground is 35 metres. That’s a difference of about 17 metres. If we move the spot within the phone’s margin of error, the difference ranges from 14 to 19 metres. We don’t know how much of that is fill, or whether any of the path survives.</p>
 <p>The two roof peaks help us place the 1902 photographer near today’s pavilion. We estimated the turns and the slope between surviving views. <a href="/workshop/roses/?date=1905&amp;place=I#inward">Test the sightline</a>.</p>
 </details>
+<a href="?t=31#glenbervie-road" class="pair-link">See the bend from Glenbervie Road →</a>
 <div class="route-links"><a href="/workshop/roses/?film=gully#land">Trace the walk</a><a class="direct" href="/films/anderson-park.mp4">Film only ↗</a></div>
 <a class="further" href="#pine-hill">Next &nbsp;·&nbsp; Pine Hill to Gore <span>→</span></a>
 </div>
@@ -226,13 +272,25 @@
 <section id="pine-hill" class="reel landscape" aria-labelledby="pine-title">
 <div class="copy"><p class="folio">02 &nbsp;/&nbsp; About 1885 &nbsp;·&nbsp; Reconstructed walk</p>
 <h2 id="pine-title" tabindex="-1">Pine Hill to Gore</h2>
-<div class="passage lede" data-copy="12"><p>The steps by the Herb Garden end in a fine view of the harbour. In the 1880s the ridge went on quite a way beyond them. We’ve tried to follow it from the spot where a photographer stood to a place that might have suited Harry Gore.</p></div></div>
+<p class="now-place">From the ridge by the Herb Garden steps, out over today’s Anderson Park.</p></div>
 <figure class="picture"><div class="frame">
 <video width="1080" height="720" controls playsinline preload="none" data-film="/films/pine-hill-gore.mp4" poster="/pictures/pine-hill-gore.jpg" aria-label="Pine Hill to Gore. A reconstructed walk with wind and music, no dialogue."></video>
 <noscript><a class="direct" href="/films/pine-hill-gore.mp4">Watch the walk</a></noscript>
 <button type="button" class="cover" hidden><span class="disc" aria-hidden="true">▶</span>Play film <time datetime="PT3M30S">3:30</time></button>
 </div><figcaption>The model at 0:46, just before it gives way to the photograph. The final view is a painting attributed to Harry Gore. <a href="#pictures">Both museum records</a>.</figcaption></figure>
+
+<aside class="bearings" aria-label="Present-day landmarks">
+<div class="cue-head"><p class="kicker">Where am I?</p><div role="group" aria-label="Film guide" hidden>
+<button type="button" data-guide="text" aria-pressed="true">Text</button>
+<button type="button" data-guide="map" aria-pressed="false">Map</button>
+<button type="button" data-guide="off" aria-pressed="false">Off</button></div></div>
+<div class="cue-body">
+<div class="cue-map" hidden></div>
+<div class="cue-text"><b>Above the Rose Garden</b><p>The camera starts on Pine Hill, west of today’s fountain, and heads towards the Herb Garden steps.</p></div>
+</div>
+</aside>
 <div class="notes">
+<div class="passage lede" data-copy="12"><p>The steps by the Herb Garden end in a fine view of the harbour. In the 1880s the ridge went on quite a way beyond them. We’ve tried to follow it from the spot where a photographer stood to a place that might have suited Harry Gore.</p></div>
 <nav class="marks" aria-label="Moments on Pine Hill">
 <a href="/films/pine-hill-gore.mp4#t=0" data-at="0"><time>0:00</time>Along the ridge</a>
 <a href="/films/pine-hill-gore.mp4#t=46" data-at="46"><time>0:46</time>The old photograph</a>
@@ -244,19 +302,32 @@
 <p>Our best comparison for the old photograph is within about ten metres of the steps near the Herb Garden. We used the line of the hills and the shapes of the trees. The exact spot and the depth of the dip beyond it are still open.</p>
 <figure class="aside"><img width="1320" height="1760" loading="lazy" src="/pictures/by-the-wall.webp" alt="A brick wall and steps on the surviving ridge, with a glimpse of the playing field below."><figcaption>16 September 2026 · Joseph Bulbulia. A similar position, facing a little farther east.</figcaption></figure>
 <p>For the harbour view we <a href="#angles">checked the angle to the observatory</a>. The attribution to Gore has support in Margaret Alington’s <i>Unquiet Earth</i>. We have left the painting’s date open. <a href="/workshop/roses/?place=X#descent">Compare two possible descents</a>.</p></details>
+<a href="#home" class="pair-link">See the ridge above the field →</a>
 <div class="route-links"><a href="/workshop/roses/?film=pine-hill&amp;t=46#land">Trace the walk</a><a class="direct" href="/films/pine-hill-gore.mp4">Film only ↗</a></div>
 <a class="further" href="#glenbervie-road">Next &nbsp;·&nbsp; Glenbervie Road <span>→</span></a></div>
 </section>
 <section id="glenbervie-road" class="reel landscape" aria-labelledby="road-title">
 <div class="copy"><p class="folio">03 &nbsp;/&nbsp; Early 1890s &nbsp;·&nbsp; Reconstructed drive</p>
 <h2 id="road-title" tabindex="-1">Glenbervie Road</h2>
-<div class="passage lede" data-copy="13"><p>If you know Bowen Street, you’ll probably recognise the bend. The old road was narrower and a good deal of the hill was still there. For part of the climb you could look straight into the gully.</p></div></div>
+<p class="now-place">Up an earlier line of Bowen Street, from town towards Tinakori Road.</p></div>
 <figure class="picture"><div class="frame">
 <video width="1152" height="648" controls playsinline preload="none" data-film="/films/glenbervie-road.mp4" poster="/pictures/glenbervie-road.jpg" aria-label="Glenbervie Road. A reconstructed drive with wind and music, no dialogue."></video>
 <noscript><a class="direct" href="/films/glenbervie-road.mp4">Watch the drive</a></noscript>
 <button type="button" class="cover" hidden><span class="disc" aria-hidden="true">▶</span>Play film <time datetime="PT1M45S">1:45</time></button>
 </div><figcaption>The approach to the cutting in our model. The road carried traffic in 1886. This drive imagines the route a few years later, before the widening for Bowen Street.</figcaption></figure>
+
+<aside class="bearings" aria-label="Present-day landmarks">
+<div class="cue-head"><p class="kicker">Where am I?</p><div role="group" aria-label="Film guide" hidden>
+<button type="button" data-guide="text" aria-pressed="true">Text</button>
+<button type="button" data-guide="map" aria-pressed="false">Map</button>
+<button type="button" data-guide="off" aria-pressed="false">Off</button></div></div>
+<div class="cue-body">
+<div class="cue-map" hidden></div>
+<div class="cue-text"><b>From town towards Tinakori Road</b><p>This part of the journey follows an earlier course of today’s Bowen Street. The road has changed width, line and level.</p></div>
+</div>
+</aside>
 <div class="notes">
+<div class="passage lede" data-copy="13"><p>If you know Bowen Street, you’ll probably recognise the bend. The old road was narrower and a good deal of the hill was still there. For part of the climb you could look straight into the gully.</p></div>
 <nav class="marks" aria-label="Moments on the road">
 <a href="/films/glenbervie-road.mp4#t=0" data-at="0"><time>0:00</time>The first houses</a>
 <a href="/films/glenbervie-road.mp4#t=31" data-at="31"><time>0:31</time>The view into the gully</a>
@@ -268,30 +339,115 @@
 <p>Ward’s <a href="https://archivesonline.wcc.govt.nz/nodes/view/1989">survey of Wellington</a>, completed in 1892, marks two neighbouring houses here, each with two storeys and seven rooms. It leaves the shape of the roof open.</p>
 <p>In this film we gave the houses gables. In the Pine Hill panorama we let the roofs slope back at the ends. A <a href="https://natlib.govt.nz/records/22859612">later photograph</a> favours the second reading. Neither tells us precisely what stood here when the cutting opened.</p>
 <p>The low cottages along what is now Sydney Street West need their own comparison with <a href="https://wellington.recollect.co.nz/nodes/view/434">Frank Barker’s photograph of 20 May 1929</a>.</p></details>
+<a href="?t=12#gully" class="pair-link">Look back at this road from the gully →</a>
 <div class="route-links"><a href="/workshop/roses/?film=glenbervie-road&amp;t=40#land">Trace the drive</a><a class="direct" href="/films/glenbervie-road.mp4">Film only ↗</a></div>
-<a class="further" href="#workshop">The workshop <span>↓</span></a></div>
+<a class="further" href="#workshop">The workshop <span>→</span></a></div>
 </section>
 </section>
+
+<section id="places" class="directory" aria-labelledby="places-title">
+<p class="kicker"><span></span> Wellington · Then and now</p>
+<h2 id="places-title">Places</h2>
+<div class="catalogue">
+<article><h3>Anderson Park</h3><p>From the grass by the pavilion, look towards the roses. Honeyman’s Gully ran below the field.</p>
+<a href="#gully-field">Roll through the years</a><a href="?view=section#gully-field">See the cross-section</a><a href="#gully">Walk the gully</a></article>
+<article><h3>The ranger’s cottage</h3><p>Look up the hillside for two white gables. They appear in the photograph taken in May 1902.</p>
+<a href="#inward">Find the gables</a><a href="/workshop/roses/#inward">Look from today’s pavilion</a></article>
+<article><h3>Pine Hill</h3><p>Part of the ridge survives beside the Herb Garden steps. The crest once reached out over the park.</p>
+<a href="?t=46#pine-hill">Stand near the steps</a><a href="#angles">Find the harbour view</a></article>
+<article><h3>Bowen Street</h3><p>Glenbervie Road climbed towards Tinakori Road. The street has since been widened and its course has changed.</p>
+<a href="#glenbervie-road">Take the drive</a><a href="?t=12#gully">Look back from the gully</a></article>
+<article><h3>Lady Norwood Rose Garden</h3><p>The fountain is a useful landmark for finding the old hollow.</p>
+<a href="#land">Turn the 3D map</a><a href="/workshop/roses/#works">Follow the earthworks</a></article>
+<article><h3>Wesley Road and St Mary’s</h3><p>The cathedral tower helps place an old photograph looking across the gully.</p>
+<a href="/workshop/wesley/#camera">Compare the viewpoints</a><a href="#garden-records">Read Hector’s account</a></article>
+<article><h3>The observatory</h3><p>Look to the right of the long roof of the Old Government Buildings in the painting attributed to Harry Gore.</p>
+<a href="#angles">Compare the angles</a><a href="?t=194#pine-hill">Look towards the harbour</a></article>
+</div>
+</section>
+<section id="people" class="directory" aria-labelledby="people-title">
+<p class="kicker"><span></span> The garden and the town</p>
+<h2 id="people-title">People</h2>
+<div class="catalogue">
+<article><h3>John Buchanan</h3><p>His 1875 plan shows a dotted path along the side of Pine Hill. How close does the film come to it?</p><a href="/workshop/roses/#paths">Follow the plan</a></article>
+<article><h3>W. H. W. Davis</h3><p>His photograph looks out of the gully towards town. The date is uncertain.</p><a href="#outward">Compare the two views out</a></article>
+<article><h3>Harry Gore</h3><p>The position of the observatory offers a clue to the vantage point in a painting attributed to Gore.</p><a href="#angles">Place the painter</a><a href="?t=194#pine-hill">See the painting</a></article>
+<article><h3>James Hector</h3><p>A case of plants reached Wellington in 1870. Where could the new garden keep them?</p><a href="#garden">Read about the garden</a></article>
+<article><h3>Walter Mantell</h3><p>Walter, son of the geologist Gideon Mantell, twice stood in for Hector.</p><a href="#garden-records">Follow the correspondence</a></article>
+<article><h3>William Travers</h3><p>A photographer of New Zealand plants, Travers helped secure the garden’s future in 1891.</p><a href="#garden-records">Read about the handover</a></article>
+</div>
+</section>
+<section id="stories" class="directory" aria-labelledby="stories-title">
+<p class="kicker"><span></span> From the gardens</p>
+<h2 id="stories-title">Stories</h2>
+<div class="read-list">
+<a href="#letter"><img src="/pictures/among-the-roses.webp" width="1440" height="1076" loading="lazy" alt=""><span><small>Joseph Bulbulia · Opening letter</small><strong>The lost wilderness beneath the roses</strong>Early mornings in the gardens and the search for a photograph looking the other way.</span></a>
+<a href="#garden"><img src="/pictures/gardens-2025.webp" loading="lazy" alt=""><span><small>September 1870</small><strong>What was a botanic garden for?</strong>A case of plants, a letter to Kew and a question about timber.</span></a>
+<a href="#outward"><img src="/pictures/davis-700.webp" loading="lazy" alt=""><span><small>Photographs</small><strong>The view towards town</strong>Two views of the road across the hollow.</span></a>
+<a href="#two-trees"><img src="/pictures/gully-1902.webp" loading="lazy" alt=""><span><small>May 1902</small><strong>The two trees</strong>Looking for the same trees in photographs taken in opposite directions.</span></a>
+<a href="#angles"><img src="/pictures/pine-hill-gore.jpg" loading="lazy" alt=""><span><small>Painting</small><strong>Where did the painter stand?</strong>A roof and an observatory on the Wellington skyline.</span></a>
+</div>
+</section>
+<article id="letter" aria-labelledby="letter-title">
+<section class="opening" aria-labelledby="letter-title">
+<div class="prologue">
+<p class="kicker"><span></span> Wellington Botanic Garden</p>
+<h2 id="letter-title">The lost wilderness beneath the roses</h2>
+</div>
+<div class="opening-copy letter">
+<div class="passage first" data-copy="1"><p>Like many Wellingtonians, I’m a big fan of the Botanic Gardens. When my daughter was a newborn I used to walk her up and down the tracks in the early hours of the morning. I’d carry her up the steps from the Rose Garden to the Herb Garden to watch the sun rise (I was rather hoping she’d sleep through it).</p></div>
+<div class="passage" data-copy="2"><p>When my daughter was learning to walk I used to race her down the grassy hill by the Henry Moore sculpture. She wasn’t much of a runner (or, for that matter, a walker). She’d get a few steps, tumble over herself and we’d both burst out laughing.</p></div>
+<div class="passage" data-copy="3"><p>As my daughter grew older I’d try to persuade her to attempt longer treks. We’d walk through Anderson Park and up the gullies to the bell on Druid Hill, then along the western ridge to the back of the park, where we’d sprint up Hector’s Steps (she’d sprint, I’d claim sprinting was beneath my dignity). We’d drop down to the Soundshell and then back up along Pine Hill Path through the little bee yard and fountain in the Herb Garden out to the lookout above the rose garden where I used to watch the sun rise during those early morning walks when she was a newborn, struggling to sleep.</p></div>
+<div class="passage" data-copy="4"><p>As my daughter entered her early teen years, we’d walk late in the afternoons, I suspect because there are fewer people around and it’s not cool to go on walks with your father. The benefit is that we’d often have the Gardens to ourselves. There’s a wonderful solitude in the gardens, particularly in the deeper gullies, which is the opposite of loneliness or fear. You feel at home, safe, and sheltered. I imagine some of you enjoy those meditative moments strolling through the gardens, listening to bird life, and feeling grateful to be protected from a buffeting northerly.</p></div>
+</div>
+<figure class="window">
+<div class="angles" role="group" aria-label="Three views of the same valley" hidden>
+<button type="button" aria-pressed="true" data-side="roses">Roses</button><button type="button" aria-pressed="false" data-side="ridge">Steps</button><button type="button" aria-pressed="false" data-side="field">Sports Field</button></div>
+<div id="vista"><img width="1440" height="1076" loading="lazy" id="present" src="/pictures/among-the-roses.webp" alt="A small child reaches out between the rose beds, casting a long shadow on the grass. Beyond the roses the hillside rises steeply."></div>
+<figcaption aria-live="polite"><span id="view-label">Lady Norwood Rose Garden, Wellington.</span> <span>Joseph Bulbulia.</span></figcaption>
+</figure>
+</section>
+<section class="letter second" aria-label="A photograph of Honeyman’s Gully">
+<div class="discovery">
+<div class="passage" data-copy="5"><p>I’d been walking and running through the Gardens for fifteen years before I gave much thought to how they were made, and what was underneath Anderson Park. During the Covid lockdowns I became curious about its history and collected hundreds of old photographs. I couldn’t work out the shape of Honeyman’s Gully from the maps.</p></div>
+<div class="passage" data-copy="6"><p>I’d seen <a href="#outward">William Henry Whitmore Davis’s photograph</a> looking out of the gully towards the city. What I thought I’d never see was the view the other way, into the Gardens.</p><p>In 2025, while combing through hundreds of photos, I came across this photograph from the Samuel Anstey collection. I remember leaping out of my chair! At last a view into the gully showing its features, which were much more elaborate than I had imagined.</p></div>
+</div>
+<figure id="inward"><a href="/pictures/gully-1902.webp" aria-label="Open the full photograph looking into the Gardens"><img src="/pictures/gully-1902.webp" loading="lazy" width="1196" height="1670" alt="A path bends out of sight on the left. Across the gully, high among the trees, are the two white gables of the ranger’s cottage."></a>
+<figcaption>Looking into Honeyman’s Gully, May 1902. The path comes in at the bottom left. The white gables above it belong to the ranger’s cottage. Samuel Anstey collection, Christchurch City Libraries, <a href="https://www.canterburystories.nz/collections/archives/archive892/ccl-cs-11777">CCL-Arch892-087-001</a>. <a href="/workshop/roses/?date=1905&amp;place=I&amp;view=plan#land">Where was the photographer?</a></figcaption></figure>
+<div class="letter-end">
+<div class="passage recognition" data-copy="7"><p>It’s eerie to think you can walk across Anderson Park without the slightest idea there was a path down there. It’s a bit like looking out over calm water, understanding there are enormous shipwrecks beneath.</p><p>Where today there is a flat playing field there was once a rolling wilderness teeming with life.</p></div>
+<div class="passage" data-copy="8"><p>Having photographs that looked both into the gully, and out of the gully, it seemed possible to make a decent start on reconstructing the topography. I especially wanted to know what it would have felt like to walk up that gully, and what it would be like to walk over the demolished ridgeline, past the point at the top of the Herb Garden where I used to stop with my daughter to take in the views, over the void above the western portions of Anderson Park that once carried a hillside.</p><p>Glenbervie.org records my attempt to find out. In late December 2026, large language models became powerful enough to attempt the reconstruction recorded here. The following is my attempt to work with GPT-6.3 Astra, Claude Opus 5.6 and Gemini Neon 4 to recover the topography before the major transformations.</p></div>
+<div class="passage" data-copy="9"><p>I’m grateful to the curators of these photographs and all the other images on this site for helping me, and many others like me, understand our past.</p><p>I hope you enjoy the site. I’d be very pleased to hear from you if you have any suggestions or corrections.</p></div>
+<p class="signature">Joseph Bulbulia<br><a href="mailto:joseph.bulbulia@gmail.com?subject=Glenbervie">joseph.bulbulia@gmail.com</a></p>
+<div class="actions"><a class="primary" href="#gully-field">The gully through time <span aria-hidden="true">→</span></a><a href="#land">The 3D map</a><a href="#films">Films</a></div>
+</div>
+</section>
+
+</article>
 <section class="study" id="workshop" aria-labelledby="study-title">
-<header><p class="kicker">Workshop &nbsp; / &nbsp; The photographs</p>
+<header><p class="kicker">Workshop &nbsp; / &nbsp; Evidence</p>
 <h2 id="study-title">How did we work it out?</h2>
 <div class="passage" data-copy="14"><p>We used the cottage, the trees and the hills in the distance to work out where the photographers might have stood.</p></div>
-<p><a href="#outward">The two views out of the gully ↓</a></p>
+<p><a href="#outward">The two views out of the gully →</a></p>
 <figure class="survey-example">
 <a href="/workshop/roses/#march"><img src="/pictures/march-700.webp" width="700" height="508" loading="lazy" alt="Looking over partly filled ground to steps cut into the hill. Two small white gables are visible on the far left."></a>
 <figcaption><a href="/workshop/roses/#march">The cottage is on the far left.</a> Pine Hill, 31 March 1932. <a href="https://natlib.govt.nz/records/22766246">Evening Post, Alexander Turnbull Library, EP-2485-1/2-G</a>.</figcaption>
 </figure></header>
 
 <div class="links">
-<a href="#two-trees">How we compared the two trees <span>↓</span></a>
-<a href="#angles">The angles in Gore’s painting <span>↓</span></a>
+<h3>Reading the pictures</h3>
+<a href="#two-trees">How we compared the two trees <span>→</span></a>
+<a href="#angles">The angles in Gore’s painting <span>→</span></a>
 <a href="/workshop/roses/#pictures">Three photographs looking into and out of the gully <span>→</span></a>
-<a href="/workshop/roses/#works">The men who cut into Pine Hill and made the park <span>→</span></a>
-<a href="/workshop/roses/?film=all#land">All three routes on the same map <span>→</span></a>
-<a href="/workshop/roses/#paths">John Buchanan’s plan of the gardens <span>→</span></a>
 <a href="/workshop/wesley/">Wesley Road and the view of St Mary’s Cathedral <span>→</span></a>
-<a href="#gully-field">The gully and the playing field <span>↑</span></a>
+<h3>Finding the ground</h3>
+<a href="#gully-field">The gully and the playing field <span>→</span></a>
+<a href="/workshop/roses/#works">The men who cut into Pine Hill and made the park <span>→</span></a>
+<a href="/workshop/roses/#paths">John Buchanan’s plan of the gardens <span>→</span></a>
+<a href="/workshop/roses/?film=all#land">All three routes on the same map <span>→</span></a>
+<h3>Further reading</h3>
 <a href="https://go-bayes.github.io/glenbervie/films/index.html#story">How workers made a playing field <span>↗</span></a>
+<a href="#pictures">Sources and licences <span>→</span></a>
 </div>
 </section>
 <section class="outward" id="outward" aria-labelledby="out-title">
@@ -307,7 +463,7 @@
 <a href="/workshop/roses/?date=1905&amp;place=M&amp;view=plan#land">See the direction of this view</a></figure>
 </div>
 <p>Could both photographers have stood at the cottage? We tried that. When the hills lined up, the road was several metres too low in our model. Both views fit better from a bend about 60 metres south of the cottage. The precise spots are still open to question.</p>
-<a class="back-to-print" href="#inward">Back to the view into the Gardens ↑</a>
+<a class="back-to-print" href="#inward">Back to the view into the Gardens →</a>
 </section>
 <section class="outward" id="two-trees" aria-labelledby="tree-title">
 <p class="kicker">The photographs &nbsp; / &nbsp; May 1902</p>
@@ -381,13 +537,13 @@
 </details>
 </div>
 </section>
-<section class="history" aria-labelledby="garden-title">
+<section class="history" id="garden" aria-labelledby="garden-title">
 <div><p class="kicker">A question from the garden</p><h2 id="garden-title">What was a botanic garden for?</h2></div>
 <div>
 <p>In September 1870 a case of plants reached Wellington by way of Auckland. The garden was still so new that James Hector put the plants <a href="https://gsnz.org.nz/assets/Uploads/Shop/Products/MP133/MP133B.pdf#page=146">“out to nurse with Ludlam &amp; Mantell”</a>.</p>
 <p>In the next sentence of his letter to Joseph Hooker at Kew, Hector has something to send back. William Travers has been photographing New Zealand plants.</p>
 <p>One question the garden could answer mattered to anyone building a house. Which trees would grow well here and make good timber?</p>
-<details><summary>Follow the records</summary>
+<details id="garden-records"><summary>Follow the records</summary>
 <p>See <a href="https://gsnz.org.nz/assets/Uploads/Shop/Products/MP133/MP133B.pdf#page=146">letter 91, 3 September 1870</a>, in <cite>My Dear Hooker</cite>, transcribed by Rowan Burns and Simon Nathan. We don’t know which plants travelled in that case.</p>
 <p>Sir James Hector, Alfred Ludlam and William Travers served on the garden’s management committee. <a href="https://teara.govt.nz/en/biographies/1m11/mantell-walter-baldock-durrant">Walter Mantell</a>, son of the geologist Gideon Mantell, twice stood in for Hector. When Wellington took over in 1891, Travers secured a provision that the original thirteen acres would remain a botanic garden.</p>
 <p>Wellington City Council Archives sets out the <a href="https://archivesonline.wcc.govt.nz/nodes/view/888075">Board’s work and Travers’s part in the handover</a>. Read <a href="https://www.legislation.govt.nz/act/local/1891/0018/latest/whole.html">the 1891 Act</a> alongside <a href="https://www.heritage.org.nz/list-details/7573/Listing">Heritage New Zealand Pouhere Taonga’s account</a> of the trials and later changes to the gully.</p>
@@ -396,7 +552,9 @@
 </details>
 </div>
 </section>
+<nav id="onward" class="onward" aria-label="Continue exploring" hidden></nav>
 </main>
+<nav class="bottom-links wrap" aria-label="Site index"><a href="#home">Glenbervie</a><a href="#gully-field">Time roller</a><a href="?view=section#gully-field">Cross-section</a><a href="#films">Films</a><a href="#places">Places</a><a href="#people">People</a><a href="#stories">Stories</a><a href="#workshop">Workshop</a><a href="#credits">Credits</a></nav>
 <footer id="credits" class="wrap">
 <div class="people">
 <p><b>Joseph Bulbulia</b> · Concept, direction, initial research and modern photographs. Responsible for all decisions and errors.</p>

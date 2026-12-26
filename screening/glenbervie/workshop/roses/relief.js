@@ -496,7 +496,7 @@ function mount([relief,profile,routes,plan,parts]){
    const [start,E,N,,B]=steps[i-1],p=(t-start)/(end-start);
    return [E+(e-E)*p,N+(n-N)*p,B===null||b===null?null:(B+p*wrap(b-B)+360)%360];
  }
- function scrub(t){
+ function scrub(t,returnAt=t){
    if(cutOnMap&&Math.abs(cutOnMap.time-t)>.11){cutOnMap=null;if(site==='picked'&&pick){pick.note='The same plan position. Use the section buttons to place a line here again.';$('siteInfo').textContent=pick.note;}}
    seconds=t;const track=routes.tracks.find(q=>q.id===selected);
    if(!track)return;
@@ -505,8 +505,11 @@ function mount([relief,profile,routes,plan,parts]){
    choose('#stops',b=>Math.abs(+b.dataset.id-t)<.11);
    const end=q?height(q[0],q[1])===null?'This part of the route is beyond the displayed ground.':
      'E '+Math.round(q[0])+'   N '+Math.round(q[1])+(q[2]===null?'':' · looking '+String(Math.round(q[2])%360).padStart(3,'0')+'°'):'Two shots overlap here. The viewpoints are about 71 metres apart.';
-   $('routeNote').textContent=end+' '+tidy(track.note);
-   $('film').href='../../#'+selected;
+   const last=returnAt>t+.05?'The camera route ends here. The film continues. ':'';
+   $('routeNote').textContent=last+end+' '+tidy(track.note);
+   $('film').href='../../?t='+Number(returnAt.toFixed(2))+'#'+selected;
+   $('from-reel').href=$('film').getAttribute('href');
+   $('from-reel').textContent='← '+trackNames[selected]+' · '+stamp(returnAt);
    $('film').hidden=false;
    schedule();
  }
@@ -514,6 +517,7 @@ function mount([relief,profile,routes,plan,parts]){
    selected=id;const track=routes.tracks.find(q=>q.id===id);
    choose('#routes',b=>b.dataset.id===id);
    $('scrubber').hidden=!track;
+   $('from-reel').parentElement.hidden=!track;
    if(track){
      const start={'gully':'I','pine-hill':'Q','glenbervie-road':'turn'};
      setYear(trackDates[id],true);markSite(start[id]);
@@ -728,7 +732,12 @@ function mount([relief,profile,routes,plan,parts]){
    setYear(index<0?initial:index);
    const name=q.get('film'),film=routes.tracks.find(t=>t.id===name);
    routesOn(film||name==='all'?name:'none');
-   if(film&&q.has('t'))scrub(clamp(number('t',0),0,+$('progress').max));
+   if(film&&q.has('t')){
+     // keep the film’s closing image as the return point after the camera track finishes.
+     const duration={gully:121.5,'pine-hill':210.167,'glenbervie-road':105}[name];
+     const entry=clamp(number('t',0),0,duration-.05);
+     scrub(Math.min(entry,+$('progress').max),entry);
+   }
    if(Object.hasOwn(names,place))markSite(place);
    else if(place==='picked'){
      const e=number('e',NaN),n=number('n',NaN);
