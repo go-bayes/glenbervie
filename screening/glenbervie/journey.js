@@ -33,21 +33,21 @@
   // north up. local easting and northing share the park model’s metre grid.
   function plan() {
     return `<svg viewBox="24 4 451 405" role="img" aria-label="Approximate camera route on a modern plan of Anderson Park. North is up.">
-      <rect x="24" y="4" width="451" height="405" fill="#edece1"/>
-      <path d="M25 407V274L139 166 190 138 321 192 340 259 208 409Z" fill="#ccd8bf"/>
-      <path d="M40 410 98 333 110 286 149 235 173 257 123 408ZM259 412l60-96 57 35-15 58" fill="#b4c7a6"/>
+      <rect x="24" y="4" width="451" height="405" class="map-paper"/>
+      <path d="M25 407V274L139 166 190 138 321 192 340 259 208 409Z" class="map-park"/>
+      <path d="M40 410 98 333 110 286 149 235 173 257 123 408ZM259 412l60-96 57 35-15 58" class="map-woods"/>
       <g class="street">
         <path d="M24 284 181 121 292 5M181 121Q228 142 303 172Q334 186 347 169L435 8"/>
         <path d="M90 0 175 87M26 120 83 179M172 120 68 15M355 187 412 244M314 237 396 358 461 394"/>
       </g>
-      <path d="M131 202 184 153 310 209 310 231 317 232 250 301 132 213Z" fill="#a2bf97" stroke="#7b9e71" stroke-width="2"/>
-      <g fill="none" stroke="#f8f8ed" stroke-width="1.6" transform="rotate(36 225 227)">
+      <path d="M131 202 184 153 310 209 310 231 317 232 250 301 132 213Z" class="map-field" stroke-width="2"/>
+      <g fill="none" stroke="white" stroke-width="1.6" transform="rotate(36 225 227)">
         <rect x="156" y="190" width="134" height="74"/><path d="M223 190v74"/><circle cx="223" cy="227" r="11"/>
       </g>
-      <g fill="none" stroke="#fffdf4" stroke-width="5"><path d="M117 260 149 278 205 320 236 341"/><circle cx="184" cy="314" r="29"/><circle cx="184" cy="314" r="15"/></g>
-      <path fill="#80583e" d="M310 212h13v17h-13ZM131 375h12v10h-12Z"/>
-      <circle fill="#427e8a" cx="184" cy="314" r="5"/>
-      <path stroke="#203b34" stroke-width="3" d="M116 250h10m-10 5h10m-10 5h10"/>
+      <g fill="none" stroke="white" stroke-width="5"><path d="M117 260 149 278 205 320 236 341"/><circle cx="184" cy="314" r="29"/><circle cx="184" cy="314" r="15"/></g>
+      <path class="map-building" d="M310 212h13v17h-13ZM131 375h12v10h-12Z"/>
+      <circle class="map-fountain" cx="184" cy="314" r="5"/>
+      <path class="map-steps" stroke-width="3" d="M116 250h10m-10 5h10m-10 5h10"/>
       <g class="cartography">
         <text x="53" y="227" transform="rotate(-46 53 227)">Tinakori Rd</text>
         <text x="208" y="116" transform="rotate(21 208 116)">Bowen St</text>
@@ -59,9 +59,9 @@
         <text x="151" y="389">Cottage</text>
         <text x="60" y="70" text-anchor="middle">N</text>
       </g>
-      <path d="M60 16 50 48 60 42 70 48Z" fill="#1b363a"/>
+      <path d="M60 16 50 48 60 42 70 48Z" class="map-north"/>
       <path class="path-base"/><path class="path-line"/>
-      <g class="camera"><path class="bearing" d="M0-35 11-5 0-10 -11-5Z" fill="#a62b17" stroke="#fff" stroke-width="2"/><circle r="7.5" fill="#a62b17" stroke="white" stroke-width="3"/></g>
+      <g class="camera" stroke="white"><path class="bearing" d="M0-35 11-5 0-10 -11-5Z" stroke-width="2"/><circle r="7.5" stroke-width="3"/></g>
     </svg>
     <p class="map-key"><span aria-hidden="true">↑</span> Camera facing · Approximate route on today’s streets and park</p>`;
   }

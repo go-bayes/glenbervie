@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8f8f3">
+<meta name="theme-color" content="#f6f7fb">
 <meta name="referrer" content="no-referrer">
 <title>Glenbervie · The lost wilderness beneath the roses</title>
 <meta name="description" content="How a photograph of Honeyman’s Gully led to three films and a history of the ground beneath Anderson Park and the Lady Norwood Rose Garden in Wellington, New Zealand.">
@@ -22,8 +22,9 @@
 
 <a class="skip" href="#films">Skip to films</a>
 <header class="site-head">
-<div class="wrap topbar">
+<div class="mast wrap topbar">
 <a href="#home" class="brand"><img src="/glenbervie.svg" alt="" width="45" height="30">Glenbervie</a>
+<span class="town">Wellington · Aotearoa New Zealand</span>
 <nav aria-label="Main" id="main-nav">
 <a href="#gully-field" data-screen="then">Then &amp; now</a><a href="#films" data-screen="films">Films</a>
 <a href="#places" data-screen="places">Places</a><a href="#people" data-screen="people">People</a><a href="#stories" data-screen="stories">Stories</a><a href="#workshop" data-screen="workshop">Workshop</a>
@@ -37,9 +38,16 @@
 <div class="welcome">
 <p class="kicker"><span></span> Wellington Botanic Garden</p>
 <h1 id="title">The lost wilderness beneath the roses</h1>
-<p class="intro">Those who made Anderson Park dug away much of the western ridge and tipped the earth into the gully.</p>
+<div class="letter"><p class="intro first">Those who made Anderson Park dug away much of the western ridge and tipped the earth into the gully.</p></div>
 </div>
 <figure class="ridge" id="ridge">
+<div class="view-select" hidden>
+<button type="button" aria-pressed="true" id="ridge-toggle"><span aria-hidden="true"></span>1875 ridge</button>
+<div role="group" aria-label="Where to look from">
+<button type="button" aria-pressed="true" data-look="photo">From the steps</button>
+<button type="button" aria-pressed="false" data-look="model">Above</button>
+</div>
+</div>
 <div class="viewfinder">
 <div class="photo-view">
 <img src="/pictures/anderson-from-steps.webp" width="1440" height="1080" fetchpriority="high" alt="Anderson Park from the Herb Garden steps. The pavilion is at the far end. The Rose Garden curves into view on the right.">
@@ -53,13 +61,6 @@
 <span class="pointer hill" aria-hidden="true">Lost ridge</span>
 <span class="pointer roses" aria-hidden="true">Rose Garden</span>
 <span class="pointer bowen" aria-hidden="true">Bowen St</span>
-</div>
-</div>
-<div class="view-select" hidden>
-<button type="button" aria-pressed="true" id="ridge-toggle"><span aria-hidden="true"></span>1875 ridge</button>
-<div role="group" aria-label="Where to look from">
-<button type="button" aria-pressed="true" data-look="photo">From the steps</button>
-<button type="button" aria-pressed="false" data-look="model">Above</button>
 </div>
 </div>
 <figcaption id="ridge-text" aria-live="polite">Anderson Park from the Herb Garden steps, 2020. Gold shows the estimated height of the lost ridge above the field.</figcaption>

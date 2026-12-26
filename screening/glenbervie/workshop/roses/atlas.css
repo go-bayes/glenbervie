@@ -1,5 +1,22 @@
 /* a full-width work surface, with the reading column kept narrow below */
-:root{--paper:#f9fafb;--ink:#152030;--line:#ced7df;--blue:#254783;--ocean:#284779;--gold:#ffdb71}
+/* match the exhibition colours while keeping the map's own terrain key */
+:root{color-scheme:light;--paper:#f6f7fb;--ink:#151923;--quiet:#465063;--blue:#304e81;--ocean:var(--blue);--line:#c5cddd;--gold:#e5c56b}
+.mast .brand{font:550 1.66rem/1.1 var(--h);letter-spacing:-.035em;white-space:nowrap}
+.mast .brand::before{display:none}
+.mast .brand img{display:block;width:45px;height:auto}
+.mast nav{gap:clamp(14px,2.5vw,34px);flex-wrap:wrap;justify-content:flex-end}
+.mast nav a{padding-block:8px;border-bottom:3px solid transparent}
+.mast nav a:hover{border-color:var(--gold);text-decoration:none}
+.intro .kicker,.reading .kicker{color:var(--blue);letter-spacing:.09em;gap:9px}
+.kicker::before{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
+:focus-visible{outline-color:#2b3aa0}
+@media(max-width:760px){
+ .mast .brand{font-size:1.3rem;gap:6px}
+ .mast .brand img{width:31px}
+ .mast nav{min-width:0;justify-content:flex-start}
+ .mast nav a{padding-block:4px}
+ .intro .kicker{font-size:.69rem;letter-spacing:.06em}
+}
 html{scroll-padding-top:8px}
 main{width:100%}
 .mast,.intro,footer,#loading{width:min(92%,1240px);margin-inline:auto}
@@ -7,11 +24,11 @@ main{width:100%}
 .entry{margin:clamp(50px,6vw,90px) auto}
 .entry h2{margin-bottom:16px}
 .intro{padding-block:36px}
-.intro h1{font-size:clamp(40px,5.1vw,78px)}
+.intro h1{font-size:clamp(40px,5.1vw,78px);font-weight:485;font-variation-settings:"SOFT" 15;letter-spacing:-.046em;line-height:1.02}
 .intro .lead{max-width:54ch}
-.mast{min-height:70px}
+.mast{min-height:78px}
 #land{background:#fff;border-block:1px solid var(--line)}
-.sheet{background:radial-gradient(ellipse at 48% 45%,#fcfcfa,#eff2f3 74%);border-bottom:1px solid var(--line)}
+.sheet{background:radial-gradient(ellipse at 48% 45%,#fff,#edf1f6 74%);border-bottom:1px solid var(--line)}
 .desk,.mapwidth,.clock .rail{margin:auto}
 .desk{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:clamp(20px,5vw,84px);padding:16px 3.6%;max-width:1700px}
 .choice{grid-row:auto;gap:5px;min-width:clamp(180px,16vw,255px)}
@@ -55,7 +72,7 @@ main{width:100%}
 .strip{padding:12px 0;border-bottom:1px solid var(--line)}
 .angles{gap:5px}
 .angles button{font-size:14px;min-height:42px;border:none;border-radius:4px;font-weight:580}
-.angles button[aria-pressed=false]{background:#eff3f6;color:#264668}
+.angles button[aria-pressed=false]{background:#e9edf6;color:var(--blue)}
 .angles button:hover{box-shadow:inset 0 0 0 1px var(--blue)}
 .companion{display:grid;grid-template-columns:1.7fr 1fr;gap:6%;align-items:start;margin:24px 0}
 .reading{min-width:0}
