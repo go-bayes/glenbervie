@@ -344,7 +344,7 @@ html:not(.films-active) .cover[hidden]+p{margin:0}
 .tree-pair figcaption{line-height:1.55;margin:.55rem 0 0}
 .tree-source{font-size:.9rem;line-height:1.5;color:var(--quiet)}
 @media(max-width:740px){.tree-pair{grid-template-columns:minmax(0,1fr);margin-top:1.25rem}}
-#two-trees>.tree-source{font-size:.88rem}
+#two-trees>.tree-source,#davis>.tree-source{font-size:.88rem}
 .tree-reading{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.45vw,36px);font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.6;margin-top:1.5rem}
 .tree-reading p+p{margin-top:.85rem}
 @media(max-width:740px){.tree-reading{grid-template-columns:1fr;gap:.85rem}}

@@ -134,7 +134,7 @@ function mount([relief,profile,routes,plan,parts]){
  const stories=window.GardenAtlas.stories;
  const intro=['1875','1886','c. 1905','c. 1910','1931','1934–35','Today'];
  const cameraTitles={W:'From the slopes of Druid Hill',I:'Into the Gardens',D:'Davis looking out',M:'Looking towards town'};
- const cameraNotes={W:'We favour a spot uphill from the cottage, looking across to Wesley Road. Our trial camera is about 74 metres west of the cottage.',I:'The arrow looks from near today’s pavilion towards the cottage, about 230 metres away.',D:'The arrow looks towards town. Davis probably stood near a bend about 60 metres south of the cottage. His date is uncertain.',M:'The arrow looks towards town from a bend about 60 metres south of the cottage. That’s close to the position we favour for Davis.'};
+ const cameraNotes={W:'We favour a spot uphill from the cottage, looking across to Wesley Road. Our trial camera is about 74 metres west of the cottage.',I:'The arrow looks from near today’s pavilion towards the cottage, about 230 metres away.',D:'The arrow looks towards town. Davis probably stood near a bend about 60 metres south of the cottage. He probably took the photograph after early December 1886.',M:'The arrow looks towards town from a bend about 60 metres south of the cottage. That’s close to the position we favour for Davis.'};
  const imageTarget={I:'inPhoto',M:'mayOut',D:'davis'};
  let zoom=1,hits=[],photoFailed=false;
  // field references are whole photographs, with credits outside the image.
@@ -143,7 +143,7 @@ function mount([relief,profile,routes,plan,parts]){
    field:['anderson-park','The playing field with the cottage across the grass','The field · April 2026','J. Bulbulia','/pictures/anderson-park.webp'],
    I:['gully-1902','The path into the Gardens below the cottage gables','Looking in · May 1902','Anstey · CCL-Arch892-087-001','#inPhoto'],
    M:['out','The gully looking towards the road and town','Looking out · May 1902','Anstey · CCL-Arch892-087-005','#mayOut'],
-   D:['davis-700','The road beyond the open floor of the gully','Davis · date uncertain','Alexander Turnbull Library · 1/2-230699-G','#davis'],
+   D:['davis-700','The road beyond the open floor of the gully','Davis · probably late 1886 or later','Alexander Turnbull Library · 1/2-230699-G','#davis'],
    W:['wesley','View across Honeyman’s Gully towards the cathedral and Wesley Road','Wesley Road · date uncertain','Wellington City Libraries · 50010-417','../wesley/#camera'],
    postcard:['field-700','Postcard of the field and exposed rock','The first field · c. 1910','Alexander Turnbull Library · PAColl-4601-01','#firstpark'],
    march:['march-700','The stepped hillside in March 1932 with the cottage on the left','The cut · March 1932','Alexander Turnbull Library · EP-2485-1/2-G','#march'],
@@ -236,7 +236,7 @@ function mount([relief,profile,routes,plan,parts]){
      story[1]=(photoFailed?'The aerial photograph didn’t load. ':'')+'Find the fountain and Anderson Park on the level ground. Slide back to see the hollow beneath them.';
      story[2]='2019–20 survey · bare ground';
    }
-   $('sceneDate').textContent=camera?(site==='D'?'Davis · date uncertain':site==='W'?'Wesley Road · date uncertain':'May 1902')+' / '+story[2]:story[2];
+   $('sceneDate').textContent=camera?(site==='D'?'Davis · probably late 1886 or later':site==='W'?'Wesley Road · date uncertain':'May 1902')+' / '+story[2]:story[2];
    $('story').textContent=camera?cameraTitles[site]:story[3];
    $('caption').textContent=camera?cameraNotes[site]+' The arrow gives an estimated direction only.'+(site==='W'||current!==2?' The ground shown here is for comparison.':''):story[4];
    $('sceneLink').href=camera?(site==='W'?pictures.W[4]:'#'+imageTarget[site]):'#'+story[5];

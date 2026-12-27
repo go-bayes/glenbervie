@@ -112,7 +112,7 @@ const aliases = {'#pine':'#pine-hill','#gore':'#pine-hill','#road':'#glenbervie-
 const screens = [...document.querySelectorAll('main.wrap > section,main.wrap > article')];
 const sections = {
   'gully-field':'then', land:'then', letter:'stories', garden:'stories',
-  'two-trees':'workshop', outward:'workshop', angles:'workshop'
+  'two-trees':'workshop', outward:'workshop', davis:'workshop', angles:'workshop'
 };
 const nextLinks = {
   'gully-field':[['#home','See the ridge today'],['#gully','Walk the gully']],
@@ -125,6 +125,7 @@ const nextLinks = {
   people:[['#places','Places'],['#stories','Stories']],
   stories:[['#home','Home'],['#workshop','Visit the workshop']],
   outward:[['#workshop','Workshop'],['#two-trees','The two trees']],
+  davis:[['#workshop','Workshop'],['#outward','The views out']],
   'two-trees':[['#workshop','Workshop'],['#outward','The views out']],
   angles:[['#workshop','Workshop'],['#pine-hill','Watch Pine Hill']]
 };
