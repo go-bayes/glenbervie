@@ -143,7 +143,7 @@ function mount([relief,profile,routes,plan,parts]){
    field:['anderson-park','The playing field with the cottage across the grass','The field · April 2026','J. Bulbulia','/pictures/anderson-park.webp'],
    I:['gully-1902','The path into the Gardens below the cottage gables','Looking in · May 1902','Anstey · CCL-Arch892-087-001','#inPhoto'],
    M:['out','The gully looking towards the road and town','Looking out · May 1902','Anstey · CCL-Arch892-087-005','#mayOut'],
-   D:['davis-700','The road beyond the open floor of the gully','Davis · late 1886 or later','Alexander Turnbull Library · 1/2-230699-G','#davis'],
+   D:['davis-700','The road beyond the open floor of the gully','Davis · probably late 1886 or later','Alexander Turnbull Library · 1/2-230699-G','#davis'],
    W:['wesley','View across Honeyman’s Gully towards the cathedral and Wesley Road','Wesley Road · date uncertain','Wellington City Libraries · 50010-417','../wesley/#camera'],
    postcard:['field-700','Postcard of the field and exposed rock','The first field · c. 1910','Alexander Turnbull Library · PAColl-4601-01','#firstpark'],
    march:['march-700','The stepped hillside in March 1932 with the cottage on the left','The cut · March 1932','Alexander Turnbull Library · EP-2485-1/2-G','#march'],
@@ -236,7 +236,7 @@ function mount([relief,profile,routes,plan,parts]){
      story[1]=(photoFailed?'The aerial photograph didn’t load. ':'')+'Find the fountain and Anderson Park on the level ground. Slide back to see the hollow beneath them.';
      story[2]='2019–20 survey · bare ground';
    }
-   $('sceneDate').textContent=camera?(site==='D'?'Davis · late 1886 or later':site==='W'?'Wesley Road · date uncertain':'May 1902')+' / '+story[2]:story[2];
+   $('sceneDate').textContent=camera?(site==='D'?'Davis · probably late 1886 or later':site==='W'?'Wesley Road · date uncertain':'May 1902')+' / '+story[2]:story[2];
    $('story').textContent=camera?cameraTitles[site]:story[3];
    $('caption').textContent=camera?cameraNotes[site]+' The arrow gives an estimated direction only.'+(site==='W'||current!==2?' The ground shown here is for comparison.':''):story[4];
    $('sceneLink').href=camera?(site==='W'?pictures.W[4]:'#'+imageTarget[site]):'#'+story[5];
