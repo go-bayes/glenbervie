@@ -85,7 +85,7 @@ for (const button of angles.querySelectorAll('button')) button.onclick=()=>{
   for (const x of angles.children) x.setAttribute('aria-pressed',String(x===button));
 };
 angles.hidden=false;
-const aliases = {'#pine':'#pine-hill','#gore':'#pine-hill','#road':'#glenbervie-road','#printed-view':'#pine-hill','#anderson-park':'#gully','#long-walk':'#pine-hill'};
+const aliases = {'#pine':'#pine-hill','#gore':'#lost-hill','#road':'#glenbervie-road','#printed-view':'#pine-hill','#anderson-park':'#gully','#long-walk':'#lost-hill'};
 function enter(first=false) {
   const hash = aliases[location.hash] || location.hash;
   if (hash==='#pictures') document.getElementById('pictures').open=true;
