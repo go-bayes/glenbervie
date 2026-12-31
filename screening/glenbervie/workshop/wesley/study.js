@@ -1,17 +1,17 @@
 "use strict"
 const $=id=>document.getElementById(id), z=v=>Number(v).toFixed(1)
 const readings=[
-  'Set both houses aside. The cathedral and road put us on the shoulder. The roofs are predicted a little too far left and low.',
-  'Add the faint skyline. The two roofs now come closer to the right places. This makes a good place to start looking on the ground.',
-  'Use both house positions as well. We move towards the cottage. Even this fit puts the two roofs closer together than they appear in the photograph.',
-  'We can also get a close match from the line traced as Junction Path. The bend comes too far left. The path is worth a look and its precise alignment remains uncertain.',
+  'Leave out the far shore, the hills and both houses. The cathedral and road put us on the slope above the cottage. The broad roof lands almost on its mark. The smaller one comes out too low.',
+  'Add the far shore and the faint skyline. The camera moves about three metres. The broad roof lands a little too far left and low. The smaller one is still too low. This makes a good place to start looking on the ground.',
+  'Use the broad roof as well. We move about three metres towards the cottage and that roof fits closely. The smaller one still comes out too low. That building has probably changed since.',
+  'We can also get a close match from the line traced as Junction Path. The bend comes a little too far left. The path is worth a look and its precise alignment remains uncertain.',
   'Try standing at the cottage. Even after adjusting the camera, the bend falls well to the left of its mark. The cathedral, bend and houses work better higher up.',
   'Stand at the photographic pause in the Pine Hill film. The bend slides too far right and both buildings move well away from their marks. This view is probably from farther back along the ridge.'
 ]
-const obs=[[726,1233],[810,931],[906,895],[1923,877],[2313,894]]
+const obs=[[737,1233],[808,936.5],[905.5,888],[1935.4,874.7],[2313,894]]
 let current=1, mode=0
 const views=['Ridge','Crossing','Houses','Roof','Full scan']
-const captions=['Look from the flat road on the left to the church tower above it, then across to the two roofs on the right.','Trace the second strip coming up behind the embankment. Look for the church tower at upper right.','We think the larger roof on the left belongs to a house on Wesley Road. Ward’s survey shows a smaller building nearby. Trees hide much of both walls.','The ranger’s cottage lies far closer to the camera. The ellipse shows where to look for its roof, using the selected camera.','The complete scan, including the washed-out sky and foreground. The dark mass below the houses matters as much as the skyline.']
+const captions=['Look from the pale line on the left to the church tower above it, then across to the two roofs on the right.','Trace the second strip coming up behind the embankment. Look for the church tower at upper right.','We think the larger roof on the left belongs to a house on Wesley Road. Ward’s survey shows a smaller building nearby. Trees hide much of both walls.','The ranger’s cottage lies far closer to the camera. The ellipse shows where to look for its roof, using the selected camera.','The complete scan, including the washed-out sky and foreground. The dark mass below the houses matters as much as the skyline.']
 function buttons(id,items,select,index){
  $(id).replaceChildren(...items.map((v,i)=>{let b=document.createElement('button');b.textContent=v;b.type='button';b.setAttribute('aria-pressed',i===index);b.onclick=()=>{select(i);$(id).children[i].focus({preventScroll:true})};return b}))
 }
@@ -22,7 +22,7 @@ function label(x,y,t,size=24,c='#202d3a',align='start'){return '<text x="'+x+'" 
 function draw(){
  let t=m.trials[current],g=t.gable
  let crop=g?Math.max(0,Math.min(1967,g[0][0]-550)):1550
- let box=[[0,620,3067,1100],[0,810,1070,760],[1516,701,1137,637],[crop,1050,1100,895],[0,0,3067,2038]][mode]
+ let box=[[0,640,3067,1132],[0,810,1070,760],[1516,701,1137,637],[crop,1050,1100,895],[0,0,3067,2038]][mode]
  $('photo').setAttribute('viewBox',box.join(' '))
  let s=box[2]/3067,a='',scale=mode===0||mode===4?1:.54
  for(const o of obs)a+=ring(o,36*scale)
@@ -44,15 +44,15 @@ function draw(){
  let rshow=off?[r[0],30]:r
  let u=mk(t.at550),slope=(u[0]-r[0])/(u[1]-r[1])
  let a1=off?'':line(r,[r[0]-r[1]*slope,0],'#b64d28',5)+line(r,c,'#344552',3,'6 9')
- let spread=m.trials.slice(0,3).map(q=>dot(mk(q.xy),6,'#2e6486','#fff',2)).join('')
- $('stations').innerHTML=a1+spread+dot(mk(m.druid),10,'#202d3a')+dot(c,10,'#202d3a')+dot(mk(m.start),10,'#202d3a')+
+ let spread=m.trials.slice(0,3).filter(q=>q!==t).map(q=>dot(mk(q.xy),6,'#2e6486','#fff',2)).join('')
+ $('stations').innerHTML=a1+dot(mk(m.druid),10,'#202d3a')+dot(c,10,'#202d3a')+dot(mk(m.start),10,'#202d3a')+
   label(85,484,'Druid Hill',25)+label(593,355,'Cottage',24)+label(349,50,'Pine walk start',23,'#202d3a','end')+
-  dot(rshow,12,'#b64d28')+(off?label(r[0]+18,38,'↑ Pine Hill',21):'')
+  dot(rshow,12,'#b64d28')+spread+(off?label(r[0]+18,38,'↑ Pine Hill',21):'')
  $('tag').textContent='Test '+(current+1)+' of 6  ·  '+t.name
  $('metrics').textContent=current===4?'At the modern front edge':t.near+' m from the cottage · looking '+Math.round(t.camera[3])+'° from grid north'
  $('result').textContent=readings[current]
  $('numbers').innerHTML=[['Druid Hill mark',t.druid+' m away'],['Pine walk start',t.start+' m away'],['Nearest track',t.path[2]+' · '+Math.round(t.path[0])+' m'],['Modelled eye',z(t.camera[2])+' m above datum']].map(v=>'<dt>'+v[0]+'</dt><dd>'+v[1]+'</dd>').join('')
- $('maphint').innerHTML=(off?'Pine Hill is beyond the top of the plan. ':'Red is the trial camera. The thin dotted line runs to the cottage. ')+ 'The three small dots are the first three fits. Distances are horizontal. <a href="https://www.openstreetmap.org/?mlat='+t.latlon[0]+'&amp;mlon='+t.latlon[1]+'#map=18/'+t.latlon[0]+'/'+t.latlon[1]+'">Approximate point on today’s map</a>.'
+ $('maphint').innerHTML=(off?'Pine Hill is beyond the top of the plan. ':'Red is the trial camera. The thin dotted line runs to the cottage. ')+ 'Small blue dots mark the other leading positions. Distances are horizontal. <a href="https://www.openstreetmap.org/?mlat='+t.latlon[0]+'&amp;mlon='+t.latlon[1]+'#map=18/'+t.latlon[0]+'/'+t.latlon[1]+'">Approximate point on today’s map</a>.'
 }
 function mk(a){return [4*(a[0]+15),4*(599-a[1])]}
 function poly(pts,c,w,dash=''){return '<polyline points="'+pts.map(a=>a.join(',')).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}
@@ -60,7 +60,7 @@ let trails=''
 for(let q of Object.values(m.today))trails+=poly(q.map(mk),'#345a78',4)
 for(let q of Object.values(m.old))trails+=poly(q.map(mk),'#fff7e3',6,'11 10')+poly(q.map(mk),'#995216',3,'11 10')
 $('paths').innerHTML=trails+line([28,105],[28,45],'#242c35',4)+label(28,33,'N',22,'#232d37','middle')+line([36,539],[136,539],'#232d37',6)+label(146,547,'25 m',22)
-$('audit').innerHTML='<tr><th>Observed</th><td>726</td><td>1,923</td><td>2,313</td></tr>'+m.trials.map(t=>'<tr><td>'+t.name+'</td><td>'+[t.bend,t.roof1,t.roof2].map(d=>Math.round(d[0])).join('</td><td>')+'</td></tr>').join('')
+$('audit').innerHTML='<tr><th>Observed</th><td>737</td><td>1,935</td><td>2,313</td></tr>'+m.trials.map(t=>'<tr><td>'+t.name+'</td><td>'+[t.bend,t.roof1,t.roof2].map(d=>Math.round(d[0])).join('</td><td>')+'</td></tr>').join('')
 function section(){
  let p=m.trials[1].diag,h=z=>292-3*(z-10),x=i=>56+i*1.78
  let path=a=>a.map((z,i)=>[x(i),h(z)]),i=p.pick
@@ -71,7 +71,7 @@ function section(){
  s+=label(54,32,'Camera',21)+label(684,136,'Anderson Park',22,'#115582','end')+label(518,267,'1902',21,'#77664e')+label(703,245,'Road',20,'#ab3518','end')
  s+=label(56,321,'0 m',19)+label(686,321,Math.round(p.length)+' m',19,'#23334a','end')+label(312,75,'Sightline',20,'#ab3518')
  $('section').innerHTML=s
- $('finding').textContent='About '+Math.round(p.station/10)*10+' metres out from the camera, the new ground rises about '+Math.round(-p.delta)+' metres above the line to the old road.'
+ $('finding').textContent='About '+Math.round(p.station/10)*10+' metres out from the camera, the new ground rises about '+String(Math.round(-2*p.delta)/2).replace('.5','½')+' metres above the line to the old road.'
 }
 $('marks').onchange=draw
 draw();section()
@@ -110,8 +110,8 @@ displayPlate();
 function accessStudy(){
  // paired shares within five metres, in per cent, for uniform and 15, 5 and 2 metre decay
  const shares=[
-  [[39.9,42.5],[50.4,51.4],[66.0,66.8],[82.4,83.9]],
-  [[10.8,11.9],[28.1,28.8],[52.7,54.6],[75.3,77.4]]
+  [[39.9,30.7],[50.4,37.9],[66.0,52.1],[82.4,72.2]],
+  [[10.8,29.6],[28.1,38.0],[52.7,55.5],[75.3,81.8]]
  ]
  const assumptions=[
   'Every patch of ground starts with equal weight.',
@@ -127,8 +127,8 @@ function accessStudy(){
   $('accessAssumption').textContent=assumptions[strength]
   $('shareTitle').textContent='Share of weight within 5 m of '+(walks?'Junction Path':'a mapped walk')
   const [prior,photo]=shares[walks][strength]
-  $('priorShare').textContent=z(prior)+'%'
-  $('photoShare').textContent=z(photo)+'%'
+  $('priorShare').textContent=Math.round(prior)+'%'
+  $('photoShare').textContent=Math.round(photo)+'%'
   $('priorBar').setAttribute('width',prior)
   $('photoBar').setAttribute('width',photo)
  }

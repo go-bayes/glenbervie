@@ -138,7 +138,7 @@ window.addEventListener('pagehide',()=>reels.forEach(r=>r.querySelector('video')
   const trials=[
     [81.0375,86.0112,69.6611,'From the high ridge, the observatory falls well to the left.'],
     [84.9113,90.4638,79.2062,'Closer to the harbour, the observatory is still on the left.'],
-    [90.9522,97.5789,102.0470,'On the spur the observatory comes out on the right, close to its place in the painting.']
+    [91.0500,97.7700,103.0600,'At the harbour lookout the observatory comes out on the right, about one degree farther than in the painting.']
   ];
   const figure=document.getElementById('align');
   const buttons=[...figure.querySelectorAll('button')];

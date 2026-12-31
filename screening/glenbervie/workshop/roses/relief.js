@@ -50,15 +50,16 @@ async function readData(key){
 function mount([relief,profile,routes,plan,parts]){
  const g=relief.grid,epochs=profile.epochs,table=profile.sections,sites=profile.map.sites.slice();
  sites.push({id:'field',e:240,n:676.5,note:'The middle of the pitch on the 2025 aerial photograph.'},
-   {id:'W',e:65.05,n:509.15,bearing:65.18,note:'One of the six positions we tested for the Wesley Road photograph. It fits the skyline and the bend in the road. The other good fits are on the same hillside.'},
+   {id:'W',e:91.5,n:507.28,bearing:63.49,note:'One of the six positions we tested for the Wesley Road photograph. It fits the skyline and the bend in the road. The other good fits are on the same hillside.'},
+   {id:'end',e:218,n:733,note:'The walk in our earlier film stops here.'},
    {id:'pavilion',e:316,n:682,note:'The pavilion stands by the side of the playing field, close to the estimated camera position.'},
    {id:'herbs',e:121.54,n:648.87,note:'The path by the herb garden is on the part of the ridge you can still walk.'},
    {id:'hollow',e:202.13,n:578.4,note:'On the low contour in 1931, about 22 metres south-east of today’s fountain. The floor of the gully was even lower.'},
    {id:'rise',e:135.4,n:653.4,note:'A point on the December 1931 contour at 290 feet. We think the bare rise in the March photograph is close to this spot. The summit itself is harder to place.'});
- const names={field:'Anderson Park',pavilion:'Pavilion',rise:'290 ft contour',hollow:'Hollow in 1931',herbs:'Herb garden',H:'High ground',Q:'Pine Hill photograph',X:'Harbour lookout',low:'Dip on the walk',R:'Cutting',turn:'Glenbervie Road bend',fountain:'Fountain',cottage:'Ranger’s Cottage',W:'Wesley Road view',M:'May 1902, looking out',D:'Davis, looking out',I:'May 1902, looking in'};
+ const names={field:'Anderson Park',pavilion:'Pavilion',rise:'290 ft contour',hollow:'Hollow in 1931',herbs:'Herb garden',H:'High ground',Q:'Pine Hill photograph',X:'Harbour lookout',low:'Dip on the walk',end:'End of the Pine Hill walk',R:'Cutting',turn:'Glenbervie Road bend',fountain:'Fountain',cottage:'Ranger’s Cottage',W:'Wesley Road view',M:'May 1902, looking out',D:'Davis, looking out',I:'May 1902, looking in'};
  const epochNames=['1875','1886','c. 1905','c. 1910','1931','1934–35','Today'];
  const kinds=['Reconstruction','Reconstruction','1902 reconstruction','Reconstruction','Survey points','Proposed level','Laser survey'];
- const placeNotes={I:'We favour a spot just west of the pavilion. The short gold stroke shows how the estimate varies along one possible path.',M:'A candidate position for the May view out, about 60 metres south of the cottage. The cottage lay off to the left.',D:'One possible position for Davis, near the bend that also fits the other outward view. The individual spots remain uncertain.',X:'The trial viewpoint for the painting attributed to Harry Gore. The cutting lies beyond it.',Q:'The camera pauses here for the photograph in the Maritime Museum. The exact spot is uncertain.',R:'The centre of the modelled cutting. Before the road, the marker shows its future position.',low:'From this hollow the walker climbs again to the harbour lookout. There may have been a second dip farther on.'};
+ const placeNotes={I:'We favour a spot just west of the pavilion. The short gold stroke shows how the estimate varies along one possible path.',M:'A candidate position for the May view out, about 60 metres south of the cottage. The cottage lay off to the left.',D:'One possible position for Davis, near the bend that also fits the other outward view. The individual spots remain uncertain.',X:'Our best estimate for the viewpoint of the painting attributed to Harry Gore. It could be 10 to 15 metres out.',end:'The walk in our earlier film stops here, about 10 metres west of the harbour lookout.',Q:'The camera pauses here for the photograph in the Maritime Museum. The exact spot is uncertain.',R:'The centre of the modelled cutting. Before the road, the marker shows its future position.',low:'From this hollow the walker climbs again towards the harbour lookout. Beyond that, we think the ridge fell away towards the town.'};
  const trackDates={gully:2,'pine-hill':0,'glenbervie-road':1};
  const trackNames={gully:'Gully walk','pine-hill':'Pine Hill to Gore','glenbervie-road':'Glenbervie Road'};
  const trackColours={gully:'#17468c','pine-hill':'#952d45','glenbervie-road':'#724119'};
@@ -67,7 +68,7 @@ function mount([relief,profile,routes,plan,parts]){
  let cutOnMap=null,lastPeriod=0,current=0,surface,year,mesh,az,tilt,site='fountain',pick=null,cut='gully',row=632,shot='G',detail=false,pin=false;
  let selected='none',seconds=0,mode='city',pending=0,vertices=[];
  const meshCache=new Map(),flags=['marks','curves','outline','transect','oldPaths'];
- for(const id of ['fountain','field','pavilion','cottage','herbs','I','M','D','W','Q','low','X','H','R','turn','rise','hollow']){
+ for(const id of ['fountain','field','pavilion','cottage','herbs','I','M','D','W','Q','low','end','X','H','R','turn','rise','hollow']){
    $('site').add(new Option(names[id],id));
  }
  const picked=new Option('Selected ground point','picked');picked.disabled=true;$('site').add(picked);
@@ -134,7 +135,7 @@ function mount([relief,profile,routes,plan,parts]){
  const stories=window.GardenAtlas.stories;
  const intro=['1875','1886','c. 1905','c. 1910','1931','1934–35','Today'];
  const cameraTitles={W:'From the slopes of Druid Hill',I:'Into the Gardens',D:'Davis looking out',M:'Looking towards town'};
- const cameraNotes={W:'We favour a spot uphill from the cottage, looking across to Wesley Road. Our trial camera is about 74 metres west of the cottage.',I:'The arrow looks from near today’s pavilion towards the cottage, about 230 metres away.',D:'The arrow looks towards town. Davis probably stood near a bend about 60 metres south of the cottage. He probably took the photograph after early December 1886.',M:'The arrow looks towards town from a bend about 60 metres south of the cottage. That’s close to the position we favour for Davis.'};
+ const cameraNotes={W:'We favour a spot uphill from the cottage, looking across to Wesley Road. Our trial camera is about 50 metres west of the cottage.',I:'The arrow looks from near today’s pavilion towards the cottage, about 230 metres away.',D:'The arrow looks towards town. Davis probably stood near a bend about 60 metres south of the cottage. He probably took the photograph after early December 1886.',M:'The arrow looks towards town from a bend about 60 metres south of the cottage. That’s close to the position we favour for Davis.'};
  const imageTarget={I:'inPhoto',M:'mayOut',D:'davis'};
  let zoom=1,hits=[],photoFailed=false;
  // field references are whole photographs, with credits outside the image.
@@ -233,7 +234,7 @@ function mount([relief,profile,routes,plan,parts]){
    const camera=isCamera();
    const story=stories[current].slice();
    if(current===6&&!$('aerial').checked){
-     story[1]=(photoFailed?'The aerial photograph didn’t load. ':'')+'Find the fountain and Anderson Park on the level ground. Slide back to see the hollow beneath them.';
+     story[1]=(photoFailed?'The aerial photograph didn’t load. ':'')+'Find the fountain and Anderson Park on the level ground. Slide back to see the hollow beneath the field.';
      story[2]='2019–20 survey · bare ground';
    }
    $('sceneDate').textContent=camera?(site==='D'?'Davis · probably late 1886 or later':site==='W'?'Wesley Road · date uncertain':'May 1902')+' / '+story[2]:story[2];
@@ -395,7 +396,7 @@ function mount([relief,profile,routes,plan,parts]){
        ...names,field:modern||current===5?'Anderson Park':current>2?'First field':'Park site',
        cottage:compact?'Cottage':'Ranger’s cottage',fountain:modern?(compact?'Fountain':'Rose garden fountain'):'Fountain site',
        W:compact?'Camera':'Wesley Road view',I:compact?'Looking in':'Camera looking in',M:'Looking out',D:'Davis',low:'Dip in the walk',
-       X:'Harbour lookout',Q:site==='Q'?'Pine Hill photo':'Pine Hill',rise:'290 ft contour',hollow:'Hollow in 1931',picked:'Chosen spot',
+       X:'Harbour lookout',end:'End of the walk',Q:site==='Q'?'Pine Hill photo':'Pine Hill',rise:'290 ft contour',hollow:'Hollow in 1931',picked:'Chosen spot',
        herbs:'Herb garden',turn:compact?'Road bend':'Glenbervie Road',R:current===0?'Future cutting':'Cutting'
      };
      const order=isCamera()?[site,'cottage','turn']:[site,'cottage','field','fountain'];
@@ -405,7 +406,7 @@ function mount([relief,profile,routes,plan,parts]){
      if(current>0&&current<=3)order.push('turn');
      if(current>0&&current<=2&&!isCamera()&&mode==='cottage')order.splice(2,0,'turn');
      if(modern&&!isCamera())order.push('herbs','pavilion');
-     if(selected==='pine-hill'||$('oldPaths').checked)order.splice(1,0,'Q','X','low');
+     if(selected==='pine-hill'||$('oldPaths').checked)order.splice(1,0,'Q','X','low','end');
      if(selected==='glenbervie-road')order.splice(1,0,'turn','R');
      const list=[];
      for(const id of new Set(order)){
@@ -570,10 +571,10 @@ function mount([relief,profile,routes,plan,parts]){
  for(const id of ['year','period'])$(id).oninput=()=>setYear(+$(id).value);
  function graph(el,xRange,yRange,lines,marks,obs,xticks,yticks){
    const [c,w,h]=frame(el),small=w<515;
-   const x=t=>37+(w-60)*(t-xRange[0])/(xRange[1]-xRange[0]);
+   const x=t=>42+(w-65)*(t-xRange[0])/(xRange[1]-xRange[0]);
    const y=t=>h-26-(h-55)*(t-yRange[0])/(yRange[1]-yRange[0]);
    for(const v of yticks){
-     words(c,v+' m',31,y(v),'#536174','right',small?11:12);
+     words(c,v+' m',36,y(v),'#536174','right',small?11:12);
      line(c,[[x(xRange[0]),y(v)],[x(xRange[1]),y(v)]],'#d5dce5');
    }
    for(const v of xticks)words(c,v+' m',x(v),h-10,ink,'center',small?11:12);
@@ -589,7 +590,7 @@ function mount([relief,profile,routes,plan,parts]){
    }
    for(const [d,v]of obs)dot(c,[x(d),y(v)],4.6,ochre,'white');
  }
- const cuts={gully:'Set off from the present fountain towards the opposite slope. In 1931 a surveyor drew the same contour on both sides of a narrow hollow.',ridge:'Follow the walk from the high ground to the photograph stop, down into the dip and up to the harbour lookout. The section runs straight on to the cutting.',across:'Face north. Pine Hill is on the left and the city ridge on the right. Move your section north to see how the hollow bends between them.'};
+ const cuts={gully:'Set off from the present fountain towards the opposite slope. In 1931 a surveyor drew the same contour on both sides of a narrow hollow.',ridge:'Follow the walk from the high ground to the photograph stop, down into the dip and up towards the harbour lookout. The section runs straight on to the cutting.',across:'Face north. Pine Hill is on the left and the city ridge on the right. Move your section north to see how the hollow bends between them.'};
  function section(){
    const across=cut==='across',ridge=cut==='ridge';
    $('rows').hidden=!across;
@@ -603,7 +604,10 @@ function mount([relief,profile,routes,plan,parts]){
    const now=year==='2020',modern=$('compare').checked&&!now;
    const obs=across?[]:sec.observations.filter(o=>o.epoch===year).map(o=>[ps[o.i][0],o.z]);
    const currentLine=values(year),hasLine=currentLine.some(([d,v])=>v!==null);
-   const lg=across?[[48,'West'],[207,'Gully'],[372,'East']]:sec.marks.map(m=>[ps[m.i][0],({R:'Road',H:'High',Q:'Photo',X:'View'}[m.label]||m.label)]);
+   // the gully label follows the early floor, which bends between the ridges
+   const early=across?relief.layers['1875'].z.slice(g.nx*((row-g.n)/g.step)):[];
+   const deep=across?ps.reduce((a,p,i)=>p[0]>48&&p[0]<372&&Number.isFinite(early[i])&&early[i]<early[a]?i:a,Math.round(207/g.step)):0;
+   const lg=across?[[48,'West'],[ps[deep][0],'Gully'],[372,'East']]:sec.marks.map(m=>[ps[m.i][0],({R:'Road',H:'High',Q:'Photo',X:'End'}[m.label]||m.label)]);
    const ls=[];
    if(modern)ls.push([values('2020'),green,2,[6,5]]);
    if(hasLine)ls.push([currentLine,blue,2.9,[]]);
@@ -615,7 +619,7 @@ function mount([relief,profile,routes,plan,parts]){
    $('sectionKey').textContent=kinds[current];$('sectionKey').hidden=!hasLine;
    $('pointsKey').hidden=!obs.length;$('modernKey').hidden=!modern;
    $('sectionNote').textContent=tidy(across?'West to east at local N '+row+' m. '+(hasLine?surface.note:'No measured line along this section.'):which.note)+' Heights and ground distance use separate scales. Unknown levels stay blank.';
-   $('learn').textContent=across?'The eastern crest turns as the ground falls. Its position here comes from a model. Six-metre spacing can make the bottom of the gully look narrower than it is.':ridge?'This line follows the ridge. The walker leaves the crest near the dip. Beyond the lookout the slope rising past the cutting belongs to the other side of the road.':'At about 22 and 36 metres from the fountain, the 1931 contour sat roughly 12 metres below today’s ground. Both readings belong to the same line on one sheet. The floor between them lay lower still. We have no reading for the bottom.';
+   $('learn').textContent=across?'The eastern crest turns as the ground falls. Its position here comes from a model. Six-metre spacing can make the bottom of the gully look narrower than it is.':ridge?'This line follows the ridge. The walk runs beside the crest and moves farther from it towards the end. Beyond the walk, the slope rising past the cutting belongs to the other side of the road.':'At about 22 and 36 metres from the fountain, the 1931 contour sat roughly 12 metres below today’s ground. Both readings belong to the same line on one sheet. The floor between them lay lower still. We have no reading for the bottom.';
  }
  $('compare').onchange=section;
  for(const [i,t]of relief.cuts.entries())btn($('rows'),['Behind the roses','By the fountain','Edge of the field','Over the pitch','Towards the road','At the north end'][i]||'Further north',()=>{row=t.n;section();schedule();},t.n);
@@ -623,12 +627,13 @@ function mount([relief,profile,routes,plan,parts]){
  $('lineLink').onclick=()=>{$('transect').checked=true;legend();resetView('plan');};
  function variant(){
    choose('#shapes',b=>b.dataset.shape===shot);
-   const choices={G:{x:941,y:1309,n:'Gradual fall',z:68.7},H:{x:937,y:1382,n:'Hollow and rise',z:63}};
+   // both slopes start at the lookout and end at the older fence. the test is at the top of the 1886 cutting, the last old ground the photograph can show.
+   const choices={G:{x:870,y:1315,n:'Gentle, then steeper',z:68.3},H:{x:868,y:1350,n:'Steep, then up',z:65.5}};
    const v=choices[shot];
-   const shapes={G:[[0,71],[10,69.8],[20,68.7],[27,67.9]],H:[[0,71],[10,66.5],[20,63],[27,63.9]]};
+   const shapes={G:[[0,70.7],[4,69.9],[8,69.2],[12,68.3],[20,66],[28,63.8]],H:[[0,70.7],[10,66.2],[20,62.7],[28,63.8]]};
    const rest=Object.keys(shapes).filter(k=>k!==shot).map(k=>[shapes[k],'#8b98a7',1.3,[3,4]]);
-   graph($('saddle'),[0,27],[61,73],[...rest,[shapes[shot],blue,3,[]]],[[0,'Lookout'],[20,'Test']],[[20,v.z]],[0,10,20,27],[62,65,68,71]);
-   $('variant').textContent=v.n+' · '+px(v.z)+' at the test point. The dashed line follows the other slope. Both are estimates.';
+   graph($('saddle'),[0,28],[61,73],[...rest,[shapes[shot],blue,3,[]]],[[0,'Lookout'],[12,'Cutting'],[28,'Fence']],[[12,v.z]],[0,12,20,28],[62,65,68,71]);
+   $('variant').textContent=v.n+' · '+px(v.z)+' at the top of the cutting. The dashed line follows the other slope. Both are estimates.';
    $('print').setAttribute('viewBox',detail?'610 1080 780 645':'0 0 2650 2189');
    $('detail').textContent=detail?'Whole photograph':'Enlarge the cutting';
    $('guide').replaceChildren();$('pin').setAttribute('aria-pressed',String(pin));$('pin').textContent=pin?'Hide the test point':'Show the test point';
@@ -667,10 +672,10 @@ function mount([relief,profile,routes,plan,parts]){
    graph($('bankProfile'),[-30,30],[35,85],asLines(sides),[[-19,'Tinakori'],[0,'You'],[19,'Gully']],[[0,base]],[-24,-12,0,12,24],[40,50,60,70,80]);
    $('whereStep').textContent=stamp(sample.time)+' in the film. At your feet the model gives '+px(base)+'. Look 12 metres to each side. On the left the ground is '+describe(near(sides,-12)[1]-base)+'. On the right it’s '+describe(near(sides,12)[1]-base)+'.';
    choose('#trackCuts',b=>+b.dataset.id===slice);
-   if($('levels').open)graph($('longProfile'),[0,131],[48,83],asLines(parts.along),[[0,'Photo'],[67.13,'Dip'],[130.14,'Lookout']],[[sample.d,base]],[0,30,60,90,120],[50,60,70,80]);
+   if($('levels').open)graph($('longProfile'),[0,131],[48,83],asLines(parts.along),[[0,'Photo'],[67.13,'Dip'],[130.14,'End']],[[sample.d,base]],[0,30,60,90,120],[50,60,70,80]);
  }
  for(const [i,q]of parts.stations.entries()){
-   btn($('trackCuts'),q.label.startsWith('+')?q.label.slice(1)+' m':({Q:'Photograph',Dip:'Low point',X:'Lookout'}[q.label]||q.label),()=>{slice=i;pathProfile();},i);
+   btn($('trackCuts'),q.label.startsWith('+')?q.label.slice(1)+' m':({Q:'Photo',Dip:'Low point',X:'End'}[q.label]||q.label),()=>{slice=i;pathProfile();},i);
  }
  $('levels').ontoggle=pathProfile;
  $('locateStep').onclick=()=>{
@@ -686,7 +691,7 @@ function mount([relief,profile,routes,plan,parts]){
    if(current===6){displaySite(point(),observed(point()));legend();schedule();}
  });
  // only write history for a deliberate jump. scrubbing the film leaves the back button alone.
- const clocks=[0,46,115.54,194],stopsOnHill=['H','Q','low','X'];
+ const clocks=[0,46,115.54,194],stopsOnHill=['H','Q','low','end'];
  let spotIndex=1,loadedSearch=location.search;
  function viewAddress(){
    const q=new URLSearchParams({date:year,view:mode||'custom',place:site});
@@ -715,7 +720,7 @@ function mount([relief,profile,routes,plan,parts]){
    const q=new URLSearchParams(location.search);
    const chosen=q.get('date')||location.hash.slice(1),place=q.get('place');
    const index=epochs.findIndex(t=>t.id===chosen);
-   const fallback=!place||place==='X'?0:['I','M','D'].includes(place)?2:place==='W'?1:6;
+   const fallback=!place||['X','end'].includes(place)?0:['I','M','D'].includes(place)?2:place==='W'?1:6;
    const initial=Object.hasOwn(aliases,chosen)?aliases[chosen]:fallback;
    const number=(k,def)=>q.has(k)&&Number.isFinite(+q.get(k))?+q.get(k):def;
    const view=q.get('view');
@@ -745,7 +750,7 @@ function mount([relief,profile,routes,plan,parts]){
      $(id).checked=(q.has(id)?q.get(id)==='on':$(id).defaultChecked)&&!$(id).disabled;
    }
    $('oldPaths').checked=q.get('paths')==='1875';
-   if($('oldPaths').checked&&stopsOnHill.includes(site))spotIndex=stopsOnHill.indexOf(site);
+   if($('oldPaths').checked&&[...stopsOnHill,'X'].includes(site))spotIndex=site==='X'?3:stopsOnHill.indexOf(site);
    $('transect').checked=Object.hasOwn(cuts,q.get('cut'));
    if($('transect').checked){
       cut=q.get('cut');
@@ -756,7 +761,7 @@ function mount([relief,profile,routes,plan,parts]){
  loadScene();
  variant();
  const palette={stream:'#224ba2',A:'#224ba2',pine:'#994605',heavy:'#485f48',walk:'#902854'};
- const pLabels=['Above the roses','Photograph stop','Hollow on the walk','Harbour lookout'];
+ const pLabels=['Above the roses','Photograph stop','Hollow on the walk','End of the walk'];
  function paths(){
    const [c,w,h]=frame($('lines'));
    const s=Math.min((w-26)/324,(h-35)/342);
@@ -784,7 +789,7 @@ function mount([relief,profile,routes,plan,parts]){
    line(c,[en(...q.start),en(...q.stream)],ink,1.5,[5,4]);
    if(show('pinePath'))dot(c,en(...q.dots),6,ochre,'white',2);
    if(show('river'))dot(c,en(...q.stream),3.5,blue,'white',1);
-   const pickLabels=['High ground','Photograph','Hollow','Lookout'];
+   const pickLabels=['High ground','Photograph','Hollow','End'];
    for(const [i,p]of plan.samples.entries()){
      const [x,y]=en(...p.start),active=i===spotIndex;
      const tag=pickLabels[i],L=w>450?14:12;
@@ -798,7 +803,7 @@ function mount([relief,profile,routes,plan,parts]){
    words(c,'N',w-23,16);line(c,[[w-23,43],[w-23,26]],ink,1.6);dot(c,[w-23,26],2.5,ink);
    line(c,[[15,h-15],[15+50*s,h-15]],ink,2.5);words(c,'50 m',15,h-29,ink,'left',12);
    const slice=window.GardenSlices[spotIndex];
-   const titles=['Above the rose garden','Where we stop for the photograph','In the hollow on the walk','At the harbour lookout'];
+   const titles=['Above the rose garden','Where we stop for the photograph','In the hollow on the walk','At the end of the walk'];
    const stage=titles[spotIndex];
    $('slopePlace').textContent=stage;
    const lower=Math.round(q.startZ-q.pathZ[0]),above=Math.round(q.pathZ[0]-q.streamZ[0]);
@@ -806,7 +811,7 @@ function mount([relief,profile,routes,plan,parts]){
    const near=above<1?'almost level with the stream':'about '+above+' metres above the stream';
    const rest=[
      'Here the path is still well up the side of the hill.',
-     'At the photograph stop that puts the path roughly a quarter of the way up the hillside.',
+     'At the photograph stop that puts the path roughly a third of the way up the hillside.',
      'The film has come down from the crest. The path on the plan is still below it.',
      'The film climbs again. Buchanan’s dotted line is down in the gully.'
    ];

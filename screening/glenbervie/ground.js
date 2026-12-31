@@ -37,7 +37,7 @@ function words(c,msg,x,y,style=ink,align='center',size=13,white=false){
 const canvas=$('terrain'), time=$('time');
 const descriptions=[
   ['Before the road','Pine Hill reached out towards the harbour. A stream runs through the hollow below. The blue line comes from John Buchanan’s 1875 plan. The shape of the ridge is an estimate.','Reconstruction'],
-  ['A way through the hill','Follow the brown line. Glenbervie Road crossed the gully on an embankment and cut through the ridge. The model uses an estimate for 1891.','Reconstruction'],
+  ['A way through the hill','Follow the brown line. Glenbervie Road crossed the gully on an embankment and cut through the ridge. The road’s line comes from old photographs and a survey of 1929. The hills beside it are estimates.','Reconstruction'],
   ['Lost Path into Honeyman’s Gully','The first film takes you along the gully before the field was made. Our view for this period uses the 1902 reconstruction.','Reconstruction'],
   ['The first playing field','Workers took earth from the ridge and filled the harbour end of the gully. The dashed line marks the approximate edge of the field. A hollow remained where the roses now grow.','Reconstruction'],
   ['A survey of the hollow','The blue lines follow the hollow. The surveyors drew the brown lines higher up on Pine Hill. We’ve outlined the first field at roughly its 1934 level.','Survey points'],

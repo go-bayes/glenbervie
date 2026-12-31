@@ -333,6 +333,7 @@ html:not(.films-active) .cover[hidden]+p{margin:0}
 /* keep each set of marks in the coordinates of the complete photograph */
 .tree-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.45vw,36px);margin:1.6rem 0 .8rem}
 .tree-pair figure{margin:0}
+.tree-note{font-size:clamp(1rem,1.3vw,1.12rem);line-height:1.6}.tree-note h3{margin-top:0}
 .tree-view{display:block;overflow:hidden;aspect-ratio:8/5;background:#20232a;cursor:zoom-in}
 .tree-sheet{display:block;position:relative}
 .tree-sheet img{display:block;width:100%;height:auto}
